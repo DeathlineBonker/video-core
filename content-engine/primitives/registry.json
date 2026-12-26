@@ -1484,5 +1484,333 @@
       "whoosh",
       "error"
     ]
+  },
+  "components": {
+    "browser-window": {
+      "component": "BrowserWindow",
+      "file": "stage-library/src/components/BrowserWindow.tsx",
+      "style": "clean",
+      "parameters": [
+        "theme",
+        "state",
+        "width",
+        "height",
+        "progress",
+        "highlight",
+        "label",
+        "style",
+        "children",
+        "url",
+        "title",
+        "tabs",
+        "activeTab",
+        "loading"
+      ],
+      "themes": [
+        "paper",
+        "dark",
+        "sage",
+        "board"
+      ],
+      "states": [
+        "idle",
+        "active",
+        "success",
+        "warning",
+        "error",
+        "disabled"
+      ],
+      "proof": "ComponentsSheet + ComponentsProofLandscape/Portrait"
+    },
+    "terminal": {
+      "component": "Terminal",
+      "file": "stage-library/src/components/Terminal.tsx",
+      "style": "clean",
+      "parameters": [
+        "theme",
+        "state",
+        "width",
+        "height",
+        "progress",
+        "highlight",
+        "label",
+        "style",
+        "children",
+        "lines",
+        "visibleLines",
+        "cursor",
+        "title"
+      ],
+      "themes": [
+        "paper",
+        "dark",
+        "sage",
+        "board"
+      ],
+      "states": [
+        "idle",
+        "active",
+        "success",
+        "warning",
+        "error",
+        "disabled"
+      ],
+      "proof": "ComponentsSheet + ComponentsProofLandscape/Portrait"
+    },
+    "code-editor": {
+      "component": "CodeEditor",
+      "file": "stage-library/src/components/CodeEditor.tsx",
+      "style": "clean",
+      "parameters": [
+        "theme",
+        "state",
+        "width",
+        "height",
+        "progress",
+        "highlight",
+        "label",
+        "style",
+        "children",
+        "filename",
+        "language",
+        "code",
+        "highlightLines",
+        "visibleLines"
+      ],
+      "themes": [
+        "paper",
+        "dark",
+        "sage",
+        "board"
+      ],
+      "states": [
+        "idle",
+        "active",
+        "success",
+        "warning",
+        "error",
+        "disabled"
+      ],
+      "proof": "ComponentsSheet + ComponentsProofLandscape/Portrait"
+    },
+    "phone-frame": {
+      "component": "PhoneFrame",
+      "file": "stage-library/src/components/PhoneFrame.tsx",
+      "style": "hybrid",
+      "parameters": [
+        "theme",
+        "state",
+        "width",
+        "height",
+        "progress",
+        "highlight",
+        "label",
+        "style",
+        "children",
+        "statusBar",
+        "notch"
+      ],
+      "themes": [
+        "paper",
+        "dark",
+        "sage",
+        "board"
+      ],
+      "states": [
+        "idle",
+        "active",
+        "success",
+        "warning",
+        "error",
+        "disabled"
+      ],
+      "proof": "ComponentsSheet + ComponentsProofLandscape/Portrait"
+    },
+    "video-frame": {
+      "component": "VideoFrame",
+      "file": "stage-library/src/components/VideoFrame.tsx",
+      "style": "clean",
+      "parameters": [
+        "theme",
+        "state",
+        "width",
+        "height",
+        "progress",
+        "highlight",
+        "label",
+        "style",
+        "children",
+        "src",
+        "treatment",
+        "blurZones"
+      ],
+      "themes": [
+        "paper",
+        "dark",
+        "sage",
+        "board"
+      ],
+      "states": [
+        "idle",
+        "active",
+        "success",
+        "warning",
+        "error",
+        "disabled"
+      ],
+      "proof": "ComponentsSheet + ComponentsProofLandscape/Portrait"
+    },
+    "chart": {
+      "component": "Chart",
+      "file": "stage-library/src/components/Chart.tsx",
+      "style": "clean",
+      "parameters": [
+        "theme",
+        "state",
+        "width",
+        "height",
+        "progress",
+        "highlight",
+        "label",
+        "style",
+        "children",
+        "kind",
+        "data",
+        "unit"
+      ],
+      "themes": [
+        "paper",
+        "dark",
+        "sage",
+        "board"
+      ],
+      "states": [
+        "idle",
+        "active",
+        "success",
+        "warning",
+        "error",
+        "disabled"
+      ],
+      "proof": "ComponentsSheet + ComponentsProofLandscape/Portrait"
+    },
+    "diagram-node": {
+      "component": "DiagramNode",
+      "file": "stage-library/src/components/Diagram.tsx",
+      "style": "hybrid",
+      "parameters": [
+        "theme",
+        "state",
+        "width",
+        "height",
+        "progress",
+        "highlight",
+        "label",
+        "style",
+        "children",
+        "icon",
+        "title",
+        "subtitle"
+      ],
+      "themes": [
+        "paper",
+        "dark",
+        "sage",
+        "board"
+      ],
+      "states": [
+        "idle",
+        "active",
+        "success",
+        "warning",
+        "error",
+        "disabled"
+      ],
+      "proof": "ComponentsSheet + ComponentsProofLandscape/Portrait"
+    },
+    "arrow": {
+      "component": "Arrow",
+      "file": "stage-library/src/components/Diagram.tsx",
+      "style": "hybrid",
+      "parameters": [
+        "theme",
+        "state",
+        "width",
+        "height",
+        "progress",
+        "highlight",
+        "label",
+        "style",
+        "from",
+        "to",
+        "packet"
+      ],
+      "themes": [
+        "paper",
+        "dark",
+        "sage",
+        "board"
+      ],
+      "states": [
+        "idle",
+        "active",
+        "success",
+        "warning",
+        "error",
+        "disabled"
+      ],
+      "proof": "ComponentsSheet + ComponentsProofLandscape/Portrait"
+    },
+    "label-card": {
+      "component": "LabelCard",
+      "file": "stage-library/src/components/LabelCard.tsx",
+      "style": "hybrid",
+      "parameters": [
+        "theme",
+        "state",
+        "width",
+        "height",
+        "progress",
+        "highlight",
+        "label",
+        "style",
+        "children",
+        "title",
+        "body",
+        "icon",
+        "badge"
+      ],
+      "themes": [
+        "paper",
+        "dark",
+        "sage",
+        "board"
+      ],
+      "states": [
+        "idle",
+        "active",
+        "success",
+        "warning",
+        "error",
+        "disabled"
+      ],
+      "proof": "ComponentsSheet + ComponentsProofLandscape/Portrait"
+    }
+  },
+  "componentContract": {
+    "props": [
+      "theme",
+      "state",
+      "width",
+      "height",
+      "progress",
+      "highlight",
+      "label",
+      "style",
+      "children"
+    ],
+    "artDirection": "pixel default; clean/paper-cut UI where readability/scaling better",
+    "person": "Ilham",
+    "brand": "SDQ"
   }
 }

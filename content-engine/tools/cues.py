@@ -2,7 +2,7 @@
 """Validate cues.md against registry + words.json; print Leica timing table.
 Usage: cues.py cues.md words.json [--registry primitives/registry.json]
 Cue grammar: ## section.beat "quote 3-6 words" [sfx: pop]
-then lines actor:/thing:/thread:/stage:/caption:/transition:
+then lines actor:/thing:/component:/thread:/stage:/caption:/transition:
 """
 import json,re,sys,pathlib
 def norm(s): return re.sub(r'[^a-z0-9 ]','',s.lower()).split()
@@ -25,6 +25,16 @@ def main():
   else: start=words[idx].get('start',0); end=words[idx+len(q)-1].get('end',0)
   if sfx and sfx not in reg['sfx']: errors.append(f'{name}: unknown sfx {sfx}')
   for line in b.splitlines()[1:]:
+   for comp,rest in re.findall(r'component:\s*([\w-]+)([^\n]*)',line):
+    if comp not in reg.get('components',{}): errors.append(f'{name}: unknown component {comp}')
+    else:
+     spec=reg['components'][comp]
+     for key,val in re.findall(r'(\w+)=([\w-]+)',rest):
+      if key not in spec['parameters']: errors.append(f'{name}: unknown parameter {key} for {comp}')
+      elif key=='theme' and val not in spec['themes']: errors.append(f'{name}: unknown theme {val}')
+      elif key=='state' and val not in spec['states']: errors.append(f'{name}: unknown state {val}')
+   for actor in re.findall(r'actor:\s*([\w-]+)',line):
+    if actor not in reg['characters']: errors.append(f'{name}: unknown actor {actor}')
    for shape in re.findall(r'thing:\s*(\w+)',line):
     if shape not in reg['things']: errors.append(f'{name}: unknown thing {shape}')
    for pose in re.findall(r'pose=(\w+)',line):

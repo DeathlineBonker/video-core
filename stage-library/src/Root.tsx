@@ -1,5 +1,5 @@
 
-import React from 'react'; import {Composition} from 'remotion'; import {Proof} from './films/Proof'; import {IlhamSheet} from './films/IlhamSheet'; import {PrimitivesSheet} from './films/PrimitivesSheet'; import {ParetoProof} from './films/ParetoProof'; import {IsSheet} from './films/IsSheet'; import {CharactersSheet,CharactersExpressionsSheet} from './films/CharactersSheet';
+import React from 'react'; import {Composition} from 'remotion'; import {Proof} from './films/Proof'; import {IlhamSheet} from './films/IlhamSheet'; import {PrimitivesSheet} from './films/PrimitivesSheet'; import {ParetoProof} from './films/ParetoProof'; import {IsSheet} from './films/IsSheet'; import {CharactersSheet,CharactersExpressionsSheet} from './films/CharactersSheet'; import {ComponentsSheet,ComponentsProof} from './films/ComponentsSheet';
 export const Root:React.FC=()=><>
  <Composition id="ProofLandscape" component={()=> <Proof format="landscape"/>} durationInFrames={450} fps={30} width={1920} height={1080}/>
  <Composition id="ProofPortrait" component={()=> <Proof format="portrait"/>} durationInFrames={450} fps={30} width={1080} height={1920}/>
@@ -14,4 +14,7 @@ export const Root:React.FC=()=><>
  <Composition id="CharactersExpressionsSheet" component={CharactersExpressionsSheet} durationInFrames={30} fps={30} width={1920} height={1080}/>
  <Composition id="ParetoLandscape" component={()=> <ParetoProof format="landscape"/>} durationInFrames={360} fps={30} width={1920} height={1080}/>
  <Composition id="ParetoPortrait" component={()=> <ParetoProof format="portrait"/>} durationInFrames={360} fps={30} width={1080} height={1920}/>
+ <Composition id="ComponentsSheet" component={ComponentsSheet} durationInFrames={30} fps={30} width={1920} height={1420}/>
+ <Composition id="ComponentsProofLandscape" component={()=> <ComponentsProof format="landscape"/>} durationInFrames={90} fps={30} width={1920} height={1080}/>
+ <Composition id="ComponentsProofPortrait" component={()=> <ComponentsProof format="portrait"/>} durationInFrames={90} fps={30} width={1080} height={1920}/>
 </>;

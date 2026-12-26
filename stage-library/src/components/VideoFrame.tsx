@@ -1,0 +1,7 @@
+import React from 'react';import {OffthreadVideo} from 'remotion';import {VideoComponentProps,THEMES,frameStyle} from './types';
+export interface BlurZone{x:number;y:number;w:number;h:number}
+export interface VideoFrameProps extends VideoComponentProps{src?:string;treatment?:'pip'|'full'|'screen';blurZones?:BlurZone[]}
+export const VideoFrame:React.FC<VideoFrameProps>=({theme='dark',state='idle',width,height,label='RAW',style,children,src,treatment='pip',blurZones=[]})=>{const t=THEMES[theme];const w=width??(treatment==='pip'?520:960);const h=height??(treatment==='pip'?330:560);return <div style={frameStyle(theme,state,w,h,style)}>
+{src?<OffthreadVideo src={src} style={{width:'100%',height:'100%',objectFit:treatment==='screen'?'contain':'cover'}}/>:children??<div style={{height:'100%',background:`repeating-linear-gradient(0deg,${t.panel} 0 8px,${t.bg} 8px 16px)`,display:'flex',alignItems:'center',justifyContent:'center',fontSize:34,fontFamily:'"JetBrains Mono",monospace'}}>▶ {treatment.toUpperCase()}</div>}
+{blurZones.map((z,i)=><div key={i} style={{position:'absolute',left:`${z.x}%`,top:`${z.y}%`,width:`${z.w}%`,height:`${z.h}%`,backdropFilter:'blur(18px)',background:'rgba(251,249,245,.25)',border:'3px dashed #C48434'}}/>)}
+<div style={{position:'absolute',left:16,bottom:16,background:'#1C1A18',color:'#FBF9F5',padding:'7px 14px',fontSize:20,fontWeight:800,letterSpacing:2}}>{label}</div></div>};

@@ -1,6 +1,6 @@
 # VideoCore — Planning Component Reusable
 
-Status: **planning only, belum eksekusi**. Dokumen ini jadi kontrak sebelum batch component dibangun. Person check James menentukan lanjut/tidak per milestone.
+Status: **batch 1 dieksekusi teknis, person check James pending**. BrowserWindow, Terminal, CodeEditor, PhoneFrame, VideoFrame, Chart, DiagramNode, Arrow, LabelCard + registry/validator + contact/proof portrait-landscape selesai; npm check lulus.
 
 ## 1. Keputusan arah
 
