@@ -1,4 +1,5 @@
-export type Viseme='rest'|'A'|'E'|'I'|'O'|'U'|'MBP'|'FV'|'SZ'|'L'|'R'|'teeth'|'tongue';
+import type {Viseme} from './types';
+export type {Viseme};
 const map:Record<string,Viseme>={a:'A',e:'E',i:'I',o:'O',u:'U',m:'MBP',b:'MBP',p:'MBP',f:'FV',v:'FV',s:'SZ',z:'SZ',l:'L',r:'R',t:'teeth',d:'teeth',n:'teeth',k:'A',g:'A',h:'A',c:'SZ',j:'SZ',y:'I',w:'U',q:'O',x:'SZ'};
 export function visemesForWord(word:string):Viseme[]{
  const clean=word.toLowerCase().replace(/[^a-z]/g,''); const out:Viseme[]=[];
