@@ -1,9 +1,9 @@
 import React from 'react'; import {Audio,staticFile,spring,useCurrentFrame,useVideoConfig} from 'remotion';
 import {Stage} from '../paper/Stage'; import {Thing} from '../paper/Thing';
-import {SdqActor,SdqPose,SdqExpression} from '../characters/SdqActor'; import {visemeAt} from '../characters/viseme';
+import {IlhamActor,IlhamPose,IlhamExpression} from '../characters/IlhamActor'; import {visemeAt} from '../characters/viseme';
 import {Thread,Caption,RawLayer,BottomBar} from '../motion'; import {Format} from '../tokens';
 const WORDS='Lihat pesan ini berjalan lewat benang sage masuk wadah lalu terhubung ke awan Gratis!'.split(' ');
-const BEATS:{pose:SdqPose;expr:SdqExpression}[]=[
+const BEATS:{pose:IlhamPose;expr:IlhamExpression}[]=[
  {pose:'pointRight',expr:'curious'},{pose:'hold',expr:'smile'},{pose:'explain',expr:'confident'},
  {pose:'walk',expr:'focus'},{pose:'pull',expr:'focus'},{pose:'pull',expr:'proud'},
  {pose:'pointUp',expr:'smile'},{pose:'open',expr:'surprised'},{pose:'hold',expr:'confident'},
@@ -27,7 +27,7 @@ export const Proof:React.FC<{format:Format;mode?:'A'|'B'|'C'}>=({format,mode='C'
   {active>=7&&active<=9&&<Thing shape="container" label="WADAH" state={pop} style={{left:P?430:900,top:propY}}/>}
   {active>=10&&<><Thread format={format} from={P?[250,1390]:[330,820]} to={P?[620,880]:[1080,540]} progress={1} packet={Math.min(1,(active-9+wordProgress)/3)}/>
    <Thing shape="cloud" label="AWAN" state={pop} style={{left:P?430:900,top:propY}} /></>}
-  {mode!=='A'&&<SdqActor pose={beat.pose} expression={beat.expr} viseme={viseme} height={actorH} style={{left:P?24:48,bottom:floorH}}/>}
+  {mode!=='A'&&<IlhamActor pose={beat.pose} expression={beat.expr} viseme={viseme} height={actorH} style={{left:P?24:48,bottom:floorH}}/>}
   {mode!=='B'&&<RawLayer format={format} treatment={mode==='A'?'full':'pip'} blurZones={[{x:8,y:72,w:42,h:16}]}/>}
   <BottomBar format={format} progress={f/durationInFrames}/>
  </Stage>;};

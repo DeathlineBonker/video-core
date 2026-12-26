@@ -39,7 +39,7 @@ Buat project: `tools/project.py new <slug>` · Cek kelengkapan: `tools/project.p
 | Primitif paper-cut/gerak/suara | v1 selesai | Thing 21, Thread+packet, Stage lokasi×waktu, 5 SFX |
 | Registry + validator | Selesai | registry v2; cues.py OK 1 beat, menolak thing tak dikenal (teruji 2026-12-26) |
 | Organisasi + template 6 stage | Selesai | dokumen teori dihapus; project.py scaffold+check teruji |
-| Fase 2 karakter SDQ | Pass teknis | 20 pose, 182 face layer, npm check lulus; person check pending |
+| Fase 2 karakter Ilham (brand SDQ) | Pass teknis | 20 pose, 182 face layer, npm check lulus; person check pending |
 | Fase 3 dunia paper-cut | Pass teknis | Thing 21, Stage lokasi/waktu, primitives-sheet |
 | Fase 4 gerak/suara/cue | Pass teknis | cues.py OK + menolak palsu, 5 SFX, proof 2 format 15.019s |
 | Fase 6 karakter kedua | Blocked setelah Fase 5 | dari cue gate nyata |

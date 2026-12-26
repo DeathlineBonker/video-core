@@ -28,9 +28,9 @@ def main():
    for shape in re.findall(r'thing:\s*(\w+)',line):
     if shape not in reg['things']: errors.append(f'{name}: unknown thing {shape}')
    for pose in re.findall(r'pose=(\w+)',line):
-    if pose not in reg['characters']['sdq']['poses']: errors.append(f'{name}: unknown pose {pose}')
+    if pose not in reg['characters'].get('ilham',reg['characters']['sdq'])['poses']: errors.append(f'{name}: unknown pose {pose}')
    for ex in re.findall(r'expression=(\w+)',line):
-    if ex not in reg['characters']['sdq']['expressions']: errors.append(f'{name}: unknown expression {ex}')
+    if ex not in reg['characters'].get('ilham',reg['characters']['sdq'])['expressions']: errors.append(f'{name}: unknown expression {ex}')
    for loc in re.findall(r'location=(\w+)',line):
     if loc not in reg['stage']['locations']: errors.append(f'{name}: unknown location {loc}')
    for tm in re.findall(r'time=(\w+)',line):

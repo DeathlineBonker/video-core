@@ -1,5 +1,5 @@
 import React from 'react';
-import {SdqEngine, type CharacterSkin} from './SdqEngine';
+import {CharacterEngine, type CharacterSkin} from './CharacterEngine';
 import type {CharacterActorProps, CharacterExpression, CharacterPose} from './types';
 
 export type NaraPose = CharacterPose;
@@ -17,5 +17,5 @@ const NARA_SKIN: CharacterSkin = {
 
 /** Nara skin (long hair + archival binder) over the canonical engine. */
 export const NaraActor: React.FC<CharacterActorProps> = (props) => (
-  <SdqEngine {...props} skin={NARA_SKIN} />
+  <CharacterEngine {...props} skin={NARA_SKIN} />
 );

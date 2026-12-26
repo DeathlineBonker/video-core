@@ -10,6 +10,9 @@ This project was built with [Lovable](https://lovable.dev). Continue developing 
 
 Source of truth is code. Rendered PNG/MP4/contact sheets and raw media are intentionally not in this repo.
 
+## Naming
+- **Ilham is the person/character. SDQ is his brand** — shirt text stays SDQ. Registry primary key: `ilham`; `sdq` is a deprecated alias for old cues. Component: `IlhamActor` (`SdqActor` alias), engine: `CharacterEngine` (`SdqEngine` alias).
+
 ## Art direction
 - Living characters/persons/mascots: detailed pixel art.
 - Props, environment, objects, illustration: paper-cut.
@@ -19,7 +22,7 @@ Source of truth is code. Rendered PNG/MP4/contact sheets and raw media are inten
 - Bottom safe zone must not be empty; character stays above platform safe zone.
 
 ## Layout
-- `stage-library/src` — Remotion components: SdqActor, Stage, Thing, motion, proof films.
+- `stage-library/src` — Remotion components: IlhamActor, Stage, Thing, motion, proof films.
 - `stage-library/scripts` — Python generators for pixel character variants and paper-cut backgrounds.
 - `mascot-code` — original SDQ pixel character code and style generators.
 - `content-engine/primitives/registry.json` — named primitives/parameters for cues.

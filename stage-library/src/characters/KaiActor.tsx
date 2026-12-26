@@ -1,5 +1,5 @@
 import React from 'react';
-import {SdqEngine, type CharacterSkin} from './SdqEngine';
+import {CharacterEngine, type CharacterSkin} from './CharacterEngine';
 import type {CharacterActorProps, CharacterExpression, CharacterPose} from './types';
 
 export type KaiPose = CharacterPose;
@@ -17,5 +17,5 @@ const KAI_SKIN: CharacterSkin = {
 
 /** Kai skin (spiky hair + headphones) over the canonical engine. */
 export const KaiActor: React.FC<CharacterActorProps> = (props) => (
-  <SdqEngine {...props} skin={KAI_SKIN} />
+  <CharacterEngine {...props} skin={KAI_SKIN} />
 );

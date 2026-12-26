@@ -1,5 +1,5 @@
 import React from 'react'; import {AbsoluteFill,Audio,Img,Sequence,staticFile,useCurrentFrame,useVideoConfig} from 'remotion';
-import {Stage} from '../paper/Stage'; import {Thing} from '../paper/Thing'; import {SdqActor} from '../characters/SdqActor';
+import {Stage} from '../paper/Stage'; import {Thing} from '../paper/Thing'; import {IlhamActor} from '../characters/IlhamActor';
 import {Caption,BottomBar,HighlightPulse,CountUp,Camera,PaperWipe,ZoomThrough,Thread} from '../motion'; import {Format} from '../tokens';
 export const ParetoProof:React.FC<{format:Format}>=({format})=>{
  const f=useCurrentFrame(); const {durationInFrames}=useVideoConfig(); const P=format==='portrait';
@@ -15,7 +15,7 @@ export const ParetoProof:React.FC<{format:Format}>=({format})=>{
    <Thing shape="label-card" label="JELAS" style={{left:P?560:1180,top:cy+260}}/>
    <Thing shape="progress-bar" value={(1-Math.pow(1-lp,3))*100} style={{left:P?300:760,top:cy+430}}/>
    <CountUp progress={lp} to={100} suffix="%" style={{left:P?700:1450,top:cy+360,fontSize:84}}/>
-   <SdqActor pose="pointRight" expression="confident" viseme="A" height={P?490:406} style={{left:P?24:48,bottom:P?340:170}}/>
+   <IlhamActor pose="pointRight" expression="confident" viseme="A" height={P?490:406} style={{left:P?24:48,bottom:P?340:170}}/>
    <BottomBar format={format} progress={f/durationInFrames}/>
   </Stage></Sequence>
   {story&&<PaperWipe progress={wipe}><Stage format={format} surface="sky-plain">
@@ -25,7 +25,7 @@ export const ParetoProof:React.FC<{format:Format}>=({format})=>{
    <Caption format={format} words={words} activeIndex={active}/>
    <Thread format={format} from={P?[250,1390]:[330,820]} to={P?[700,900]:[1250,520]} progress={Math.min(1,(f-190)/60)} packet={Math.min(1,Math.max(0,(f-220)/90))}/>
    <Thing shape="map-pin" label="KEBUN" style={{left:P?620:1180,top:P?760:400}}/>
-   <SdqActor pose="walk" expression="smile" viseme="rest" height={P?490:406} style={{left:P?24:48,bottom:P?340:170}}/>
+   <IlhamActor pose="walk" expression="smile" viseme="rest" height={P?490:406} style={{left:P?24:48,bottom:P?340:170}}/>
    <BottomBar format={format} progress={f/durationInFrames}/>
   </Stage></PaperWipe>}
   <Sequence from={165} durationInFrames={30}><Audio src={staticFile('sfx/whoosh.wav')}/></Sequence>

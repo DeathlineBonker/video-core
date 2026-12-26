@@ -1,5 +1,5 @@
 import React from 'react';
-import {SdqEngine, type CharacterSkin} from './SdqEngine';
+import {CharacterEngine, type CharacterSkin} from './CharacterEngine';
 import type {CharacterActorProps, CharacterExpression, CharacterPose} from './types';
 
 /** Backward-compatible aliases; now the full canonical standard. */
@@ -18,5 +18,5 @@ const IS_SKIN: CharacterSkin = {
 
 /** IS mascot skin over the canonical engine: inherits 20 poses / 13 expressions / 13 visemes. */
 export const IsActor: React.FC<CharacterActorProps> = (props) => (
-  <SdqEngine {...props} skin={IS_SKIN} />
+  <CharacterEngine {...props} skin={IS_SKIN} />
 );
