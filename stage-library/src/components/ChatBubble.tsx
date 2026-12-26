@@ -39,6 +39,51 @@ export interface ChatBubbleProps extends VideoComponentProps {
   format?: 'landscape' | 'portrait';
 }
 
+export interface BubbleSceneRect {x: number; y: number; width: number; height: number}
+/**
+ * bubbleSceneLayout — NO wasted space layout.
+ * Illustration fills the ENTIRE frame down to the bottom safe zone;
+ * character + bubble OVERLAY it (bound together, bubble aligned to the
+ * character, stretching from beside the character to the scene edge).
+ * Nothing is reserved blank for the caption; only the safe zone is set
+ * aside, and it is filled by BottomBar. variant 'top' puts the
+ * character+bubble strip over the top of the illustration instead.
+ */
+export function bubbleSceneLayout(opts: {
+  sceneWidth: number; sceneHeight: number; format: 'landscape' | 'portrait';
+  variant?: 'overlay-bottom' | 'overlay-top'; side?: 'left' | 'right';
+  charHeight?: number; bubbleHeight?: number; margin?: number; bubbleGap?: number;
+}) {
+  const {sceneWidth: W, sceneHeight: H, format} = opts;
+  const variant = opts.variant ?? 'overlay-bottom';
+  const side = opts.side ?? 'left';
+  const margin = opts.margin ?? (format === 'portrait' ? 28 : 36);
+  const safeZoneH = format === 'portrait' ? 92 : 72;
+  const charH = opts.charHeight ?? (format === 'portrait' ? 560 : 420);
+  const bubbleH = opts.bubbleHeight ?? (format === 'portrait' ? 190 : 176);
+  const illustration: BubbleSceneRect = {
+    x: margin, y: margin, width: W - margin * 2,
+    height: H - safeZoneH - margin * 2,
+  };
+  const charW = charH * 0.6;
+  const charX = side === 'left' ? margin : W - margin - charW;
+  const charY = variant === 'overlay-bottom'
+    ? H - safeZoneH - charH
+    : margin;
+  const character = {x: charX, y: charY, height: charH};
+  const mouth: [number, number] = [charX + charH * 0.3, charY + charH * 0.175];
+  const bubbleGap = opts.bubbleGap ?? (format === 'portrait' ? 56 : 72);
+  const bubbleX = side === 'left' ? charX + charW + bubbleGap : margin;
+  const bubble: BubbleSceneRect = {
+    x: bubbleX,
+    y: Math.max(margin, Math.min(H - safeZoneH - bubbleH, mouth[1] - bubbleH / 2)),
+    width: side === 'left' ? W - margin - bubbleX : charX - bubbleGap - margin,
+    height: bubbleH,
+  };
+  const safeZone: BubbleSceneRect = {x: 0, y: H - safeZoneH, width: W, height: safeZoneH};
+  return {illustration, character, mouth, bubble, safeZone, margin, safeZoneH};
+}
+
 const visibleWords = (words: string[], activeIndex: number, maxWords: number) => {
   const start = Math.max(0, Math.min(activeIndex - 2, Math.max(0, words.length - maxWords)));
   return {start, visible: words.slice(start, start + maxWords)};
@@ -68,7 +113,7 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
   words, activeIndex, mode = 'bubble', placement = 'free', anchor,
   sceneWidth, edgeMargin = 24, gap = 18,
   x = 0, y = 0, mouth, character, align = 'mouth', flip,
-  scale = 1, fontSize = 56, maxWords = 5, tailGap = 28, tailLength = 110,
+  scale = 1, fontSize = 56, maxWords = 5, tailGap = 54, tailLength = 150,
   format = 'landscape',
 }) => {
   const t = THEMES[theme];
@@ -122,8 +167,9 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
       bx = edgeMargin;
       bw = width ?? (sw - edgeMargin * 2);
     }
-  } else if (character && charMouth) {
+  } else if (character && charMouth && width === undefined) {
     // free but character-bound: beside char, aligned to mouth
+    // (explicit width+x/y from bubbleSceneLayout is respected as-is)
     const sw = sceneWidth ?? 1920;
     const charRightSide = character.x + charW / 2 > sw / 2;
     bx = charRightSide ? Math.max(edgeMargin, character.x - bw + charW * 0.22) : character.x + charW * 0.78;

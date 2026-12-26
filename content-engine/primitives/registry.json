@@ -1835,7 +1835,10 @@
     "edgeMargin",
     "gap",
     "character",
-    "align"
+    "align",
+    "variant",
+    "side",
+    "bubbleGap"
    ],
    "themes": [
     "paper",
@@ -1857,7 +1860,7 @@
    ],
    "maxWords": 5,
    "highlight": "active-word",
-   "note": "ONE integrated SVG path (body+tail single shape), compact minimalist; bound to character {x,y,height} + align mouth/head/center/feet, follows char move/scale, stretches to scene edge below/above illustration; tail points to mouth, stops tailGap short; top = caption fallback",
+   "note": "ONE integrated SVG path (body+tail single shape), compact minimalist; bound to character, aligned to mouth, tail stops tailGap (default 54) short of mouth with natural breathing room — bubble edge sits bubbleGap (72 landscape/56 portrait) from character, bound/aligned but never stiff against the head; LAYOUT RULE: bubbleSceneLayout() full-bleed — illustration fills entire frame above bottom safe zone, char+bubble OVERLAY it (overlay-bottom/overlay-top, side left/right), bubble stretches char-to-edge; NO blank space reserved for caption, only safe zone set aside and filled by BottomBar; top = caption fallback",
    "proof": "ChatBubbleSheet + ChatBubbleLandscape/Portrait",
    "placements": [
     "below",
@@ -1869,6 +1872,11 @@
     "head",
     "center",
     "feet"
+   ],
+   "layoutHelper": "bubbleSceneLayout({sceneWidth,sceneHeight,format,variant,side,charHeight,bubbleHeight,margin}) -> {illustration,character,mouth,bubble,safeZone}",
+   "variants": [
+    "overlay-bottom",
+    "overlay-top"
    ]
   }
  },
