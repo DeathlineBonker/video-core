@@ -1828,7 +1828,14 @@
     "maxWords",
     "tailGap",
     "tailLength",
-    "format"
+    "format",
+    "placement",
+    "anchor",
+    "sceneWidth",
+    "edgeMargin",
+    "gap",
+    "character",
+    "align"
    ],
    "themes": [
     "paper",
@@ -1850,8 +1857,19 @@
    ],
    "maxWords": 5,
    "highlight": "active-word",
-   "note": "bubble tail points toward mouth, stops tailGap short; top = classic caption fallback",
-   "proof": "ChatBubbleSheet + ChatBubbleLandscape/Portrait"
+   "note": "ONE integrated SVG path (body+tail single shape), compact minimalist; bound to character {x,y,height} + align mouth/head/center/feet, follows char move/scale, stretches to scene edge below/above illustration; tail points to mouth, stops tailGap short; top = caption fallback",
+   "proof": "ChatBubbleSheet + ChatBubbleLandscape/Portrait",
+   "placements": [
+    "below",
+    "above",
+    "free"
+   ],
+   "aligns": [
+    "mouth",
+    "head",
+    "center",
+    "feet"
+   ]
   }
  },
  "componentContract": {

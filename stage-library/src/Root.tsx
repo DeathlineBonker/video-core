@@ -17,7 +17,7 @@ export const Root:React.FC=()=><>
  <Composition id="ComponentsSheet" component={ComponentsSheet} durationInFrames={30} fps={30} width={1920} height={1420}/>
  <Composition id="ComponentsProofLandscape" component={()=> <ComponentsProof format="landscape"/>} durationInFrames={90} fps={30} width={1920} height={1080}/>
  <Composition id="ComponentsProofPortrait" component={()=> <ComponentsProof format="portrait"/>} durationInFrames={90} fps={30} width={1080} height={1920}/>
- <Composition id="ChatBubbleSheet" component={ChatBubbleSheet} durationInFrames={30} fps={30} width={1920} height={1480}/>
+ <Composition id="ChatBubbleSheet" component={ChatBubbleSheet} durationInFrames={30} fps={30} width={1920} height={1720}/>
  <Composition id="ChatBubbleLandscape" component={()=> <ChatBubbleProof format="landscape"/>} durationInFrames={90} fps={30} width={1920} height={1080}/>
  <Composition id="ChatBubblePortrait" component={()=> <ChatBubbleProof format="portrait"/>} durationInFrames={90} fps={30} width={1080} height={1920}/>
 </>;

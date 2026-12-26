@@ -2,30 +2,38 @@ import React from 'react';
 import {VideoComponentProps, THEMES, STATE_COLOR} from './types';
 
 /**
- * ChatBubble — subtitle as a speech bubble beside the character.
- * Caption modes: 'bubble' (dialog, tail points toward the mouth, not touching)
- * and 'top' (classic top caption fallback for long narration / raw video).
- * Max 5 words visible, spoken word highlighted — same rule as top Caption.
- * Position/scale are flexible: x/y place the bubble, `mouth` is the absolute
- * mouth point in the parent scene, tail auto-flips toward it and stops
- * `tailGap` px short so it points without connecting.
+ * ChatBubble — compact minimalist subtitle bubble.
+ * ONE integrated SVG path: rounded body + tail are a single shape
+ * (no separate triangle + rectangle, no cover line).
+ * placement: 'below' | 'above' an illustration anchor rect, or 'free' x/y.
+ * In below/above mode the bubble stretches edge-to-edge under/over the
+ * illustration (max space use, compact height). Tail points toward the
+ * character mouth and stops `tailGap` px short — pointing, not touching.
  */
 export type CaptionMode = 'bubble' | 'top';
+export type BubblePlacement = 'below' | 'above' | 'free';
 export interface ChatBubbleProps extends VideoComponentProps {
   words: string[];
   activeIndex: number;
   mode?: CaptionMode;
-  /** bubble top-left in parent scene coords */
+  placement?: BubblePlacement;
+  /** illustration rect the bubble sits below/above */
+  anchor?: {x: number; y: number; width: number; height: number};
+  /** scene width for edge-to-edge stretch in below/above mode */
+  sceneWidth?: number;
+  edgeMargin?: number;
+  gap?: number;
   x?: number;
   y?: number;
-  /** absolute mouth point [x,y] in parent scene coords */
   mouth?: [number, number];
-  /** force tail side; default auto from mouth vs bubble center */
+  /** character anchor: bubble binds to char, follows move/scale, auto mouth */
+  character?: {x: number; y: number; height: number};
+  /** vertical alignment to character */
+  align?: 'mouth' | 'head' | 'center' | 'feet';
   flip?: boolean;
   scale?: number;
   fontSize?: number;
   maxWords?: number;
-  /** px the tail tip stops short of the mouth */
   tailGap?: number;
   tailLength?: number;
   format?: 'landscape' | 'portrait';
@@ -36,10 +44,31 @@ const visibleWords = (words: string[], activeIndex: number, maxWords: number) =>
   return {start, visible: words.slice(start, start + maxWords)};
 };
 
+/** Single path: rounded rect with tail notch integrated into one edge. */
+function bubblePath(w: number, h: number, r: number,
+  edge: 'left'|'right'|'top'|'bottom', base: number, tip: [number, number], spread: number) {
+  const b1 = base - spread, b2 = base + spread;
+  // perimeter segments in order, tail inserted on its edge
+  const seg: Record<string, string> = {
+    top: edge === 'top' ? `L ${b1} 0 L ${tip[0]} ${tip[1]} L ${b2} 0 ` : '',
+    right: edge === 'right' ? `L ${w} ${b1} L ${tip[0]} ${tip[1]} L ${w} ${b2} ` : '',
+    bottom: edge === 'bottom' ? `L ${b2} ${h} L ${tip[0]} ${tip[1]} L ${b1} ${h} ` : '',
+    left: edge === 'left' ? `L 0 ${b2} L ${tip[0]} ${tip[1]} L 0 ${b1} ` : '',
+  };
+  return [
+    `M ${r} 0`, seg.top, `L ${w - r} 0 Q ${w} 0 ${w} ${r}`,
+    seg.right, `L ${w} ${h - r} Q ${w} ${h} ${w - r} ${h}`,
+    seg.bottom, `L ${r} ${h} Q 0 ${h} 0 ${h - r}`,
+    seg.left, `L 0 ${r} Q 0 0 ${r} 0 Z`,
+  ].join(' ');
+}
+
 export const ChatBubble: React.FC<ChatBubbleProps> = ({
-  theme = 'paper', state = 'active', width = 640, height, label, style, children,
-  words, activeIndex, mode = 'bubble', x = 0, y = 0, mouth, flip,
-  scale = 1, fontSize = 64, maxWords = 5, tailGap = 36, tailLength = 150,
+  theme = 'paper', state = 'active', width, height, label, style, children,
+  words, activeIndex, mode = 'bubble', placement = 'free', anchor,
+  sceneWidth, edgeMargin = 24, gap = 18,
+  x = 0, y = 0, mouth, character, align = 'mouth', flip,
+  scale = 1, fontSize = 56, maxWords = 5, tailGap = 28, tailLength = 110,
   format = 'landscape',
 }) => {
   const t = THEMES[theme];
@@ -51,7 +80,7 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
       <span key={i} style={{
         background: active ? t.accent : 'transparent',
         color: active ? '#FBF9F5' : t.ink,
-        padding: '0 10px', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone',
+        padding: '0 8px', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone',
       }}>{w} </span>
     );
   });
@@ -59,49 +88,82 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
   if (mode === 'top') {
     return (
       <div style={{
-        position: 'absolute', left: format === 'portrait' ? 64 : 96, right: format === 'portrait' ? 64 : 96,
-        top: format === 'portrait' ? 80 : 44, textAlign: 'center',
-        fontFamily: 'Arial,Helvetica,sans-serif', fontSize: format === 'portrait' ? 118 : 104,
-        lineHeight: 1.12, fontWeight: 900, letterSpacing: -1, ...style,
+        position: 'absolute', left: format === 'portrait' ? 48 : 72, right: format === 'portrait' ? 48 : 72,
+        top: format === 'portrait' ? 64 : 36, textAlign: 'center',
+        fontFamily: 'Arial,Helvetica,sans-serif', fontSize: format === 'portrait' ? 104 : 92,
+        lineHeight: 1.1, fontWeight: 900, letterSpacing: -1, ...style,
       }}>{wordSpans}</div>
     );
   }
 
-  const bubbleH = height ?? Math.round(fontSize * 4.6);
-  const cx = x + width / 2, cy = y + bubbleH / 2;
-  const mouthPt: [number, number] = mouth ?? [flip ? x + width + tailLength + tailGap : x - tailLength - tailGap, cy];
-  const toLeft = flip !== undefined ? !flip : mouthPt[0] < cx;
-  // Tail base on the side facing the mouth; tip aims at mouth, stops tailGap short.
-  const baseX = toLeft ? 0 : width;
-  const baseY = Math.max(40, Math.min(bubbleH - 40, mouthPt[1] - y));
-  const dx = mouthPt[0] - (x + baseX), dy = mouthPt[1] - (y + baseY);
+  // compact height: ~2 lines max, tight padding
+  const bubbleH = height ?? Math.round(fontSize * 2.9);
+  let bx = x, by = y, bw = width ?? 640;
+  const charW = character ? character.height * 0.6 : 0;
+  const charMouth: [number, number] | undefined = character
+    ? [character.x + character.height * 0.3, character.y + character.height * 0.175] : undefined;
+  if (placement !== 'free' && anchor) {
+    const sw = sceneWidth ?? (anchor.x + anchor.width + edgeMargin);
+    by = placement === 'below' ? anchor.y + anchor.height + gap : anchor.y - gap - bubbleH;
+    if (character && charMouth) {
+      // bound to character: stretch from beside char to far scene edge
+      const charRightSide = character.x + charW / 2 > sw / 2;
+      if (charRightSide) { bx = edgeMargin; bw = width ?? (character.x + charW * 0.25 - edgeMargin); }
+      else { bx = character.x + charW * 0.78; bw = width ?? (sw - edgeMargin - bx); }
+      // sejajar char: align bubble to mouth/head/center/feet, clamped
+      // so it stays below/above illustration without detaching from char
+      const alignY = align === 'mouth' ? charMouth[1]
+        : align === 'head' ? character.y + character.height * 0.12
+        : align === 'feet' ? character.y + character.height - bubbleH / 2
+        : character.y + character.height / 2;
+      const alignedTop = alignY - bubbleH / 2;
+      by = placement === 'below' ? Math.max(by, alignedTop) : Math.min(by, alignedTop);
+    } else {
+      bx = edgeMargin;
+      bw = width ?? (sw - edgeMargin * 2);
+    }
+  } else if (character && charMouth) {
+    // free but character-bound: beside char, aligned to mouth
+    const sw = sceneWidth ?? 1920;
+    const charRightSide = character.x + charW / 2 > sw / 2;
+    bx = charRightSide ? Math.max(edgeMargin, character.x - bw + charW * 0.22) : character.x + charW * 0.78;
+    by = charMouth[1] - bubbleH / 2;
+  }
+  const cx = bx + bw / 2, cy = by + bubbleH / 2;
+  const mouthPt: [number, number] = mouth ?? charMouth ?? [flip ? bx + bw + tailLength + tailGap : bx - tailLength - tailGap, cy];
+  // tail edge = dominant direction toward mouth
+  const dxm = mouthPt[0] - cx, dym = mouthPt[1] - cy;
+  const edge: 'left'|'right'|'top'|'bottom' =
+    Math.abs(dxm) / bw > Math.abs(dym) / bubbleH ? (dxm < 0 ? 'left' : 'right') : (dym < 0 ? 'top' : 'bottom');
+  const base = edge === 'left' || edge === 'right'
+    ? Math.max(44, Math.min(bubbleH - 44, mouthPt[1] - by))
+    : Math.max(56, Math.min(bw - 56, mouthPt[0] - bx));
+  const basePt: [number, number] = edge === 'left' ? [0, base] : edge === 'right' ? [bw, base]
+    : edge === 'top' ? [base, 0] : [base, bubbleH];
+  const dx = mouthPt[0] - (bx + basePt[0]), dy = mouthPt[1] - (by + basePt[1]);
   const dist = Math.hypot(dx, dy) || 1;
-  const tipLen = Math.max(30, Math.min(tailLength, dist - tailGap));
-  const tipX = baseX + (dx / dist) * tipLen;
-  const tipY = baseY + (dy / dist) * tipLen;
-  const spread = 34;
+  const tipLen = Math.max(24, Math.min(tailLength, dist - tailGap));
+  const tip: [number, number] = [basePt[0] + (dx / dist) * tipLen, basePt[1] + (dy / dist) * tipLen];
   const border = state === 'idle' ? t.line : STATE_COLOR[state];
+  const d = bubblePath(bw, bubbleH, 26, edge, base, tip, 26);
 
   return (
     <div style={{
-      position: 'absolute', left: x, top: y, width, minHeight: bubbleH,
-      transform: `scale(${scale})`, transformOrigin: toLeft ? '100% 50%' : '0% 50%',
+      position: 'absolute', left: bx, top: by, width: bw, height: bubbleH,
+      transform: `scale(${scale})`, transformOrigin: '50% 50%',
       fontFamily: 'Arial,Helvetica,sans-serif', ...style,
     }}>
-      <svg style={{position: 'absolute', left: 0, top: 0, width, height: bubbleH, overflow: 'visible', pointerEvents: 'none'}}
-        viewBox={`0 0 ${width} ${bubbleH}`} preserveAspectRatio="none">
-        <polygon points={`${baseX},${baseY - spread} ${tipX},${tipY} ${baseX},${baseY + spread}`}
-          fill={t.bg} stroke={border} strokeWidth={5} strokeLinejoin="round" />
-        {/* cover the bubble border segment behind the tail base */}
-        <line x1={baseX} y1={baseY - spread + 4} x2={baseX} y2={baseY + spread - 4} stroke={t.bg} strokeWidth={7} />
+      <svg style={{position: 'absolute', left: 0, top: 0, overflow: 'visible', pointerEvents: 'none',
+        filter: 'drop-shadow(8px 10px 0 rgba(28,26,24,.16))'}}
+        width={bw} height={bubbleH} viewBox={`0 0 ${bw} ${bubbleH}`}>
+        <path d={d} fill={t.bg} stroke={border} strokeWidth={4} strokeLinejoin="round" />
       </svg>
       <div style={{
-        position: 'relative', background: t.bg, color: t.ink,
-        border: `5px solid ${border}`, borderRadius: 36,
-        boxShadow: '12px 14px 0 rgba(28,26,24,.18)',
-        padding: '30px 38px', fontSize, lineHeight: 1.18, fontWeight: 900, letterSpacing: -0.5,
+        position: 'relative', color: t.ink, height: '100%', boxSizing: 'border-box',
+        display: 'flex', flexDirection: 'column', justifyContent: 'center',
+        padding: '14px 30px', fontSize, lineHeight: 1.14, fontWeight: 900, letterSpacing: -0.5,
       }}>
-        {label && <div style={{fontSize: 20, letterSpacing: 3, color: t.muted, marginBottom: 10, fontWeight: 800}}>{label}</div>}
+        {label && <div style={{fontSize: 18, letterSpacing: 3, color: t.muted, marginBottom: 4, fontWeight: 800}}>{label}</div>}
         <div>{wordSpans}</div>
         {children}
       </div>
