@@ -1,53 +1,65 @@
-# Roadmap Content Engine — 2026-12-26
+# VideoCore — Roadmap & Progress
 
-Keputusan terkunci: makhluk hidup pixel art detail kode; dunia paper-cut; SDQ standar karakter (20 pose × 13 ekspresi × 13 viseme); caption atas maks 5 kata highlight, 3× besar 2–3 baris font mudah dibaca; safe zone bawah terisi; landscape 1920×1080 + portrait 1080×1920; konten bebas; mode A James / B karakter / C berdua.
-Penyelarasan: JVC workflow stage, Remotion primitif+render, Cinetic Studio arah+QC, James keputusan+publish.
+Terakhir diperbarui: 2026-12-27. Repo: `DeathlineBonker/video-core` (sinkronisasi ringan via custom GitHub MCP; tanpa raw media/binary berat/node_modules).
 
-## Folder
+## Keputusan terkunci
+
+- **Ilham** adalah nama orang/karakter. **SDQ** adalah brand-nya (tulisan kaos tetap SDQ). Registry utama `ilham`; `sdq` alias deprecated untuk cue lama.
+- Content engine berbasis kode untuk landscape 1920×1080 + portrait 1080×1920, Reels + YouTube long-form, konten general. Tiga mode: James saja, karakter saja, berdua.
+- Primitif/component = full code file (sumber kebenaran, mudah refine/reuse/replicate). PNG/MP4/contact sheet hanya preview/output.
+- **Art direction:** pixel art default (karakter, makhluk hidup, properti storytelling, aksen background, ilustrasi fokus). Garis bersih/paper-cut bila keterbacaan/scaling jelas lebih baik: browser, terminal, code editor, chart, diagram, UI banyak teks. Konsistensi dari palet/grid/outline/shadow yang sama. Palet: warm paper `#FBF9F5`, soot `#1C1A18`, sage `#3F5244`, dark plate `#181816`; anti-hype, tanpa purple gradient.
+- Background tempat detail untuk storytelling; explanation/ilustrasi memakai background agak polos.
+- **Layout fleksibel rapi ala JVC/Jack Vancliff:** space dimaksimalkan, tidak ada area kosong kecuali safe zone yang terisi BottomBar. Karakter tidak terkunci di pojok: kecil di tepi bila ilustrasi/component dominan, di tengah bila objek minimal dan karakter fokus.
+- Caption maks 5 kata tampil, kata diucapkan di-highlight. Mode `bubble` (ChatBubble) dan `top` (cadangan). Ekspresi/mulut sinkron caption+topik; SFX tepat di beat visual/transcript.
+
+## Status per 2026-12-27
+
+| Area | Status | Bukti/catatan |
+|---|---|---|
+| Fase 0 setup mesin | Pass teknis | Remotion 4.0.545, Node, Python, FFmpeg di VM Muse; Cinetic + Remotion |
+| Fase 1 panggung/layout | Pass teknis, person check pending | Stage, BottomBar, caption, proof portrait/landscape |
+| Fase 2 karakter Ilham | Pass teknis, person check pending | Sprite tersimpan tidak digambar ulang; backward cap default, hair8-shaggy varian tanpa cap; 8 outfit × 9 head variant |
+| Standarisasi karakter | Pass teknis, person check pending | Ilham/Is/Nara/Kai satu kontrak: 20 pose, 13 ekspresi, 13 viseme, `gaze/blink/intensity/height/style`. Karakter baru = skin di `CharacterEngine`, otomatis dapat standar; tinggal daftar nama di registry |
+| Fase 3 dunia/props/background | Pass teknis, person check pending | 34 props `Thing`, 8 background tempat landscape siang, stage polos |
+| Fase 4 gerak/transisi/SFX/cue | Pass teknis, person check pending | Motion, transisi, 7 SFX synth, registry + validator cue menolak nama palsu |
+| Pareto components | Pass teknis, person check pending | Stage polos, props, motion, transisi, SFX; timing SFX retimed dinilai James akurat (belum eksplisit diterapkan ke source kanonis ParetoProof) |
+| Components batch 1 | Pass teknis, person check pending | `BrowserWindow`, `Terminal`, `CodeEditor`, `PhoneFrame`, `VideoFrame`, `Chart`, `DiagramNode`, `Arrow`, `LabelCard`; kontrak bersama `theme/state/width/height/progress/highlight/label/style/children` (bisa container/nesting) |
+| ChatBubble subtitle | Pass teknis, person check pending | Satu shape utuh compact minimalist, terikat+sejajar karakter, jarak wajar dari kepala, ekor menunjuk mulut tanpa menyentuh, maks 5 kata + highlight, mode top cadangan |
+| Layout presets | Pass teknis, person check pending | `illustration-corner`, `center-minimal`, `side`, `split` via `bubbleSceneLayout()`; validator cue menerima preset valid, menolak palsu |
+| Fase 5 gate raw nyata | **Blocked** | Menunggu raw James (screen+webcam+audio) atau naskah/TTS pilihan James |
+| Fase 6 ekspansi | Setelah Fase 5 | Karakter/component baru hanya dari kekurangan terbukti video nyata (Is/Nara/Kai sudah ada lebih dulu dari Lovable + standarisasi) |
+
+`npm run check` lulus pada audit 2026-12-27.
+
+## Batas jujur
+
+- Engine karakter Is/Nara/Kai masih hadap depan/flat, belum 3/4 realistis.
+- `gaze`/`intensity` pada Ilham diterima sebagai props kontrak, belum mengubah sprite terkunci.
+- Titik mulut ChatBubble dihitung dari posisi/skala karakter; belum otomatis mengikuti animasi pindah frame-by-frame.
+- Background tempat baru landscape siang; portrait + subuh/sore/malam belum lengkap.
+- Sinkronisasi caption-mulut-wajah-SFX ke transcript nyata belum terbukti (menunggu Fase 5).
+
+## Struktur
+
 ```
 content-engine/
-  ROADMAP.md                 satu-satunya dokumen
-  primitives/registry.json   primitif + parameter resmi (skema cue)
-  primitives/characters/     standar SDQ + kode
-  primitives/audio/sfx/      5 SFX
-  library -> stage-library   kode Remotion
-  tools/cues.py              validator cue + tabel timing
-  tools/project.py           scaffold + cek output stage
-  videos/_template/          template project 6 stage
-  videos/<slug>/             satu folder per video
+  ROADMAP.md                  dokumen status tunggal ini
+  primitives/registry.json    nama + parameter resmi semua primitif/component (skema cue)
+  primitives/characters/      STANDARD.md + kode/sprite Ilham
+  primitives/backgrounds/     8 background tempat (output generator)
+  primitives/audio/sfx/       7 SFX
+  tools/cues.py               validator cue
+  tools/project.py            scaffold + cek project video
+  videos/_template/           template 6 stage per video
+stage-library/                kode Remotion (characters, components, films/proof, motion, paper)
+docs/                         planning component + kontrak Fase 0–6 (di repo)
 ```
-Dokumen teori (docs/, README, CONTEXT, alignment, cue-schema) dihapus 2026-12-26: tidak dipakai cue, tidak berdampak.
 
-## Project video: 6 stage, output = input stage berikutnya
-| Stage | Output wajib |
-|---|---|
-| 00_brief | brief.md + raw/ (naskah performance / raw screen-webcam-audio / musik) |
-| 01_voice | voice.mp3 utuh |
-| 02_transcript | words.json + transcript.md (caption/viseme/timing sinkron dari sini) |
-| 03_cues | cues.md lulus tools/cues.py + tabel timing |
-| 04_scene | scene Remotion + contact-sheet.png, person check |
-| 05_render | landscape.mp4 + portrait.mp4 + qc.md, publish atas instruksi James |
+Project video 6 stage: `00_brief → 01_voice → 02_transcript → 03_cues → 04_scene → 05_render`; output stage = input berikutnya.
 
-Buat project: `tools/project.py new <slug>` · Cek kelengkapan: `tools/project.py check <slug>`
+## Berikutnya
 
-## Progress
-| Item | Status | Evidence |
-|---|---|---|
-| Setup Cinetic+Remotion VM | Selesai | Remotion 4.0.545, Python 3.12.3, FFmpeg 9.1 |
-| Panggung/layout fondasi | Selesai | caption atas 5 kata, BottomBar, proof 15s 2 format |
-| Karakter SDQ | Selesai | 20×13×13, sprite tersimpan 0 piksel beda |
-| Primitif paper-cut/gerak/suara | v1 selesai | Thing 21, Thread+packet, Stage lokasi×waktu, 5 SFX |
-| Registry + validator | Selesai | registry v2; cues.py OK 1 beat, menolak thing tak dikenal (teruji 2026-12-26) |
-| Organisasi + template 6 stage | Selesai | dokumen teori dihapus; project.py scaffold+check teruji |
-| Fase 2 karakter Ilham (brand SDQ) | Pass teknis | 20 pose, 182 face layer, npm check lulus; person check pending |
-| Fase 3 dunia paper-cut | Pass teknis | Thing 21, Stage lokasi/waktu, primitives-sheet |
-| Fase 4 gerak/suara/cue | Pass teknis | cues.py OK + menolak palsu, 5 SFX, proof 2 format 15.019s |
-| Fase 6 karakter kedua | Blocked setelah Fase 5 | dari cue gate nyata |
-| Gate video raw nyata | Blocked | menunggu raw James |
-
-## Berikutnya — inisiatif, urutan tetap
-1. **Gate raw nyata (prioritas 1):** James upload satu raw screen+webcam+audio (atau naskah performance untuk TTS). Muse jalan 00→05 tanpa tanya per langkah: voice → transcript words.json → cues.md person check James → scene contact sheet → render landscape+portrait+QC. Gate lulus = pipeline terbukti; gagal = perbaiki primitif, bukan tambah fitur.
-2. **Karakter kedua standar SDQ:** dibuat dari kebutuhan cue video gate itu, parameter identitas saja (20 pose × 13 ekspresi × 13 viseme sama), bukan sebelum ada cue nyata.
-3. Ekspansi primitif hanya dari kekurangan yang terbukti di gate.
-
-Menunggu James: raw pertama. Tanpa raw, tidak ada ekspansi baru.
+1. **Person check James:** Fase 0–4, Pareto proof, contact sheet Ilham/Is/Nara/Kai, components batch 1, ChatBubble + layout presets. Teknis selesai ≠ pass sebelum dicek.
+2. **Fase 5 gate raw nyata:** James upload raw pertama; pipeline jalan 00→05, transcript menggerakkan caption/viseme/ekspresi/SFX.
+3. Ekspansi hanya dari kekurangan terbukti di video nyata, bukan spekulatif.
+4. Sinkronisasi ke GitHub hanya file kode/konteks ringan via custom MCP `mcp.nulis.in`, bukan GitHub Connector bawaan.
