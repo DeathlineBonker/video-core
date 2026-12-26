@@ -41,13 +41,18 @@ export interface ChatBubbleProps extends VideoComponentProps {
 
 export interface BubbleSceneRect {x: number; y: number; width: number; height: number}
 /**
- * bubbleSceneLayout — NO wasted space layout.
- * Illustration fills the ENTIRE frame down to the bottom safe zone;
- * character + bubble OVERLAY it (bound together, bubble aligned to the
- * character, stretching from beside the character to the scene edge).
- * Nothing is reserved blank for the caption; only the safe zone is set
- * aside, and it is filled by BottomBar. variant 'top' puts the
- * character+bubble strip over the top of the illustration instead.
+ * bubbleSceneLayout — JVC-reference composition (studied frame-by-frame
+ * 2026-12-27, layout proportions only, no assets/text copied):
+ * dark stage fills the whole frame; the ILLUSTRATION is the dominant
+ * panel occupying the upper ~72% (landscape) edge-to-edge; character is
+ * SMALL (~28% frame height) anchored bottom-left, overlapping the
+ * illustration's lower corner; the bubble is a LOW WIDE STRIP below the
+ * illustration, bound to the character (starts beside the char with a
+ * natural gap, stretches to the far edge, feet aligned with the strip,
+ * tail pointing up toward the mouth without touching). The bubble never
+ * overlays/covers the illustration and no blank area is reserved for it —
+ * the only set-aside space is the bottom safe zone (filled by BottomBar).
+ * variant 'overlay-top' mirrors it: strip+char on top, illustration below.
  */
 export function bubbleSceneLayout(opts: {
   sceneWidth: number; sceneHeight: number; format: 'landscape' | 'portrait';
@@ -55,28 +60,32 @@ export function bubbleSceneLayout(opts: {
   charHeight?: number; bubbleHeight?: number; margin?: number; bubbleGap?: number;
 }) {
   const {sceneWidth: W, sceneHeight: H, format} = opts;
+  const P = format === 'portrait';
   const variant = opts.variant ?? 'overlay-bottom';
   const side = opts.side ?? 'left';
-  const margin = opts.margin ?? (format === 'portrait' ? 28 : 36);
-  const safeZoneH = format === 'portrait' ? 92 : 72;
-  const charH = opts.charHeight ?? (format === 'portrait' ? 560 : 420);
-  const bubbleH = opts.bubbleHeight ?? (format === 'portrait' ? 190 : 176);
-  const illustration: BubbleSceneRect = {
-    x: margin, y: margin, width: W - margin * 2,
-    height: H - safeZoneH - margin * 2,
-  };
+  const margin = opts.margin ?? (P ? 28 : 36);
+  const safeZoneH = P ? 92 : 72;
+  const charH = opts.charHeight ?? (P ? 400 : 300);
+  const bubbleH = opts.bubbleHeight ?? (P ? 216 : 120);
+  const floorGap = P ? 40 : 34;           // strip bottom -> safe zone top
+  const illGap = P ? 26 : 24;             // illustration -> strip
+  const bubbleGap = opts.bubbleGap ?? (P ? 44 : 52); // char edge -> bubble edge
   const charW = charH * 0.6;
-  const charX = side === 'left' ? margin : W - margin - charW;
-  const charY = variant === 'overlay-bottom'
-    ? H - safeZoneH - charH
-    : margin;
+  const charX = side === 'left' ? margin + 8 : W - margin - 8 - charW;
+  const bubbleY = variant === 'overlay-bottom'
+    ? H - safeZoneH - floorGap - bubbleH
+    : margin + Math.max(0, charH - bubbleH); // strip bottom aligns char feet
+  const charY = bubbleY + bubbleH - charH;  // feet aligned with strip bottom
+  const illustration: BubbleSceneRect = variant === 'overlay-bottom'
+    ? {x: margin, y: margin, width: W - margin * 2,
+       height: bubbleY - illGap - margin}
+    : {x: margin, y: bubbleY + bubbleH + illGap, width: W - margin * 2,
+       height: H - safeZoneH - floorGap - (bubbleY + bubbleH + illGap)};
   const character = {x: charX, y: charY, height: charH};
   const mouth: [number, number] = [charX + charH * 0.3, charY + charH * 0.175];
-  const bubbleGap = opts.bubbleGap ?? (format === 'portrait' ? 56 : 72);
   const bubbleX = side === 'left' ? charX + charW + bubbleGap : margin;
   const bubble: BubbleSceneRect = {
-    x: bubbleX,
-    y: Math.max(margin, Math.min(H - safeZoneH - bubbleH, mouth[1] - bubbleH / 2)),
+    x: bubbleX, y: bubbleY,
     width: side === 'left' ? W - margin - bubbleX : charX - bubbleGap - margin,
     height: bubbleH,
   };
@@ -191,7 +200,7 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
   const tipLen = Math.max(24, Math.min(tailLength, dist - tailGap));
   const tip: [number, number] = [basePt[0] + (dx / dist) * tipLen, basePt[1] + (dy / dist) * tipLen];
   const border = state === 'idle' ? t.line : STATE_COLOR[state];
-  const d = bubblePath(bw, bubbleH, 26, edge, base, tip, 26);
+  const d = bubblePath(bw, bubbleH, 18, edge, base, tip, 20);
 
   return (
     <div style={{
@@ -200,14 +209,14 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
       fontFamily: 'Arial,Helvetica,sans-serif', ...style,
     }}>
       <svg style={{position: 'absolute', left: 0, top: 0, overflow: 'visible', pointerEvents: 'none',
-        filter: 'drop-shadow(8px 10px 0 rgba(28,26,24,.16))'}}
+        filter: 'drop-shadow(6px 8px 0 rgba(0,0,0,.35))'}}
         width={bw} height={bubbleH} viewBox={`0 0 ${bw} ${bubbleH}`}>
-        <path d={d} fill={t.bg} stroke={border} strokeWidth={4} strokeLinejoin="round" />
+        <path d={d} fill={t.bg} stroke={border} strokeWidth={3} strokeLinejoin="round" />
       </svg>
       <div style={{
         position: 'relative', color: t.ink, height: '100%', boxSizing: 'border-box',
         display: 'flex', flexDirection: 'column', justifyContent: 'center',
-        padding: '14px 30px', fontSize, lineHeight: 1.14, fontWeight: 900, letterSpacing: -0.5,
+        padding: '10px 34px', fontSize, lineHeight: 1.12, fontWeight: 800, letterSpacing: -0.5,
       }}>
         {label && <div style={{fontSize: 18, letterSpacing: 3, color: t.muted, marginBottom: 4, fontWeight: 800}}>{label}</div>}
         <div>{wordSpans}</div>

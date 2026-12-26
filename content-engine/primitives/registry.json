@@ -1860,7 +1860,7 @@
    ],
    "maxWords": 5,
    "highlight": "active-word",
-   "note": "ONE integrated SVG path (body+tail single shape), compact minimalist; bound to character, aligned to mouth, tail stops tailGap (default 54) short of mouth with natural breathing room — bubble edge sits bubbleGap (72 landscape/56 portrait) from character, bound/aligned but never stiff against the head; LAYOUT RULE: bubbleSceneLayout() full-bleed — illustration fills entire frame above bottom safe zone, char+bubble OVERLAY it (overlay-bottom/overlay-top, side left/right), bubble stretches char-to-edge; NO blank space reserved for caption, only safe zone set aside and filled by BottomBar; top = caption fallback",
+   "note": "ONE integrated SVG path (body+tail single shape), compact minimalist; bound to character, tail points toward mouth stopping tailGap short with natural breathing room (bubbleGap 52 landscape/44 portrait). LAYOUT RULE (JVC-reference composition studied 2026-12-27, proportions only): dark stage fills frame, illustration dominant panel upper ~72% landscape edge-to-edge, character small (~300px landscape/400 portrait) bottom-left overlapping illustration lower corner, bubble = LOW WIDE STRIP below illustration (120px landscape/216 portrait) starting beside char, feet aligned with strip, stretching to far edge; bubble never overlays illustration, no blank space reserved for caption, only bottom safe zone set aside and filled by BottomBar; overlay-top mirrors strip above illustration; top = caption fallback",
    "proof": "ChatBubbleSheet + ChatBubbleLandscape/Portrait",
    "placements": [
     "below",
