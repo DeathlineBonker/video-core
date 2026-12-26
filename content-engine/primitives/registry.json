@@ -1,0 +1,756 @@
+{
+  "version": 2,
+  "characters": {
+    "sdq": {
+      "poses": [
+        "idle",
+        "talk",
+        "wave",
+        "pointRight",
+        "pointLeft",
+        "pointUp",
+        "pointDown",
+        "explain",
+        "think",
+        "celebrate",
+        "pull",
+        "hold",
+        "count",
+        "reject",
+        "approve",
+        "walk",
+        "sit",
+        "surprised",
+        "open",
+        "close"
+      ],
+      "expressions": [
+        "neutral",
+        "smile",
+        "focus",
+        "confused",
+        "surprised",
+        "sad",
+        "angry",
+        "proud",
+        "tired",
+        "curious",
+        "confident",
+        "doubtful",
+        "laugh"
+      ],
+      "visemes": [
+        "rest",
+        "A",
+        "E",
+        "I",
+        "O",
+        "U",
+        "MBP",
+        "FV",
+        "SZ",
+        "L",
+        "R",
+        "teeth",
+        "tongue",
+        "blink"
+      ],
+      "identity": {
+        "cap": "sage backward cap (cap style 4, saved 2026-12-26)",
+        "hair": "front fringe under backward cap",
+        "shirt": "sage SDQ",
+        "pants": "long cream cargo",
+        "watch": true,
+        "bracelet": "string",
+        "grid": "144x240",
+        "variants": {
+          "shaggy-panjang": "hair style 8, long shaggy hair without cap, saved your_files/sdq-variants/sdq-shaggy-panjang.png"
+        }
+      },
+      "parameters": [
+        "pose",
+        "expression",
+        "viseme",
+        "intensity",
+        "gaze",
+        "position",
+        "facing",
+        "scale",
+        "outfit",
+        "headVariant",
+        "cap"
+      ],
+      "outfits": {
+        "sage-tee-cargo": {
+          "label": "Kaos sage SDQ + cargo panjang krem (default)",
+          "headVariants": [
+            "sage-baseball-sdq",
+            "black-snapback",
+            "cream-dad-cap",
+            "backward-cap",
+            "trucker-cap",
+            "five-panel",
+            "bucket-hat",
+            "rust-corduroy",
+            "hair8-shaggy"
+          ],
+          "sprites": {
+            "backward-cap": "primitives/characters/sdq/clothing/sage-tee-cargo-backward-cap.png",
+            "hair8": "primitives/characters/sdq/clothing/sage-tee-cargo-hair8.png"
+          },
+          "native": {
+            "backward-cap": "primitives/characters/sdq/clothing/sage-tee-cargo-backward-cap-native.png",
+            "hair8": "primitives/characters/sdq/clothing/sage-tee-cargo-hair8-native.png"
+          },
+          "bodyPattern": "stage-library/public/sdq/variants/body-{outfit}-{headVariant}-{pose}.png",
+          "poses": [
+            "idle",
+            "talk",
+            "wave",
+            "pointRight",
+            "pointLeft",
+            "pointUp",
+            "pointDown",
+            "explain",
+            "think",
+            "celebrate",
+            "pull",
+            "hold",
+            "count",
+            "reject",
+            "approve",
+            "walk",
+            "sit",
+            "surprised",
+            "open",
+            "close"
+          ]
+        },
+        "hoodie-jeans": {
+          "label": "Hoodie hitam + jeans",
+          "headVariants": [
+            "sage-baseball-sdq",
+            "black-snapback",
+            "cream-dad-cap",
+            "backward-cap",
+            "trucker-cap",
+            "five-panel",
+            "bucket-hat",
+            "rust-corduroy",
+            "hair8-shaggy"
+          ],
+          "sprites": {
+            "backward-cap": "primitives/characters/sdq/clothing/black-hoodie-jeans-backward-cap.png",
+            "hair8": "primitives/characters/sdq/clothing/black-hoodie-jeans-hair8.png"
+          },
+          "native": {
+            "backward-cap": "primitives/characters/sdq/clothing/black-hoodie-jeans-backward-cap-native.png",
+            "hair8": "primitives/characters/sdq/clothing/black-hoodie-jeans-hair8-native.png"
+          },
+          "bodyPattern": "stage-library/public/sdq/variants/body-{outfit}-{headVariant}-{pose}.png",
+          "poses": [
+            "idle",
+            "talk",
+            "wave",
+            "pointRight",
+            "pointLeft",
+            "pointUp",
+            "pointDown",
+            "explain",
+            "think",
+            "celebrate",
+            "pull",
+            "hold",
+            "count",
+            "reject",
+            "approve",
+            "walk",
+            "sit",
+            "surprised",
+            "open",
+            "close"
+          ]
+        },
+        "cream-overshirt": {
+          "label": "Overshirt krem",
+          "headVariants": [
+            "sage-baseball-sdq",
+            "black-snapback",
+            "cream-dad-cap",
+            "backward-cap",
+            "trucker-cap",
+            "five-panel",
+            "bucket-hat",
+            "rust-corduroy",
+            "hair8-shaggy"
+          ],
+          "sprites": {
+            "backward-cap": "primitives/characters/sdq/clothing/cream-overshirt-backward-cap.png",
+            "hair8": "primitives/characters/sdq/clothing/cream-overshirt-hair8.png"
+          },
+          "native": {
+            "backward-cap": "primitives/characters/sdq/clothing/cream-overshirt-backward-cap-native.png",
+            "hair8": "primitives/characters/sdq/clothing/cream-overshirt-hair8-native.png"
+          },
+          "bodyPattern": "stage-library/public/sdq/variants/body-{outfit}-{headVariant}-{pose}.png",
+          "poses": [
+            "idle",
+            "talk",
+            "wave",
+            "pointRight",
+            "pointLeft",
+            "pointUp",
+            "pointDown",
+            "explain",
+            "think",
+            "celebrate",
+            "pull",
+            "hold",
+            "count",
+            "reject",
+            "approve",
+            "walk",
+            "sit",
+            "surprised",
+            "open",
+            "close"
+          ]
+        },
+        "rust-bomber": {
+          "label": "Bomber rust",
+          "headVariants": [
+            "sage-baseball-sdq",
+            "black-snapback",
+            "cream-dad-cap",
+            "backward-cap",
+            "trucker-cap",
+            "five-panel",
+            "bucket-hat",
+            "rust-corduroy",
+            "hair8-shaggy"
+          ],
+          "sprites": {
+            "backward-cap": "primitives/characters/sdq/clothing/rust-bomber-backward-cap.png",
+            "hair8": "primitives/characters/sdq/clothing/rust-bomber-hair8.png"
+          },
+          "native": {
+            "backward-cap": "primitives/characters/sdq/clothing/rust-bomber-backward-cap-native.png",
+            "hair8": "primitives/characters/sdq/clothing/rust-bomber-hair8-native.png"
+          },
+          "bodyPattern": "stage-library/public/sdq/variants/body-{outfit}-{headVariant}-{pose}.png",
+          "poses": [
+            "idle",
+            "talk",
+            "wave",
+            "pointRight",
+            "pointLeft",
+            "pointUp",
+            "pointDown",
+            "explain",
+            "think",
+            "celebrate",
+            "pull",
+            "hold",
+            "count",
+            "reject",
+            "approve",
+            "walk",
+            "sit",
+            "surprised",
+            "open",
+            "close"
+          ]
+        },
+        "navy-work-shirt": {
+          "label": "Work shirt navy",
+          "headVariants": [
+            "sage-baseball-sdq",
+            "black-snapback",
+            "cream-dad-cap",
+            "backward-cap",
+            "trucker-cap",
+            "five-panel",
+            "bucket-hat",
+            "rust-corduroy",
+            "hair8-shaggy"
+          ],
+          "sprites": {
+            "backward-cap": "primitives/characters/sdq/clothing/navy-work-shirt-backward-cap.png",
+            "hair8": "primitives/characters/sdq/clothing/navy-work-shirt-hair8.png"
+          },
+          "native": {
+            "backward-cap": "primitives/characters/sdq/clothing/navy-work-shirt-backward-cap-native.png",
+            "hair8": "primitives/characters/sdq/clothing/navy-work-shirt-hair8-native.png"
+          },
+          "bodyPattern": "stage-library/public/sdq/variants/body-{outfit}-{headVariant}-{pose}.png",
+          "poses": [
+            "idle",
+            "talk",
+            "wave",
+            "pointRight",
+            "pointLeft",
+            "pointUp",
+            "pointDown",
+            "explain",
+            "think",
+            "celebrate",
+            "pull",
+            "hold",
+            "count",
+            "reject",
+            "approve",
+            "walk",
+            "sit",
+            "surprised",
+            "open",
+            "close"
+          ]
+        },
+        "batik": {
+          "label": "Kemeja batik",
+          "headVariants": [
+            "sage-baseball-sdq",
+            "black-snapback",
+            "cream-dad-cap",
+            "backward-cap",
+            "trucker-cap",
+            "five-panel",
+            "bucket-hat",
+            "rust-corduroy",
+            "hair8-shaggy"
+          ],
+          "sprites": {
+            "backward-cap": "primitives/characters/sdq/clothing/batik-shirt-backward-cap.png",
+            "hair8": "primitives/characters/sdq/clothing/batik-shirt-hair8.png"
+          },
+          "native": {
+            "backward-cap": "primitives/characters/sdq/clothing/batik-shirt-backward-cap-native.png",
+            "hair8": "primitives/characters/sdq/clothing/batik-shirt-hair8-native.png"
+          },
+          "bodyPattern": "stage-library/public/sdq/variants/body-{outfit}-{headVariant}-{pose}.png",
+          "poses": [
+            "idle",
+            "talk",
+            "wave",
+            "pointRight",
+            "pointLeft",
+            "pointUp",
+            "pointDown",
+            "explain",
+            "think",
+            "celebrate",
+            "pull",
+            "hold",
+            "count",
+            "reject",
+            "approve",
+            "walk",
+            "sit",
+            "surprised",
+            "open",
+            "close"
+          ]
+        },
+        "denim-jacket": {
+          "label": "Jaket denim",
+          "headVariants": [
+            "sage-baseball-sdq",
+            "black-snapback",
+            "cream-dad-cap",
+            "backward-cap",
+            "trucker-cap",
+            "five-panel",
+            "bucket-hat",
+            "rust-corduroy",
+            "hair8-shaggy"
+          ],
+          "sprites": {
+            "backward-cap": "primitives/characters/sdq/clothing/denim-jacket-backward-cap.png",
+            "hair8": "primitives/characters/sdq/clothing/denim-jacket-hair8.png"
+          },
+          "native": {
+            "backward-cap": "primitives/characters/sdq/clothing/denim-jacket-backward-cap-native.png",
+            "hair8": "primitives/characters/sdq/clothing/denim-jacket-hair8-native.png"
+          },
+          "bodyPattern": "stage-library/public/sdq/variants/body-{outfit}-{headVariant}-{pose}.png",
+          "poses": [
+            "idle",
+            "talk",
+            "wave",
+            "pointRight",
+            "pointLeft",
+            "pointUp",
+            "pointDown",
+            "explain",
+            "think",
+            "celebrate",
+            "pull",
+            "hold",
+            "count",
+            "reject",
+            "approve",
+            "walk",
+            "sit",
+            "surprised",
+            "open",
+            "close"
+          ]
+        },
+        "blazer-formal": {
+          "label": "Blazer formal",
+          "headVariants": [
+            "sage-baseball-sdq",
+            "black-snapback",
+            "cream-dad-cap",
+            "backward-cap",
+            "trucker-cap",
+            "five-panel",
+            "bucket-hat",
+            "rust-corduroy",
+            "hair8-shaggy"
+          ],
+          "sprites": {
+            "backward-cap": "primitives/characters/sdq/clothing/blazer-formal-backward-cap.png",
+            "hair8": "primitives/characters/sdq/clothing/blazer-formal-hair8.png"
+          },
+          "native": {
+            "backward-cap": "primitives/characters/sdq/clothing/blazer-formal-backward-cap-native.png",
+            "hair8": "primitives/characters/sdq/clothing/blazer-formal-hair8-native.png"
+          },
+          "bodyPattern": "stage-library/public/sdq/variants/body-{outfit}-{headVariant}-{pose}.png",
+          "poses": [
+            "idle",
+            "talk",
+            "wave",
+            "pointRight",
+            "pointLeft",
+            "pointUp",
+            "pointDown",
+            "explain",
+            "think",
+            "celebrate",
+            "pull",
+            "hold",
+            "count",
+            "reject",
+            "approve",
+            "walk",
+            "sit",
+            "surprised",
+            "open",
+            "close"
+          ]
+        }
+      },
+      "headVariants": {
+        "sage-baseball-sdq": "topi baseball sage SDQ",
+        "black-snapback": "snapback hitam",
+        "cream-dad-cap": "dad cap krem",
+        "backward-cap": "topi cap terbalik sage (default)",
+        "trucker-cap": "trucker cap",
+        "five-panel": "five panel cap",
+        "bucket-hat": "bucket hat",
+        "rust-corduroy": "cap corduroy rust",
+        "hair8-shaggy": "rambut shaggy panjang tanpa cap (gaya 8)"
+      },
+      "caps": {
+        "sage-baseball-sdq": {
+          "label": "topi baseball sage SDQ",
+          "sprite": "primitives/characters/sdq/caps/sage-baseball-sdq.png",
+          "native": "primitives/characters/sdq/caps/sage-baseball-sdq-native.png"
+        },
+        "black-snapback": {
+          "label": "snapback hitam",
+          "sprite": "primitives/characters/sdq/caps/black-snapback.png",
+          "native": "primitives/characters/sdq/caps/black-snapback-native.png"
+        },
+        "cream-dad-cap": {
+          "label": "dad cap krem",
+          "sprite": "primitives/characters/sdq/caps/cream-dad-cap.png",
+          "native": "primitives/characters/sdq/caps/cream-dad-cap-native.png"
+        },
+        "backward-cap": {
+          "label": "topi cap terbalik sage (default)",
+          "sprite": "primitives/characters/sdq/caps/backward-cap.png",
+          "native": "primitives/characters/sdq/caps/backward-cap-native.png"
+        },
+        "trucker-cap": {
+          "label": "trucker cap",
+          "sprite": "primitives/characters/sdq/caps/trucker-cap.png",
+          "native": "primitives/characters/sdq/caps/trucker-cap-native.png"
+        },
+        "five-panel": {
+          "label": "five panel cap",
+          "sprite": "primitives/characters/sdq/caps/five-panel.png",
+          "native": "primitives/characters/sdq/caps/five-panel-native.png"
+        },
+        "bucket-hat": {
+          "label": "bucket hat",
+          "sprite": "primitives/characters/sdq/caps/bucket-hat.png",
+          "native": "primitives/characters/sdq/caps/bucket-hat-native.png"
+        },
+        "rust-corduroy": {
+          "label": "cap corduroy rust",
+          "sprite": "primitives/characters/sdq/caps/rust-corduroy.png",
+          "native": "primitives/characters/sdq/caps/rust-corduroy-native.png"
+        }
+      },
+      "variantLayers": {
+        "bodyCount": 1440,
+        "formula": "8 outfits x 9 headVariants x 20 poses",
+        "faceCount": 182,
+        "faceFormula": "13 expressions x (13 visemes + blink), shared across all outfits/caps",
+        "totalCombinations": 262080,
+        "generator": "stage-library/scripts/generate_sdq_variants.py",
+        "component": "stage-library/src/characters/SdqActor.tsx props outfit/headVariant/pose/expression/viseme",
+        "proof": "your_files/sdq-outfit-cap-proof.png"
+      }
+    }
+  },
+  "things": [
+    "envelope",
+    "cloud",
+    "box",
+    "container",
+    "stack",
+    "queue",
+    "compare",
+    "clock",
+    "plug",
+    "database",
+    "arrow",
+    "change",
+    "document",
+    "screen",
+    "house",
+    "tree",
+    "key",
+    "lock",
+    "chart",
+    "loop",
+    "path",
+    "label-card",
+    "check",
+    "cross",
+    "question",
+    "exclaim",
+    "number-badge",
+    "phone",
+    "laptop",
+    "money",
+    "calendar",
+    "map-pin",
+    "progress-bar",
+    "gauge"
+  ],
+  "stage": {
+    "surfaces": [
+      "plain-warm-paper",
+      "graphpaper",
+      "board",
+      "sky-plain",
+      "dark-plate",
+      "sky"
+    ],
+    "times": [
+      "subuh",
+      "siang",
+      "sore",
+      "malam"
+    ],
+    "locations": [
+      "studio",
+      "home",
+      "outdoor",
+      "plain",
+      "halaman-rumah",
+      "kebun",
+      "ruang-kerja",
+      "jalan-kampung",
+      "warung",
+      "kafe",
+      "pantai",
+      "pegunungan-desa"
+    ],
+    "formats": [
+      "landscape",
+      "portrait"
+    ],
+    "modes": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  "transitions": [
+    "continuous",
+    "pop",
+    "slide-left",
+    "slide-right",
+    "rise",
+    "paper-wipe",
+    "zoom-through",
+    "none"
+  ],
+  "sfx": [
+    "pop",
+    "thread",
+    "packet",
+    "click",
+    "done",
+    "whoosh",
+    "error"
+  ],
+  "caption": {
+    "maxWords": 5,
+    "position": "top",
+    "highlight": "active-word",
+    "lines": "2-3",
+    "font": "readable-sans",
+    "size": "3x"
+  },
+  "thingParameters": [
+    "shape",
+    "state",
+    "label",
+    "position",
+    "scale",
+    "color",
+    "value"
+  ],
+  "motion": [
+    "pop",
+    "slide",
+    "rise",
+    "thread-draw",
+    "packet-travel",
+    "highlight-pulse",
+    "count-up",
+    "morph-change",
+    "camera-pan-zoom",
+    "parallax"
+  ],
+  "rawLayer": [
+    "pip",
+    "full",
+    "screen",
+    "blurZones"
+  ],
+  "bottomBar": {
+    "alwaysFilled": true,
+    "text": "SDQ · SELF DEV QUEST",
+    "progress": true
+  },
+  "stages": {
+    "00_brief": [
+      "brief.md",
+      "raw/"
+    ],
+    "01_voice": [
+      "voice.mp3"
+    ],
+    "02_transcript": [
+      "words.json",
+      "transcript.md"
+    ],
+    "03_cues": [
+      "cues.md"
+    ],
+    "04_scene": [
+      "contact-sheet.png"
+    ],
+    "05_render": [
+      "landscape.mp4",
+      "portrait.mp4",
+      "qc.md"
+    ]
+  },
+  "backgrounds": {
+    "style": "paper-cut layered, brand palette (warm paper/soot/sage), character pixel art stands at edge, center free for primitives",
+    "format": "1280x720 landscape PNG, generator stage-library/scripts/generate_backgrounds.py",
+    "parameters": [
+      "place",
+      "timeOfDay (planned overlay)",
+      "format"
+    ],
+    "places": {
+      "halaman-rumah": {
+        "label": "Halaman depan rumah",
+        "file": "primitives/backgrounds/halaman-rumah.png"
+      },
+      "kebun": {
+        "label": "Kebun",
+        "file": "primitives/backgrounds/kebun.png"
+      },
+      "ruang-kerja": {
+        "label": "Ruang kerja / studio",
+        "file": "primitives/backgrounds/ruang-kerja.png"
+      },
+      "jalan-kampung": {
+        "label": "Jalan kampung",
+        "file": "primitives/backgrounds/jalan-kampung.png"
+      },
+      "warung": {
+        "label": "Warung",
+        "file": "primitives/backgrounds/warung.png"
+      },
+      "kafe": {
+        "label": "Kafe",
+        "file": "primitives/backgrounds/kafe.png"
+      },
+      "pantai": {
+        "label": "Pantai",
+        "file": "primitives/backgrounds/pantai.png"
+      },
+      "pegunungan-desa": {
+        "label": "Pegunungan desa",
+        "file": "primitives/backgrounds/pegunungan-desa.png"
+      }
+    },
+    "usage": {
+      "storytelling": {
+        "places": [
+          "halaman-rumah",
+          "kebun",
+          "ruang-kerja",
+          "jalan-kampung",
+          "warung",
+          "kafe",
+          "pantai",
+          "pegunungan-desa"
+        ],
+        "note": "latar tempat paper-cut untuk storytelling; tersimpan, karakter di pinggir, tengah bebas"
+      },
+      "explanation": {
+        "places": [
+          "plain-warm-paper",
+          "graphpaper",
+          "board",
+          "sky-plain",
+          "dark-plate"
+        ],
+        "note": "latar agak polos untuk explanation/ilustrasi agar primitif terbaca; graphpaper/board/sky sudah ada di Stage, plain-warm-paper/dark-plate dari token brand"
+      }
+    }
+  },
+  "pareto": {
+    "status": "executed",
+    "components": [
+      "Stage plain-warm-paper/dark-plate/sky-plain",
+      "label-card",
+      "check/cross",
+      "question/exclaim",
+      "number-badge",
+      "phone/laptop",
+      "money/calendar/map-pin",
+      "progress-bar/gauge",
+      "highlight-pulse",
+      "count-up",
+      "camera-pan-zoom/parallax",
+      "paper-wipe",
+      "zoom-through",
+      "whoosh",
+      "error"
+    ]
+  }
+}
