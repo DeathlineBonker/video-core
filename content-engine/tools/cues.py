@@ -33,6 +33,8 @@ def main():
       if key not in spec['parameters']: errors.append(f'{name}: unknown parameter {key} for {comp}')
       elif key=='theme' and val not in spec['themes']: errors.append(f'{name}: unknown theme {val}')
       elif key=='state' and val not in spec['states']: errors.append(f'{name}: unknown state {val}')
+   for cmode in re.findall(r'caption:\s*(\w+)',line):
+    if cmode not in reg.get('caption',{}).get('modes',['top']): errors.append(f'{name}: unknown caption mode {cmode}')
    for actor in re.findall(r'actor:\s*([\w-]+)',line):
     if actor not in reg['characters']: errors.append(f'{name}: unknown actor {actor}')
    for shape in re.findall(r'thing:\s*(\w+)',line):
