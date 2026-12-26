@@ -41,56 +41,185 @@ export interface ChatBubbleProps extends VideoComponentProps {
 
 export interface BubbleSceneRect {x: number; y: number; width: number; height: number}
 /**
- * bubbleSceneLayout — JVC-reference composition (studied frame-by-frame
- * 2026-12-27, layout proportions only, no assets/text copied):
- * dark stage fills the whole frame; the ILLUSTRATION is the dominant
- * panel occupying the upper ~72% (landscape) edge-to-edge; character is
- * SMALL (~28% frame height) anchored bottom-left, overlapping the
- * illustration's lower corner; the bubble is a LOW WIDE STRIP below the
- * illustration, bound to the character (starts beside the char with a
- * natural gap, stretches to the far edge, feet aligned with the strip,
- * tail pointing up toward the mouth without touching). The bubble never
- * overlays/covers the illustration and no blank area is reserved for it —
- * the only set-aside space is the bottom safe zone (filled by BottomBar).
- * variant 'overlay-top' mirrors it: strip+char on top, illustration below.
+ * Flexible JVC-like layout presets (Jack Vancliff reference studied
+ * frame-by-frame 2026-12-27; proportions/hierarchy only, no assets/text
+ * copied). The rule is TIDY SPACE USE, not a fixed corner character:
+ *  - 'illustration-corner': illustration dominant, small character at an
+ *    edge/corner, low bubble strip below the illustration.
+ *  - 'center-minimal': character is the focus near center, objects are
+ *    minimal (1-2 slots), bubble bound beside/above the character.
+ *  - 'side': character owns one side at medium scale, illustration owns
+ *    the other side, bubble strip bound under/beside the character.
+ *  - 'split': illustration and character+bubble split the frame in two
+ *    tidy zones (columns landscape, rows portrait).
+ * Every preset: dark stage fills the frame, no blank area is reserved
+ * for the bubble, the only set-aside space is the bottom safe zone
+ * (filled by BottomBar), bubble is one integrated shape bound to and
+ * aligned with the character with a natural gap, tail pointing toward
+ * the mouth without touching.
  */
-export function bubbleSceneLayout(opts: {
+export type LayoutPreset = 'illustration-corner' | 'center-minimal' | 'side' | 'split';
+export const LAYOUT_PRESETS: LayoutPreset[] = ['illustration-corner', 'center-minimal', 'side', 'split'];
+export interface BubbleSceneLayoutOptions {
   sceneWidth: number; sceneHeight: number; format: 'landscape' | 'portrait';
+  preset?: LayoutPreset;
+  /** legacy: overlay-top mirrors illustration-corner */
   variant?: 'overlay-bottom' | 'overlay-top'; side?: 'left' | 'right';
   charHeight?: number; bubbleHeight?: number; margin?: number; bubbleGap?: number;
-}) {
+}
+export interface BubbleSceneLayout {
+  preset: LayoutPreset; side: 'left' | 'right';
+  illustration: BubbleSceneRect;
+  /** minimal-object slots (center-minimal); empty for other presets */
+  objectSlots: BubbleSceneRect[];
+  character: {x: number; y: number; height: number};
+  mouth: [number, number];
+  bubble: BubbleSceneRect;
+  /** tail length so tip points at mouth with natural gap, never touching head */
+  tailLength: number;
+  safeZone: BubbleSceneRect; margin: number; safeZoneH: number;
+}
+export function bubbleSceneLayout(opts: BubbleSceneLayoutOptions): BubbleSceneLayout {
   const {sceneWidth: W, sceneHeight: H, format} = opts;
   const P = format === 'portrait';
-  const variant = opts.variant ?? 'overlay-bottom';
+  const preset = opts.preset ?? 'illustration-corner';
   const side = opts.side ?? 'left';
   const margin = opts.margin ?? (P ? 28 : 36);
   const safeZoneH = P ? 92 : 72;
+  const floorGap = P ? 40 : 34;
+  const illGap = P ? 26 : 24;
+  const bubbleGap = opts.bubbleGap ?? (P ? 44 : 52);
+  const usableH = H - safeZoneH;
+  const safeZone: BubbleSceneRect = {x: 0, y: H - safeZoneH, width: W, height: safeZoneH};
+  const finish = (illustration: BubbleSceneRect, objectSlots: BubbleSceneRect[],
+    character: {x: number; y: number; height: number}, bubble: BubbleSceneRect): BubbleSceneLayout => ({
+    preset, side, illustration, objectSlots, character,
+    mouth: [character.x + character.height * 0.3, character.y + character.height * 0.175],
+    bubble,
+    tailLength: (() => {
+      const mx = character.x + character.height * 0.3, my = character.y + character.height * 0.175;
+      const cx = Math.max(bubble.x, Math.min(bubble.x + bubble.width, mx));
+      const cy = Math.max(bubble.y, Math.min(bubble.y + bubble.height, my));
+      return Math.max(80, Math.min(340, Math.hypot(mx - cx, my - cy) - 90));
+    })(),
+    safeZone, margin, safeZoneH,
+  });
+
+  if (preset === 'center-minimal') {
+    // Character is the focus; backdrop panel fills the usable frame so
+    // there is no empty stage, objects stay minimal in side slots.
+    const illustration: BubbleSceneRect = {x: margin, y: margin, width: W - margin * 2,
+      height: usableH - floorGap - margin};
+    if (P) {
+      const charH = opts.charHeight ?? 900;
+      const charW = charH * 0.6;
+      const bubbleH = opts.bubbleHeight ?? 240;
+      // bubble above the character, tail points DOWN toward the mouth
+      const bubble: BubbleSceneRect = {x: margin + 36, y: margin + 36,
+        width: W - (margin + 36) * 2, height: bubbleH};
+      const character = {x: (W - charW) / 2, y: bubble.y + bubbleH + 140, height: charH};
+      const slotY = character.y + charH + 44;
+      const slotH = illustration.y + illustration.height - slotY - 36;
+      const slotW = (illustration.width - 72 - 32) / 2;
+      const objectSlots: BubbleSceneRect[] = slotH > 120 ? [
+        {x: margin + 36, y: slotY, width: slotW, height: slotH},
+        {x: margin + 36 + slotW + 32, y: slotY, width: slotW, height: slotH},
+      ] : [];
+      return finish(illustration, objectSlots, character, bubble);
+    }
+    const charH = opts.charHeight ?? 640;
+    const charW = charH * 0.6;
+    // group (object + character + bubble) centered as one tidy unit
+    const character = {x: W / 2 - charW * 0.72, y: usableH - floorGap - charH - 56, height: charH};
+    const bubbleH = opts.bubbleHeight ?? 190;
+    const bubbleX = character.x + charW + bubbleGap + 28;
+    const bubble: BubbleSceneRect = {x: bubbleX, y: character.y + charH * 0.175 - bubbleH / 2 + 24,
+      width: W - margin - 36 - bubbleX, height: bubbleH};
+    const slotW = character.x - margin - 36 - 44;
+    const objectSlots: BubbleSceneRect[] = slotW > 220 ? [
+      {x: margin + 36, y: character.y + 120, width: slotW, height: 360},
+    ] : [];
+    return finish(illustration, objectSlots, character, bubble);
+  }
+
+  if (preset === 'side') {
+    const charH = opts.charHeight ?? (P ? 640 : 560);
+    const charW = charH * 0.6;
+    const bubbleH = opts.bubbleHeight ?? (P ? 300 : 150);
+    if (P) {
+      const illustration: BubbleSceneRect = {x: margin, y: margin, width: W - margin * 2,
+        height: usableH - floorGap - bubbleH - illGap - margin - 180};
+      const bubbleY = usableH - floorGap - bubbleH;
+      const charX = side === 'left' ? margin + 8 : W - margin - 8 - charW;
+      const character = {x: charX, y: bubbleY + bubbleH - charH, height: charH};
+      const bubbleX = side === 'left' ? charX + charW + bubbleGap : margin;
+      const bubble: BubbleSceneRect = {x: bubbleX, y: bubbleY,
+        width: side === 'left' ? W - margin - bubbleX : charX - bubbleGap - margin, height: bubbleH};
+      return finish(illustration, [], character, bubble);
+    }
+    const illX = side === 'left' ? margin + charW + 64 : margin;
+    const illW = W - margin * 2 - charW - 64;
+    const illustration: BubbleSceneRect = {x: illX, y: margin, width: illW,
+      height: usableH - floorGap - bubbleH - illGap - margin};
+    const bubbleY = usableH - floorGap - bubbleH;
+    const charX = side === 'left' ? margin + 8 : W - margin - 8 - charW;
+    const character = {x: charX, y: bubbleY + bubbleH - charH, height: charH};
+    const bubbleX = side === 'left' ? charX + charW + bubbleGap : margin;
+    const bubble: BubbleSceneRect = {x: bubbleX, y: bubbleY,
+      width: side === 'left' ? W - margin - bubbleX : charX - bubbleGap - margin, height: bubbleH};
+    return finish(illustration, [], character, bubble);
+  }
+
+  if (preset === 'split') {
+    const bubbleH = opts.bubbleHeight ?? (P ? 260 : 180);
+    if (P) {
+      const illH = Math.round(usableH * 0.5);
+      const illustration: BubbleSceneRect = {x: margin, y: margin, width: W - margin * 2, height: illH - margin};
+      const charH = opts.charHeight ?? 620;
+      const charW = charH * 0.6;
+      const bubbleY = usableH - floorGap - bubbleH;
+      const charX = side === 'left' ? margin + 8 : W - margin - 8 - charW;
+      const character = {x: charX, y: bubbleY + bubbleH - charH, height: charH};
+      const bubbleX = side === 'left' ? charX + charW + bubbleGap : margin;
+      const bubble: BubbleSceneRect = {x: bubbleX, y: bubbleY,
+        width: side === 'left' ? W - margin - bubbleX : charX - bubbleGap - margin, height: bubbleH};
+      return finish(illustration, [], character, bubble);
+    }
+    const illW = Math.round((W - margin * 2 - 40) * 0.56);
+    const illustration: BubbleSceneRect = side === 'left'
+      ? {x: margin + (W - margin * 2 - 40 - illW), y: margin, width: illW, height: usableH - floorGap - margin}
+      : {x: margin, y: margin, width: illW, height: usableH - floorGap - margin};
+    const zoneX = side === 'left' ? margin : margin + illW + 40;
+    const zoneW = W - margin * 2 - 40 - illW;
+    const charH = opts.charHeight ?? 520;
+    const charW = charH * 0.6;
+    const character = {x: zoneX + 16, y: margin + 40, height: charH};
+    const bubble: BubbleSceneRect = {x: zoneX + 150, y: character.y + charH + 48, width: zoneW - 150, height: bubbleH};
+    return finish(illustration, [], character, bubble);
+  }
+
+  // illustration-corner (default, legacy overlay-bottom/overlay-top)
+  const variant = opts.variant ?? 'overlay-bottom';
   const charH = opts.charHeight ?? (P ? 400 : 300);
   const bubbleH = opts.bubbleHeight ?? (P ? 216 : 120);
-  const floorGap = P ? 40 : 34;           // strip bottom -> safe zone top
-  const illGap = P ? 26 : 24;             // illustration -> strip
-  const bubbleGap = opts.bubbleGap ?? (P ? 44 : 52); // char edge -> bubble edge
   const charW = charH * 0.6;
   const charX = side === 'left' ? margin + 8 : W - margin - 8 - charW;
   const bubbleY = variant === 'overlay-bottom'
     ? H - safeZoneH - floorGap - bubbleH
-    : margin + Math.max(0, charH - bubbleH); // strip bottom aligns char feet
-  const charY = bubbleY + bubbleH - charH;  // feet aligned with strip bottom
+    : margin + Math.max(0, charH - bubbleH);
+  const charY = bubbleY + bubbleH - charH;
   const illustration: BubbleSceneRect = variant === 'overlay-bottom'
-    ? {x: margin, y: margin, width: W - margin * 2,
-       height: bubbleY - illGap - margin}
+    ? {x: margin, y: margin, width: W - margin * 2, height: bubbleY - illGap - margin}
     : {x: margin, y: bubbleY + bubbleH + illGap, width: W - margin * 2,
        height: H - safeZoneH - floorGap - (bubbleY + bubbleH + illGap)};
   const character = {x: charX, y: charY, height: charH};
-  const mouth: [number, number] = [charX + charH * 0.3, charY + charH * 0.175];
   const bubbleX = side === 'left' ? charX + charW + bubbleGap : margin;
   const bubble: BubbleSceneRect = {
     x: bubbleX, y: bubbleY,
     width: side === 'left' ? W - margin - bubbleX : charX - bubbleGap - margin,
     height: bubbleH,
   };
-  const safeZone: BubbleSceneRect = {x: 0, y: H - safeZoneH, width: W, height: safeZoneH};
-  return {illustration, character, mouth, bubble, safeZone, margin, safeZoneH};
+  return finish(illustration, [], character, bubble);
 }
 
 const visibleWords = (words: string[], activeIndex: number, maxWords: number) => {

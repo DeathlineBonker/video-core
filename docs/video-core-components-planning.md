@@ -161,3 +161,16 @@ Eksekusi berurutan. Status teknis selesai dan person check James adalah dua hal 
 - Menggambar ulang karakter Ilham tersimpan atau mengganti brand SDQ.
 - Background tempat baru sebelum Background parametrik beres.
 - Publish/upload apa pun tanpa instruksi James.
+
+## 10. Layout fleksibel ala JVC (keputusan 2026-12-27)
+
+Penggunaan space harus rapi seperti video Jack Vancliff: **fleksibel, karakter tidak terkunci di pojok**. Preset dipilih dari kebutuhan fokus scene, bukan satu posisi tetap:
+
+| Preset | Kapan dipakai | Komposisi |
+|---|---|---|
+| `illustration-corner` | Ilustrasi/component dominan | Panel ilustrasi besar, karakter kecil di tepi/pojok, bubble strip rendah di bawah ilustrasi |
+| `center-minimal` | Objek minimal, karakter fokus | Karakter besar dekat tengah, 1–2 `objectSlots`, bubble terikat di samping/atas karakter |
+| `side` | Karakter dan ilustrasi sama penting | Karakter satu sisi skala sedang, ilustrasi sisi lain, bubble strip terikat karakter |
+| `split` | Dua zona sejajar | Ilustrasi vs karakter+bubble terbagi kolom (landscape) / baris (portrait) |
+
+Aturan semua preset: stage memenuhi frame, tidak ada space kosong kecuali safe zone bawah yang terisi BottomBar; ChatBubble satu shape utuh, terikat dan sejajar karakter, jarak wajar dari kepala, ekor menunjuk mulut tanpa menyentuh. Helper: `bubbleSceneLayout({sceneWidth, sceneHeight, format, preset, side})` → `{illustration, objectSlots, character, mouth, bubble, tailLength, safeZone}`. Bukti: `LayoutPresetsSheet`, `ChatBubbleLandscape/Portrait`, `LayoutCenterLandscape/Portrait`.

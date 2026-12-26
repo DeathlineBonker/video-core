@@ -1,5 +1,5 @@
 
-import React from 'react'; import {Composition} from 'remotion'; import {Proof} from './films/Proof'; import {IlhamSheet} from './films/IlhamSheet'; import {PrimitivesSheet} from './films/PrimitivesSheet'; import {ParetoProof} from './films/ParetoProof'; import {IsSheet} from './films/IsSheet'; import {CharactersSheet,CharactersExpressionsSheet} from './films/CharactersSheet'; import {ComponentsSheet,ComponentsProof} from './films/ComponentsSheet'; import {ChatBubbleProof,ChatBubbleSheet} from './films/ChatBubbleProof';
+import React from 'react'; import {Composition} from 'remotion'; import {Proof} from './films/Proof'; import {IlhamSheet} from './films/IlhamSheet'; import {PrimitivesSheet} from './films/PrimitivesSheet'; import {ParetoProof} from './films/ParetoProof'; import {IsSheet} from './films/IsSheet'; import {CharactersSheet,CharactersExpressionsSheet} from './films/CharactersSheet'; import {ComponentsSheet,ComponentsProof} from './films/ComponentsSheet'; import {ChatBubbleProof,ChatBubbleSheet,LayoutPresetsSheet} from './films/ChatBubbleProof';
 export const Root:React.FC=()=><>
  <Composition id="ProofLandscape" component={()=> <Proof format="landscape"/>} durationInFrames={450} fps={30} width={1920} height={1080}/>
  <Composition id="ProofPortrait" component={()=> <Proof format="portrait"/>} durationInFrames={450} fps={30} width={1080} height={1920}/>
@@ -17,7 +17,10 @@ export const Root:React.FC=()=><>
  <Composition id="ComponentsSheet" component={ComponentsSheet} durationInFrames={30} fps={30} width={1920} height={1420}/>
  <Composition id="ComponentsProofLandscape" component={()=> <ComponentsProof format="landscape"/>} durationInFrames={90} fps={30} width={1920} height={1080}/>
  <Composition id="ComponentsProofPortrait" component={()=> <ComponentsProof format="portrait"/>} durationInFrames={90} fps={30} width={1080} height={1920}/>
- <Composition id="ChatBubbleSheet" component={ChatBubbleSheet} durationInFrames={30} fps={30} width={1920} height={1360}/>
+ <Composition id="ChatBubbleSheet" component={ChatBubbleSheet} durationInFrames={30} fps={30} width={1920} height={1500}/>
  <Composition id="ChatBubbleLandscape" component={()=> <ChatBubbleProof format="landscape"/>} durationInFrames={90} fps={30} width={1920} height={1080}/>
  <Composition id="ChatBubblePortrait" component={()=> <ChatBubbleProof format="portrait"/>} durationInFrames={90} fps={30} width={1080} height={1920}/>
+ <Composition id="LayoutCenterLandscape" component={()=> <ChatBubbleProof format="landscape" preset="center-minimal"/>} durationInFrames={90} fps={30} width={1920} height={1080}/>
+ <Composition id="LayoutCenterPortrait" component={()=> <ChatBubbleProof format="portrait" preset="center-minimal"/>} durationInFrames={90} fps={30} width={1080} height={1920}/>
+ <Composition id="LayoutPresetsSheet" component={LayoutPresetsSheet} durationInFrames={30} fps={30} width={1920} height={1500}/>
 </>;
