@@ -1456,9 +1456,10 @@
           "kafe",
           "pantai",
           "pegunungan-desa",
-          "kebun-danau"
+          "kebun-danau",
+          "kebun-danau-v2"
         ],
-        "note": "latar tempat paper-cut untuk storytelling; tersimpan, karakter di pinggir, tengah bebas"
+        "note": "latar tempat storytelling; binary archival watercolor/woodblock (bukan pixel art), karakter fleksibel tepi/tengah-minimal"
       },
       "explanation": {
         "places": [
@@ -1471,7 +1472,7 @@
         "note": "latar agak polos untuk explanation/ilustrasi agar primitif terbaca; graphpaper/board/sky sudah ada di Stage, plain-warm-paper/dark-plate dari token brand"
       }
     },
-    "binaryPolicy": "Detailed place/storytelling backgrounds may be reusable binary PNG assets; code remains source for characters/UI/motion/caption/layout. Heavy PNGs stay local in Muse; GitHub carries manifest/docs only.",
+    "binaryPolicy": "Binary PNG place backgrounds use detailed archival watercolor/Japanese woodblock, never pixel art. Pixel art is only for code assets (characters/code primitives/props); clean lines for text-heavy UI. Heavy PNGs stay local in Muse; GitHub sync carries only manifest/docs/code, not heavy PNGs.",
     "binaryManifest": "primitives/backgrounds/binary/manifest.json",
     "binaryPlaces": {
       "kebun-danau": {
@@ -1481,6 +1482,20 @@
         "files": {
           "landscape": "primitives/backgrounds/binary/kebun-danau-landscape.png",
           "portrait": "primitives/backgrounds/binary/kebun-danau-portrait.png"
+        },
+        "parameters": [
+          "format",
+          "timeOfDayOverlay"
+        ],
+        "personCheck": "pending"
+      },
+      "kebun-danau-v2": {
+        "label": "Kebun dan danau archival watercolor v2",
+        "kind": "binary-background",
+        "style": "archival watercolor / Japanese woodblock, warm paper negative space, muted sage; NOT pixel art",
+        "files": {
+          "landscape": "primitives/backgrounds/binary/kebun-danau-v2-landscape.png",
+          "portrait": "primitives/backgrounds/binary/kebun-danau-v2-portrait.png"
         },
         "parameters": [
           "format",
@@ -1920,7 +1935,7 @@
       "style",
       "children"
     ],
-    "artDirection": "pixel default; clean/paper-cut UI where readability/scaling better",
+    "artDirection": "Pixel art only for code assets; clean vector/paper-cut for text-heavy UI; binary place backgrounds archival watercolor/Japanese woodblock, not pixel art.",
     "person": "Ilham",
     "brand": "SDQ"
   }
