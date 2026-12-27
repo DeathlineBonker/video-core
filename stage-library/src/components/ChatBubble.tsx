@@ -100,7 +100,8 @@ export function bubbleSceneLayout(opts: BubbleSceneLayoutOptions): BubbleSceneLa
       const mx = character.x + character.height * 0.3, my = character.y + character.height * 0.175;
       const cx = Math.max(bubble.x, Math.min(bubble.x + bubble.width, mx));
       const cy = Math.max(bubble.y, Math.min(bubble.y + bubble.height, my));
-      return Math.max(80, Math.min(340, Math.hypot(mx - cx, my - cy) - 90));
+      // short stub tail: points toward mouth, never a long pointer line
+      return Math.max(36, Math.min(96, Math.hypot(mx - cx, my - cy) - 90));
     })(),
     safeZone, margin, safeZoneH,
   });
@@ -136,8 +137,11 @@ export function bubbleSceneLayout(opts: BubbleSceneLayoutOptions): BubbleSceneLa
     const bubble: BubbleSceneRect = {x: bubbleX, y: character.y + charH * 0.175 - bubbleH / 2 + 24,
       width: W - margin - 36 - bubbleX, height: bubbleH};
     const slotW = character.x - margin - 36 - 44;
+    const illBottom = illustration.y + illustration.height;
+    const underY = bubble.y + bubbleH + 32;
     const objectSlots: BubbleSceneRect[] = slotW > 220 ? [
-      {x: margin + 36, y: character.y + 120, width: slotW, height: 360},
+      {x: margin + 36, y: character.y + 40, width: slotW, height: illBottom - character.y - 76},
+      {x: bubbleX, y: underY, width: bubble.width, height: illBottom - underY - 36},
     ] : [];
     return finish(illustration, objectSlots, character, bubble);
   }
@@ -326,10 +330,10 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
     : edge === 'top' ? [base, 0] : [base, bubbleH];
   const dx = mouthPt[0] - (bx + basePt[0]), dy = mouthPt[1] - (by + basePt[1]);
   const dist = Math.hypot(dx, dy) || 1;
-  const tipLen = Math.max(24, Math.min(tailLength, dist - tailGap));
+  const tipLen = Math.max(24, Math.min(tailLength, 110, dist - tailGap)); // hard cap: natural stub, not a pointer line
   const tip: [number, number] = [basePt[0] + (dx / dist) * tipLen, basePt[1] + (dy / dist) * tipLen];
   const border = state === 'idle' ? t.line : STATE_COLOR[state];
-  const d = bubblePath(bw, bubbleH, 18, edge, base, tip, 20);
+  const d = bubblePath(bw, bubbleH, 18, edge, base, tip, 26);
 
   return (
     <div style={{

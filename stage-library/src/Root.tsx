@@ -8,7 +8,7 @@ export const Root:React.FC=()=><>
   <Composition id={`Mode${m}Portrait`} component={()=> <Proof format="portrait" mode={m}/>} durationInFrames={90} fps={30} width={1080} height={1920}/>
  </React.Fragment>)}
  <Composition id="PrimitivesSheet" component={PrimitivesSheet} durationInFrames={30} fps={30} width={1920} height={1080}/>
- <Composition id="IlhamSheet" component={IlhamSheet} durationInFrames={30} fps={30} width={1920} height={1080}/>
+ <Composition id="IlhamSheet" component={IlhamSheet} durationInFrames={30} fps={30} width={1920} height={1400}/>
  <Composition id="IsSheet" component={IsSheet} durationInFrames={120} fps={30} width={1920} height={1080}/>
  <Composition id="CharactersSheet" component={CharactersSheet} durationInFrames={30} fps={30} width={1920} height={760}/>
  <Composition id="CharactersExpressionsSheet" component={CharactersExpressionsSheet} durationInFrames={30} fps={30} width={1920} height={1080}/>

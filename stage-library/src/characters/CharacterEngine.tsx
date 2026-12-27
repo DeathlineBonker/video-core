@@ -190,18 +190,6 @@ export const CharacterEngine: React.FC<CharacterActorProps & {skin: CharacterSki
           </g>
         )}
 
-        {/* arms: sleeve segment then skin forearm + hand */}
-        <g id="arms">
-          <Limb points={[leftArm[0], leftArm[1]]} color={C.shirtShade} width={15}/>
-          <Limb points={[leftArm[1], leftArm[2]]} color={C.skin} width={11}/>
-          <Limb points={[rightArm[0], rightArm[1]]} color={C.shirtShade} width={15}/>
-          <Limb points={[rightArm[1], rightArm[2]]} color={C.skin} width={11}/>
-          <rect x={leftArm[2][0] - 6} y={leftArm[2][1] - 6} width="12" height="12" fill={C.skin} stroke={SOOT} strokeWidth="2"/>
-          <rect x={rightArm[2][0] - 6} y={rightArm[2][1] - 6} width="12" height="12" fill={C.skin} stroke={SOOT} strokeWidth="2"/>
-          {pose === 'count' && <rect x={rightArm[2][0] - 2} y={rightArm[2][1] - 18} width="5" height="13" fill={C.skin} stroke={SOOT} strokeWidth="1"/>}
-          {pose === 'approve' && <rect x={rightArm[2][0] - 2} y={rightArm[2][1] - 17} width="6" height="12" fill={C.skin} stroke={SOOT} strokeWidth="1"/>}
-        </g>
-
         {/* torso */}
         <g id="torso" transform={`translate(0 ${bob})`}>
           <rect x="43" y="58" width="58" height="62" fill={C.shirt} stroke={SOOT} strokeWidth="2"/>
@@ -214,6 +202,21 @@ export const CharacterEngine: React.FC<CharacterActorProps & {skin: CharacterSki
           )}
           <rect x="43" y="112" width="58" height="8" fill={C.pantsShade} stroke={SOOT} strokeWidth="2"/>
           <rect x="68" y="113" width="8" height="6" fill="#C48434"/>
+        </g>
+
+        {/* arms over torso: soot underlay outline so forearm+hand read
+            connected to the sleeve (skin alone vanished on warm paper) */}
+        <g id="arms">
+          <Limb points={leftArm} color={SOOT} width={17}/>
+          <Limb points={rightArm} color={SOOT} width={17}/>
+          <Limb points={[leftArm[0], leftArm[1]]} color={C.shirtShade} width={13}/>
+          <Limb points={[leftArm[1], leftArm[2]]} color={C.skin} width={9}/>
+          <Limb points={[rightArm[0], rightArm[1]]} color={C.shirtShade} width={13}/>
+          <Limb points={[rightArm[1], rightArm[2]]} color={C.skin} width={9}/>
+          <rect x={leftArm[2][0] - 6} y={leftArm[2][1] - 6} width="12" height="12" fill={C.skin} stroke={SOOT} strokeWidth="2"/>
+          <rect x={rightArm[2][0] - 6} y={rightArm[2][1] - 6} width="12" height="12" fill={C.skin} stroke={SOOT} strokeWidth="2"/>
+          {pose === 'count' && <rect x={rightArm[2][0] - 2} y={rightArm[2][1] - 18} width="5" height="13" fill={C.skin} stroke={SOOT} strokeWidth="1"/>}
+          {pose === 'approve' && <rect x={rightArm[2][0] - 2} y={rightArm[2][1] - 17} width="6" height="12" fill={C.skin} stroke={SOOT} strokeWidth="1"/>}
         </g>
 
         {/* head */}
