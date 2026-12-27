@@ -6,7 +6,7 @@ Terakhir diperbarui: 2026-12-27. Repo: `DeathlineBonker/video-core` (sinkronisas
 
 - **Ilham** adalah nama orang/karakter. **SDQ** adalah brand-nya (tulisan kaos tetap SDQ). Registry utama `ilham`; `sdq` alias deprecated untuk cue lama.
 - Content engine berbasis kode untuk landscape 1920×1080 + portrait 1080×1920, Reels + YouTube long-form, konten general. Tiga mode: James saja, karakter saja, berdua.
-- Primitif/component = full code file (sumber kebenaran, mudah refine/reuse/replicate). PNG/MP4/contact sheet hanya preview/output.
+- Primitif/component = full code file (sumber kebenaran, mudah refine/reuse/replicate). Pengecualian: background tempat/storytelling detail boleh aset binary PNG reusable bila hasilnya lebih detail; manifest/prompt tetap dicatat dan PNG berat tidak disinkronkan ke GitHub.
 - **Art direction:** pixel art default (karakter, makhluk hidup, properti storytelling, aksen background, ilustrasi fokus). Garis bersih/paper-cut bila keterbacaan/scaling jelas lebih baik: browser, terminal, code editor, chart, diagram, UI banyak teks. Konsistensi dari palet/grid/outline/shadow yang sama. Palet: warm paper `#FBF9F5`, soot `#1C1A18`, sage `#3F5244`, dark plate `#181816`; anti-hype, tanpa purple gradient.
 - Background tempat detail untuk storytelling; explanation/ilustrasi memakai background agak polos.
 - **Layout fleksibel rapi ala JVC/Jack Vancliff:** space dimaksimalkan, tidak ada area kosong kecuali safe zone yang terisi BottomBar. Karakter tidak terkunci di pojok: kecil di tepi bila ilustrasi/component dominan, di tengah bila objek minimal dan karakter fokus.
@@ -26,6 +26,7 @@ Terakhir diperbarui: 2026-12-27. Repo: `DeathlineBonker/video-core` (sinkronisas
 | Components batch 1 | Pass teknis, person check pending | `BrowserWindow`, `Terminal`, `CodeEditor`, `PhoneFrame`, `VideoFrame`, `Chart`, `DiagramNode`, `Arrow`, `LabelCard`; kontrak bersama `theme/state/width/height/progress/highlight/label/style/children` (bisa container/nesting) |
 | ChatBubble subtitle | Pass teknis, person check pending | Satu shape utuh compact minimalist, terikat+sejajar karakter, jarak wajar dari kepala, ekor menunjuk mulut tanpa menyentuh, maks 5 kata + highlight, mode top cadangan |
 | Layout presets | Pass teknis, person check pending | `illustration-corner`, `center-minimal`, `side`, `split` via `bubbleSceneLayout()`; validator cue menerima preset valid, menolak palsu |
+| Binary background sample | Pass teknis, person check pending | `kebun-danau` PNG detail landscape 1920×1080 + portrait 1080×1920 terpisah, manifest/prompt/branding notes; PNG berat lokal Muse, GitHub hanya manifest/docs |
 | Fase 5 gate raw nyata | **Blocked** | Menunggu raw James (screen+webcam+audio) atau naskah/TTS pilihan James |
 | Fase 6 ekspansi | Setelah Fase 5 | Karakter/component baru hanya dari kekurangan terbukti video nyata (Is/Nara/Kai sudah ada lebih dulu dari Lovable + standarisasi) |
 
