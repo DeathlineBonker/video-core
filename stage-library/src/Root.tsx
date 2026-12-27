@@ -24,5 +24,6 @@ export const Root:React.FC=()=><>
  <Composition id="LayoutCenterPortrait" component={()=> <ChatBubbleProof format="portrait" preset="center-minimal"/>} durationInFrames={90} fps={30} width={1080} height={1920}/>
  <Composition id="LayoutPresetsSheet" component={LayoutPresetsSheet} durationInFrames={30} fps={30} width={1920} height={1500}/>
  <Composition id="BinaryBgLandscape" component={()=> <BinaryBackgroundProof format="landscape"/>} durationInFrames={90} fps={30} width={1920} height={1080}/>
+ <Composition id="BinaryBgWarungLandscape" component={()=> <BinaryBackgroundProof format="landscape" place="warung"/>} durationInFrames={90} fps={30} width={1920} height={1080}/>
  <Composition id="BinaryBgPortrait" component={()=> <BinaryBackgroundProof format="portrait"/>} durationInFrames={90} fps={30} width={1080} height={1920}/>
 </>;

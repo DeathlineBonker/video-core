@@ -1502,6 +1502,62 @@
           "timeOfDayOverlay"
         ],
         "personCheck": "pending"
+      },
+      "warung": {
+        "label": "Warung kampung",
+        "kind": "binary-background",
+        "style": "archival watercolor / Japanese woodblock, warm paper negative space, muted sage; NOT pixel art",
+        "files": {
+          "landscape": "primitives/backgrounds/binary/warung-landscape.png",
+          "portrait": "primitives/backgrounds/binary/warung-portrait.png"
+        },
+        "parameters": [
+          "format",
+          "timeOfDayOverlay"
+        ],
+        "personCheck": "pending"
+      },
+      "jalan-kampung": {
+        "label": "Jalan kampung",
+        "kind": "binary-background",
+        "style": "archival watercolor / Japanese woodblock, warm paper negative space, muted sage; NOT pixel art",
+        "files": {
+          "landscape": "primitives/backgrounds/binary/jalan-kampung-landscape.png",
+          "portrait": "primitives/backgrounds/binary/jalan-kampung-portrait.png"
+        },
+        "parameters": [
+          "format",
+          "timeOfDayOverlay"
+        ],
+        "personCheck": "pending"
+      },
+      "ruang-kerja": {
+        "label": "Ruang kerja",
+        "kind": "binary-background",
+        "style": "archival watercolor / Japanese woodblock, warm paper negative space, muted sage; NOT pixel art",
+        "files": {
+          "landscape": "primitives/backgrounds/binary/ruang-kerja-landscape.png",
+          "portrait": "primitives/backgrounds/binary/ruang-kerja-portrait.png"
+        },
+        "parameters": [
+          "format",
+          "timeOfDayOverlay"
+        ],
+        "personCheck": "pending"
+      },
+      "pantai": {
+        "label": "Pantai",
+        "kind": "binary-background",
+        "style": "archival watercolor / Japanese woodblock, warm paper negative space, muted sage; NOT pixel art",
+        "files": {
+          "landscape": "primitives/backgrounds/binary/pantai-landscape.png",
+          "portrait": "primitives/backgrounds/binary/pantai-portrait.png"
+        },
+        "parameters": [
+          "format",
+          "timeOfDayOverlay"
+        ],
+        "personCheck": "pending"
       }
     }
   },

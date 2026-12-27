@@ -51,6 +51,110 @@
       "style": "archival watercolor / Japanese woodblock, warm paper negative space, muted sage; NOT pixel art",
       "usage": "storytelling place background; quiet paper space for character/caption, ChatBubble bound to character",
       "styleSource": "Google Drive Branding folder / Master Brand Bible (Ilham Safari), Design.md, Chief Visual Art Director & Prompt Architect — this is the reference for binary backgrounds"
+    },
+    "warung": {
+      "files": {
+        "landscape": {
+          "bytes": 3890900,
+          "height": 1080,
+          "path": "primitives/backgrounds/binary/warung-landscape.png",
+          "sha256": "fdc08faf34596edceb7c6972a53934fd35da37e183bb2060a29916911a388581",
+          "width": 1920
+        },
+        "portrait": {
+          "bytes": 4119858,
+          "height": 1920,
+          "path": "primitives/backgrounds/binary/warung-portrait.png",
+          "sha256": "69bed972294965a10e05240ebc9f6d355a47775ca77c77adebf364c412bc9446",
+          "width": 1080
+        }
+      },
+      "kind": "binary-background",
+      "label": "Warung kampung",
+      "personCheck": "pending",
+      "prompt": "Per Google Drive branding bible (Master Brand Bible Ilham Safari): small Indonesian village warung stall, wooden counter, glass jars, hanging bananas, bench, warm window, dirt path, leafy trees. Archival watercolor/Japanese woodblock on warm paper #FBF9F5, generous contemplative negative space for character/caption, muted sage #3F5244/#7C9282, soot #1C1A18, paper grain/dry-brush. Separate landscape/portrait compositions. No text/logo/character/people. Explicitly not pixel art.",
+      "sourceNote": "Generated as separate landscape and portrait images with Muse media image generation on 2026-12-27, converted to PNG. Portrait is its own composition, not a crop.",
+      "style": "archival watercolor / Japanese woodblock, warm paper negative space, muted sage; NOT pixel art",
+      "usage": "storytelling place background; quiet paper space for character/caption, ChatBubble bound to character",
+      "styleSource": "Google Drive Branding folder / Master Brand Bible (Ilham Safari) — reference for binary backgrounds"
+    },
+    "jalan-kampung": {
+      "files": {
+        "landscape": {
+          "bytes": 4028120,
+          "height": 1080,
+          "path": "primitives/backgrounds/binary/jalan-kampung-landscape.png",
+          "sha256": "41c0ad12844c27b218ef437925179481951dfedb3c5af74b8377a6bd46b31683",
+          "width": 1920
+        },
+        "portrait": {
+          "bytes": 3732366,
+          "height": 1920,
+          "path": "primitives/backgrounds/binary/jalan-kampung-portrait.png",
+          "sha256": "991919dc7664e9339136e922c64f38724da0dcc9c7eaccdcd954394f11c80ceb",
+          "width": 1080
+        }
+      },
+      "kind": "binary-background",
+      "label": "Jalan kampung",
+      "personCheck": "pending",
+      "prompt": "Per Google Drive branding bible (Master Brand Bible Ilham Safari): quiet Indonesian village road receding, modest tiled-roof houses, fences, banana trees, utility poles, misty hills, morning. Archival watercolor/Japanese woodblock on warm paper #FBF9F5, generous contemplative negative space for character/caption, muted sage #3F5244/#7C9282, soot #1C1A18, paper grain/dry-brush. Separate landscape/portrait compositions. No text/logo/character/people. Explicitly not pixel art.",
+      "sourceNote": "Generated as separate landscape and portrait images with Muse media image generation on 2026-12-27, converted to PNG. Portrait is its own composition, not a crop.",
+      "style": "archival watercolor / Japanese woodblock, warm paper negative space, muted sage; NOT pixel art",
+      "usage": "storytelling place background; quiet paper space for character/caption, ChatBubble bound to character",
+      "styleSource": "Google Drive Branding folder / Master Brand Bible (Ilham Safari) — reference for binary backgrounds"
+    },
+    "ruang-kerja": {
+      "files": {
+        "landscape": {
+          "bytes": 2805746,
+          "height": 1080,
+          "path": "primitives/backgrounds/binary/ruang-kerja-landscape.png",
+          "sha256": "b734aaa2d670ad3ab180dbf6f2b40574e1300af56dca951f5349b44acec475b8",
+          "width": 1920
+        },
+        "portrait": {
+          "bytes": 3363330,
+          "height": 1920,
+          "path": "primitives/backgrounds/binary/ruang-kerja-portrait.png",
+          "sha256": "95106b80e27cae547dcca8c7424119094a5ca159d85c89c3c0847a2e54ac120b",
+          "width": 1080
+        }
+      },
+      "kind": "binary-background",
+      "label": "Ruang kerja",
+      "personCheck": "pending",
+      "prompt": "Per Google Drive branding bible (Master Brand Bible Ilham Safari): quiet workspace, wooden desk blank notebook lamp empty chair shelves plain books ceramics tall window plants woven rug, blank wall. Archival watercolor/Japanese woodblock on warm paper #FBF9F5, generous contemplative negative space for character/caption, muted sage #3F5244/#7C9282, soot #1C1A18, paper grain/dry-brush. Separate landscape/portrait compositions. No text/logo/character/people. Explicitly not pixel art.",
+      "sourceNote": "Generated as separate landscape and portrait images with Muse media image generation on 2026-12-27, converted to PNG. Portrait is its own composition, not a crop.",
+      "style": "archival watercolor / Japanese woodblock, warm paper negative space, muted sage; NOT pixel art",
+      "usage": "storytelling place background; quiet paper space for character/caption, ChatBubble bound to character",
+      "styleSource": "Google Drive Branding folder / Master Brand Bible (Ilham Safari) — reference for binary backgrounds"
+    },
+    "pantai": {
+      "files": {
+        "landscape": {
+          "bytes": 2805521,
+          "height": 1080,
+          "path": "primitives/backgrounds/binary/pantai-landscape.png",
+          "sha256": "3752eea656ce37070b9cd31cffa14d7765949f9a922c4f19e628695c553ce6cb",
+          "width": 1920
+        },
+        "portrait": {
+          "bytes": 2440442,
+          "height": 1920,
+          "path": "primitives/backgrounds/binary/pantai-portrait.png",
+          "sha256": "e389bcc4c7ef07f4e0c60b8279cea5495da59c27aa9db1d3e974110624ff8fe0",
+          "width": 1080
+        }
+      },
+      "kind": "binary-background",
+      "label": "Pantai",
+      "personCheck": "pending",
+      "prompt": "Per Google Drive branding bible (Master Brand Bible Ilham Safari): calm Indonesian beach, pale sand, empty fishing boat at edge, palms/reeds, gentle layered sea, distant hills, pale sun. Archival watercolor/Japanese woodblock on warm paper #FBF9F5, generous contemplative negative space for character/caption, muted sage #3F5244/#7C9282, soot #1C1A18, paper grain/dry-brush. Separate landscape/portrait compositions. No text/logo/character/people. Explicitly not pixel art.",
+      "sourceNote": "Generated as separate landscape and portrait images with Muse media image generation on 2026-12-27, converted to PNG. Portrait is its own composition, not a crop.",
+      "style": "archival watercolor / Japanese woodblock, warm paper negative space, muted sage; NOT pixel art",
+      "usage": "storytelling place background; quiet paper space for character/caption, ChatBubble bound to character",
+      "styleSource": "Google Drive Branding folder / Master Brand Bible (Ilham Safari) — reference for binary backgrounds"
     }
   },
   "brandingSource": {

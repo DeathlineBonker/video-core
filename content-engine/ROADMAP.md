@@ -26,7 +26,7 @@ Terakhir diperbarui: 2026-12-27. Repo: `DeathlineBonker/video-core` (sinkronisas
 | Components batch 1 | Pass teknis, person check pending | `BrowserWindow`, `Terminal`, `CodeEditor`, `PhoneFrame`, `VideoFrame`, `Chart`, `DiagramNode`, `Arrow`, `LabelCard`; kontrak bersama `theme/state/width/height/progress/highlight/label/style/children` (bisa container/nesting) |
 | ChatBubble subtitle | Pass teknis, person check pending | Satu shape utuh compact minimalist, terikat+sejajar karakter, jarak wajar dari kepala, ekor menunjuk mulut tanpa menyentuh, maks 5 kata + highlight, mode top cadangan |
 | Layout presets | Pass teknis, person check pending | `illustration-corner`, `center-minimal`, `side`, `split` via `bubbleSceneLayout()`; validator cue menerima preset valid, menolak palsu |
-| Binary background sample | Pass teknis, person check pending | `kebun-danau-v2` archival watercolor/woodblock landscape 1920×1080 + portrait 1080×1920 terpisah (v1 pixel-cluster superseded untuk arah binary), manifest/prompt/branding notes; PNG berat lokal Muse, GitHub hanya manifest/docs |
+| Binary background locations | Pass teknis, person check pending | `kebun-danau-v2`, `warung`, `jalan-kampung`, `ruang-kerja`, `pantai` archival watercolor/woodblock landscape 1920×1080 + portrait 1080×1920 terpisah, manifest/prompt/branding notes; PNG berat lokal Muse, GitHub hanya manifest/docs/code |
 | Fase 5 gate raw nyata | **Blocked** | Menunggu raw James (screen+webcam+audio) atau naskah/TTS pilihan James |
 | Fase 6 ekspansi | Setelah Fase 5 | Karakter/component baru hanya dari kekurangan terbukti video nyata (Is/Nara/Kai sudah ada lebih dulu dari Lovable + standarisasi) |
 
