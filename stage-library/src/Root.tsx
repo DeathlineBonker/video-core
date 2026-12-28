@@ -1,5 +1,5 @@
 
-import React from 'react'; import {Composition} from 'remotion'; import {Proof} from './films/Proof'; import {IlhamSheet} from './films/IlhamSheet'; import {PrimitivesSheet} from './films/PrimitivesSheet'; import {ParetoProof} from './films/ParetoProof'; import {IsSheet} from './films/IsSheet'; import {CharactersSheet,CharactersExpressionsSheet} from './films/CharactersSheet'; import {ComponentsSheet,ComponentsProof} from './films/ComponentsSheet'; import {ChatBubbleProof,ChatBubbleSheet,LayoutPresetsSheet} from './films/ChatBubbleProof'; import {BinaryBackgroundProof} from './films/BinaryBackgroundProof';
+import React from 'react'; import {Composition} from 'remotion'; import {Proof} from './films/Proof'; import {IlhamSheet} from './films/IlhamSheet'; import {PrimitivesSheet} from './films/PrimitivesSheet'; import {ParetoProof} from './films/ParetoProof'; import {IsSheet} from './films/IsSheet'; import {CharactersSheet,CharactersExpressionsSheet} from './films/CharactersSheet'; import {ComponentsSheet,ComponentsProof} from './films/ComponentsSheet'; import {ChatBubbleProof,ChatBubbleSheet,LayoutPresetsSheet} from './films/ChatBubbleProof'; import {BinaryBackgroundProof} from './films/BinaryBackgroundProof'; import {SharedScene,SHARED_PROOF_CUE,sharedCueDurationInFrames} from './shared/SharedScene';
 export const Root:React.FC=()=><>
  <Composition id="ProofLandscape" component={()=> <Proof format="landscape"/>} durationInFrames={450} fps={30} width={1920} height={1080}/>
  <Composition id="ProofPortrait" component={()=> <Proof format="portrait"/>} durationInFrames={450} fps={30} width={1080} height={1920}/>
@@ -28,4 +28,5 @@ export const Root:React.FC=()=><>
  <Composition id="BinaryBgPortrait" component={()=> <BinaryBackgroundProof format="portrait"/>} durationInFrames={90} fps={30} width={1080} height={1920}/>
  <Composition id="BinaryBgV3Landscape" component={()=> <BinaryBackgroundProof format="landscape" place="ruang-kerja-v3"/>} durationInFrames={90} fps={30} width={1920} height={1080}/>
  <Composition id="BinaryBgV3Portrait" component={()=> <BinaryBackgroundProof format="portrait" place="ruang-kerja-v3"/>} durationInFrames={90} fps={30} width={1080} height={1920}/>
+ <Composition id="SharedSceneProof" component={SharedScene} defaultProps={{cue:SHARED_PROOF_CUE}} durationInFrames={90} fps={30} width={1080} height={1920} calculateMetadata={({props})=>({durationInFrames:sharedCueDurationInFrames(props.cue??SHARED_PROOF_CUE),fps:props.cue?.fps??30,width:props.cue?.width??1080,height:props.cue?.height??1920})}/>
 </>;

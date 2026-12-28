@@ -1,0 +1,3906 @@
+{
+  "backgroundPolicy": {
+    "binaryManifest": "primitives/backgrounds/binary/manifest.json",
+    "binaryPolicy": "Binary PNG backgrounds/illustrations follow the Drive brand bible as interpreted by Henry's examples: minimalist flat gouache on warm archival paper, few large simple objects, 40-60% quiet negative space, muted sage focal accent <=15% of canvas, conceptual/restrained editorial still life. Detailed busy watercolor landscapes and woodblock scenery are off-contract for new binary assets. Pixel art only for code assets; clean lines for text-heavy UI. Heavy PNGs stay local; GitHub sync only manifest/docs/code.",
+    "binaryStyleContract": {
+      "auditFinding": "Brand bible itself specifies palette, anti-hype, Japanese bookmaking restraint, 40-50% negative space, sage <=10-15%, and Chief doc media options (risograph/paper cut/patent/shin-hanga) with single metaphor. It does NOT mandate detailed watercolor place scenery. Our v2/locations over-read watercolor/woodblock into busy detailed landscapes; Henry examples correctly read restraint as flat gouache conceptual still life.",
+      "banned": [
+        "detailed busy landscape",
+        "full scenery with many houses/trees/props",
+        "woodblock scenery as default",
+        "pixel art",
+        "photorealism",
+        "glossy 3D",
+        "neon/gradients",
+        "clutter",
+        "text/logo/watermark"
+      ],
+      "composition": "3-4 large simple objects maximum; one conceptual metaphor/still life; centered specimen, asymmetric thirds, or low horizon; 40-60% quiet negative space reserved for character/caption/typography",
+      "medium": "minimalist flat gouache, subtle fibrous warm-paper texture, soft flat shapes, gentle tonal modeling, almost no outline",
+      "name": "brand bible style contract v3 (2026-12-28)",
+      "palette": {
+        "base": "#FBF9F5",
+        "driedSage": "#3F5244",
+        "graphite": "#5E5953",
+        "linen": "#F4F0E8",
+        "mutedSage": "#7C9282",
+        "sageRule": "one focal accent, <=10-15% canvas",
+        "soot": "#1C1A18 tiny edges only"
+      }
+    },
+    "style": "paper-cut layered, brand palette (warm paper/soot/sage), character pixel art stands at edge, center free for primitives",
+    "usage": {
+      "explanation": {
+        "note": "latar agak polos untuk explanation/ilustrasi agar primitif terbaca; graphpaper/board/sky sudah ada di Stage, plain-warm-paper/dark-plate dari token brand",
+        "places": [
+          "plain-warm-paper",
+          "graphpaper",
+          "board",
+          "sky-plain",
+          "dark-plate"
+        ]
+      },
+      "storytelling": {
+        "note": "latar storytelling/explanation; binary minimalist flat gouache brand bible style contract v3 (bukan detailed watercolor scenery, bukan pixel art), negative space besar untuk karakter/component",
+        "places": [
+          "halaman-rumah",
+          "kebun",
+          "ruang-kerja",
+          "jalan-kampung",
+          "warung",
+          "kafe",
+          "pantai",
+          "pegunungan-desa",
+          "kebun-danau",
+          "kebun-danau-v2",
+          "ruang-kerja-v3"
+        ]
+      }
+    }
+  },
+  "componentContract": {
+    "artDirection": "Pixel art only for code assets; clean vector/paper-cut for text-heavy UI; binary backgrounds minimalist flat gouache brand bible style contract v3, not detailed watercolor scenery, not pixel art.",
+    "brand": "SDQ",
+    "person": "Ilham",
+    "props": [
+      "theme",
+      "state",
+      "width",
+      "height",
+      "progress",
+      "highlight",
+      "label",
+      "style",
+      "children"
+    ]
+  },
+  "counts": {
+    "background-binary": 7,
+    "background-code": 8,
+    "bottom-bar": 1,
+    "caption": 2,
+    "character": 5,
+    "component": 10,
+    "layout-preset": 4,
+    "motion": 10,
+    "raw-layer": 4,
+    "sfx": 7,
+    "stage-location": 12,
+    "stage-surface": 6,
+    "stage-time": 4,
+    "thing": 34,
+    "total": 122,
+    "transition": 8
+  },
+  "cueEnums": {
+    "facing": [
+      "left",
+      "right",
+      "front"
+    ],
+    "format": [
+      "landscape",
+      "portrait"
+    ],
+    "mode": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  "deprecatedAliases": {
+    "sdq": {
+      "aliasOf": "ilham"
+    }
+  },
+  "generatedFrom": {
+    "bloodRegistry": "content-engine-blood/contracts/primitive-registry.json",
+    "bloodRegistrySha256": "314f9e681a35da3e46d466fa6482e2bbf11d94c0469f9396528aa296345a5683",
+    "bloodRegistryVersion": 1,
+    "generator": "content-engine/shared/tools/generate_spec.py",
+    "note": "Deterministic: no timestamps. Do not hand-edit; change the registries and re-run the generator.",
+    "remotionRegistry": "content-engine/primitives/registry.json",
+    "remotionRegistrySha256": "687c901335e39c4316cd27063e9b4d1a16db5ec99c44612f42079bb729f30112",
+    "remotionRegistryVersion": 2
+  },
+  "parityRule": "A cue may render on a renderer only if every primitive it uses has status available|parity for that renderer.",
+  "primitives": [
+    {
+      "assets": [
+        "primitives/characters/sdq/caps/backward-cap-native.png",
+        "primitives/characters/sdq/caps/backward-cap.png",
+        "primitives/characters/sdq/caps/black-snapback-native.png",
+        "primitives/characters/sdq/caps/black-snapback.png",
+        "primitives/characters/sdq/caps/bucket-hat-native.png",
+        "primitives/characters/sdq/caps/bucket-hat.png",
+        "primitives/characters/sdq/caps/cream-dad-cap-native.png",
+        "primitives/characters/sdq/caps/cream-dad-cap.png",
+        "primitives/characters/sdq/caps/five-panel-native.png",
+        "primitives/characters/sdq/caps/five-panel.png",
+        "primitives/characters/sdq/caps/rust-corduroy-native.png",
+        "primitives/characters/sdq/caps/rust-corduroy.png",
+        "primitives/characters/sdq/caps/sage-baseball-sdq-native.png",
+        "primitives/characters/sdq/caps/sage-baseball-sdq.png",
+        "primitives/characters/sdq/caps/trucker-cap-native.png",
+        "primitives/characters/sdq/caps/trucker-cap.png",
+        "primitives/characters/sdq/clothing/batik-shirt-backward-cap-native.png",
+        "primitives/characters/sdq/clothing/batik-shirt-backward-cap.png",
+        "primitives/characters/sdq/clothing/batik-shirt-hair8-native.png",
+        "primitives/characters/sdq/clothing/batik-shirt-hair8.png",
+        "primitives/characters/sdq/clothing/black-hoodie-jeans-backward-cap-native.png",
+        "primitives/characters/sdq/clothing/black-hoodie-jeans-backward-cap.png",
+        "primitives/characters/sdq/clothing/black-hoodie-jeans-hair8-native.png",
+        "primitives/characters/sdq/clothing/black-hoodie-jeans-hair8.png",
+        "primitives/characters/sdq/clothing/blazer-formal-backward-cap-native.png",
+        "primitives/characters/sdq/clothing/blazer-formal-backward-cap.png",
+        "primitives/characters/sdq/clothing/blazer-formal-hair8-native.png",
+        "primitives/characters/sdq/clothing/blazer-formal-hair8.png",
+        "primitives/characters/sdq/clothing/cream-overshirt-backward-cap-native.png",
+        "primitives/characters/sdq/clothing/cream-overshirt-backward-cap.png",
+        "primitives/characters/sdq/clothing/cream-overshirt-hair8-native.png",
+        "primitives/characters/sdq/clothing/cream-overshirt-hair8.png",
+        "primitives/characters/sdq/clothing/denim-jacket-backward-cap-native.png",
+        "primitives/characters/sdq/clothing/denim-jacket-backward-cap.png",
+        "primitives/characters/sdq/clothing/denim-jacket-hair8-native.png",
+        "primitives/characters/sdq/clothing/denim-jacket-hair8.png",
+        "primitives/characters/sdq/clothing/navy-work-shirt-backward-cap-native.png",
+        "primitives/characters/sdq/clothing/navy-work-shirt-backward-cap.png",
+        "primitives/characters/sdq/clothing/navy-work-shirt-hair8-native.png",
+        "primitives/characters/sdq/clothing/navy-work-shirt-hair8.png",
+        "primitives/characters/sdq/clothing/rust-bomber-backward-cap-native.png",
+        "primitives/characters/sdq/clothing/rust-bomber-backward-cap.png",
+        "primitives/characters/sdq/clothing/rust-bomber-hair8-native.png",
+        "primitives/characters/sdq/clothing/rust-bomber-hair8.png",
+        "primitives/characters/sdq/clothing/sage-tee-cargo-backward-cap-native.png",
+        "primitives/characters/sdq/clothing/sage-tee-cargo-backward-cap.png",
+        "primitives/characters/sdq/clothing/sage-tee-cargo-hair8-native.png",
+        "primitives/characters/sdq/clothing/sage-tee-cargo-hair8.png"
+      ],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Sprite PNG pose/expression; outfit/headVariant/gaze/viseme/facing ignored.",
+        "status": "parity-partial"
+      },
+      "category": "character",
+      "enums": {
+        "expression": [
+          "neutral",
+          "smile",
+          "focus",
+          "confused",
+          "surprised",
+          "sad",
+          "angry",
+          "proud",
+          "tired",
+          "curious",
+          "confident",
+          "doubtful",
+          "laugh"
+        ],
+        "headVariant": [
+          "sage-baseball-sdq",
+          "black-snapback",
+          "cream-dad-cap",
+          "backward-cap",
+          "trucker-cap",
+          "five-panel",
+          "bucket-hat",
+          "rust-corduroy",
+          "hair8-shaggy"
+        ],
+        "outfit": [
+          "sage-tee-cargo",
+          "hoodie-jeans",
+          "cream-overshirt",
+          "rust-bomber",
+          "navy-work-shirt",
+          "batik",
+          "denim-jacket",
+          "blazer-formal"
+        ],
+        "pose": [
+          "idle",
+          "talk",
+          "wave",
+          "pointRight",
+          "pointLeft",
+          "pointUp",
+          "pointDown",
+          "explain",
+          "think",
+          "celebrate",
+          "pull",
+          "hold",
+          "count",
+          "reject",
+          "approve",
+          "walk",
+          "sit",
+          "surprised",
+          "open",
+          "close"
+        ],
+        "viseme": [
+          "rest",
+          "A",
+          "E",
+          "I",
+          "O",
+          "U",
+          "MBP",
+          "FV",
+          "SZ",
+          "L",
+          "R",
+          "teeth",
+          "tongue",
+          "blink"
+        ]
+      },
+      "extra": {
+        "aliases": [
+          "sdq"
+        ],
+        "brand": "SDQ",
+        "contract": "CharacterActorProps + outfit/headVariant",
+        "identity": {
+          "bracelet": "string",
+          "brand": "SDQ",
+          "cap": "sage backward cap (cap style 4, saved 2026-12-26)",
+          "grid": "144x240",
+          "hair": "front fringe under backward cap",
+          "pants": "long cream cargo",
+          "person": "Ilham",
+          "shirt": "sage SDQ",
+          "variants": {
+            "shaggy-panjang": "hair style 8, long shaggy hair without cap, saved your_files/sdq-variants/sdq-shaggy-panjang.png"
+          },
+          "watch": true
+        },
+        "name": "Ilham",
+        "variantLayers": {
+          "bodyCount": 1440,
+          "component": "stage-library/src/characters/SdqActor.tsx props outfit/headVariant/pose/expression/viseme",
+          "faceCount": 182,
+          "faceFormula": "13 expressions x (13 visemes + blink), shared across all outfits/caps",
+          "formula": "8 outfits x 9 headVariants x 20 poses",
+          "generator": "stage-library/scripts/generate_sdq_variants.py",
+          "proof": "your_files/sdq-outfit-cap-proof.png",
+          "totalCombinations": 262080
+        }
+      },
+      "id": "character:ilham",
+      "name": "ilham",
+      "params": [
+        "pose",
+        "expression",
+        "viseme",
+        "intensity",
+        "gaze",
+        "position",
+        "facing",
+        "scale",
+        "outfit",
+        "headVariant",
+        "cap"
+      ],
+      "parityPriority": "pareto",
+      "remotion": {
+        "implementation": "stage-library/src/characters/IlhamActor.tsx",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/characters/sdq/caps/backward-cap-native.png",
+        "primitives/characters/sdq/caps/backward-cap.png",
+        "primitives/characters/sdq/caps/black-snapback-native.png",
+        "primitives/characters/sdq/caps/black-snapback.png",
+        "primitives/characters/sdq/caps/bucket-hat-native.png",
+        "primitives/characters/sdq/caps/bucket-hat.png",
+        "primitives/characters/sdq/caps/cream-dad-cap-native.png",
+        "primitives/characters/sdq/caps/cream-dad-cap.png",
+        "primitives/characters/sdq/caps/five-panel-native.png",
+        "primitives/characters/sdq/caps/five-panel.png",
+        "primitives/characters/sdq/caps/rust-corduroy-native.png",
+        "primitives/characters/sdq/caps/rust-corduroy.png",
+        "primitives/characters/sdq/caps/sage-baseball-sdq-native.png",
+        "primitives/characters/sdq/caps/sage-baseball-sdq.png",
+        "primitives/characters/sdq/caps/trucker-cap-native.png",
+        "primitives/characters/sdq/caps/trucker-cap.png",
+        "primitives/characters/sdq/clothing/batik-shirt-backward-cap-native.png",
+        "primitives/characters/sdq/clothing/batik-shirt-backward-cap.png",
+        "primitives/characters/sdq/clothing/batik-shirt-hair8-native.png",
+        "primitives/characters/sdq/clothing/batik-shirt-hair8.png",
+        "primitives/characters/sdq/clothing/black-hoodie-jeans-backward-cap-native.png",
+        "primitives/characters/sdq/clothing/black-hoodie-jeans-backward-cap.png",
+        "primitives/characters/sdq/clothing/black-hoodie-jeans-hair8-native.png",
+        "primitives/characters/sdq/clothing/black-hoodie-jeans-hair8.png",
+        "primitives/characters/sdq/clothing/blazer-formal-backward-cap-native.png",
+        "primitives/characters/sdq/clothing/blazer-formal-backward-cap.png",
+        "primitives/characters/sdq/clothing/blazer-formal-hair8-native.png",
+        "primitives/characters/sdq/clothing/blazer-formal-hair8.png",
+        "primitives/characters/sdq/clothing/cream-overshirt-backward-cap-native.png",
+        "primitives/characters/sdq/clothing/cream-overshirt-backward-cap.png",
+        "primitives/characters/sdq/clothing/cream-overshirt-hair8-native.png",
+        "primitives/characters/sdq/clothing/cream-overshirt-hair8.png",
+        "primitives/characters/sdq/clothing/denim-jacket-backward-cap-native.png",
+        "primitives/characters/sdq/clothing/denim-jacket-backward-cap.png",
+        "primitives/characters/sdq/clothing/denim-jacket-hair8-native.png",
+        "primitives/characters/sdq/clothing/denim-jacket-hair8.png",
+        "primitives/characters/sdq/clothing/navy-work-shirt-backward-cap-native.png",
+        "primitives/characters/sdq/clothing/navy-work-shirt-backward-cap.png",
+        "primitives/characters/sdq/clothing/navy-work-shirt-hair8-native.png",
+        "primitives/characters/sdq/clothing/navy-work-shirt-hair8.png",
+        "primitives/characters/sdq/clothing/rust-bomber-backward-cap-native.png",
+        "primitives/characters/sdq/clothing/rust-bomber-backward-cap.png",
+        "primitives/characters/sdq/clothing/rust-bomber-hair8-native.png",
+        "primitives/characters/sdq/clothing/rust-bomber-hair8.png",
+        "primitives/characters/sdq/clothing/sage-tee-cargo-backward-cap-native.png",
+        "primitives/characters/sdq/clothing/sage-tee-cargo-backward-cap.png",
+        "primitives/characters/sdq/clothing/sage-tee-cargo-hair8-native.png",
+        "primitives/characters/sdq/clothing/sage-tee-cargo-hair8.png"
+      ],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Sprite PNG pose/expression; outfit/headVariant/gaze/viseme/facing ignored.",
+        "status": "parity-partial"
+      },
+      "category": "character",
+      "enums": {
+        "expression": [
+          "neutral",
+          "smile",
+          "focus",
+          "confused",
+          "surprised",
+          "sad",
+          "angry",
+          "proud",
+          "tired",
+          "curious",
+          "confident",
+          "doubtful",
+          "laugh"
+        ],
+        "headVariant": [
+          "sage-baseball-sdq",
+          "black-snapback",
+          "cream-dad-cap",
+          "backward-cap",
+          "trucker-cap",
+          "five-panel",
+          "bucket-hat",
+          "rust-corduroy",
+          "hair8-shaggy"
+        ],
+        "outfit": [
+          "sage-tee-cargo",
+          "hoodie-jeans",
+          "cream-overshirt",
+          "rust-bomber",
+          "navy-work-shirt",
+          "batik",
+          "denim-jacket",
+          "blazer-formal"
+        ],
+        "pose": [
+          "idle",
+          "talk",
+          "wave",
+          "pointRight",
+          "pointLeft",
+          "pointUp",
+          "pointDown",
+          "explain",
+          "think",
+          "celebrate",
+          "pull",
+          "hold",
+          "count",
+          "reject",
+          "approve",
+          "walk",
+          "sit",
+          "surprised",
+          "open",
+          "close"
+        ],
+        "viseme": [
+          "rest",
+          "A",
+          "E",
+          "I",
+          "O",
+          "U",
+          "MBP",
+          "FV",
+          "SZ",
+          "L",
+          "R",
+          "teeth",
+          "tongue",
+          "blink"
+        ]
+      },
+      "extra": {
+        "aliasOf": "ilham",
+        "aliases": [
+          "sdq"
+        ],
+        "brand": "SDQ",
+        "contract": "CharacterActorProps + outfit/headVariant",
+        "deprecated": true,
+        "identity": {
+          "bracelet": "string",
+          "brand": "SDQ",
+          "cap": "sage backward cap (cap style 4, saved 2026-12-26)",
+          "grid": "144x240",
+          "hair": "front fringe under backward cap",
+          "pants": "long cream cargo",
+          "person": "Ilham",
+          "shirt": "sage SDQ",
+          "variants": {
+            "shaggy-panjang": "hair style 8, long shaggy hair without cap, saved your_files/sdq-variants/sdq-shaggy-panjang.png"
+          },
+          "watch": true
+        },
+        "name": "Ilham",
+        "variantLayers": {
+          "bodyCount": 1440,
+          "component": "stage-library/src/characters/SdqActor.tsx props outfit/headVariant/pose/expression/viseme",
+          "faceCount": 182,
+          "faceFormula": "13 expressions x (13 visemes + blink), shared across all outfits/caps",
+          "formula": "8 outfits x 9 headVariants x 20 poses",
+          "generator": "stage-library/scripts/generate_sdq_variants.py",
+          "proof": "your_files/sdq-outfit-cap-proof.png",
+          "totalCombinations": 262080
+        }
+      },
+      "id": "character:sdq",
+      "name": "sdq",
+      "params": [
+        "pose",
+        "expression",
+        "viseme",
+        "intensity",
+        "gaze",
+        "position",
+        "facing",
+        "scale",
+        "outfit",
+        "headVariant",
+        "cap"
+      ],
+      "parityPriority": "pareto",
+      "remotion": {
+        "implementation": "stage-library/src/characters/IlhamActor.tsx",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "note": "Di luar scope sampai B5 lolos (contract §6). Skin di atas engine karakter bersama di Remotion.",
+        "status": "not-started"
+      },
+      "category": "character",
+      "enums": {
+        "expression": [
+          "neutral",
+          "smile",
+          "focus",
+          "confused",
+          "surprised",
+          "sad",
+          "angry",
+          "proud",
+          "tired",
+          "curious",
+          "confident",
+          "doubtful",
+          "laugh"
+        ],
+        "pose": [
+          "idle",
+          "talk",
+          "explain",
+          "think",
+          "walk",
+          "sit",
+          "pointRight",
+          "pointLeft",
+          "pointUp",
+          "pointDown",
+          "wave",
+          "celebrate",
+          "surprised",
+          "approve",
+          "reject",
+          "hold",
+          "pull",
+          "count",
+          "open",
+          "close"
+        ],
+        "viseme": [
+          "rest",
+          "A",
+          "E",
+          "I",
+          "O",
+          "U",
+          "MBP",
+          "FV",
+          "SZ",
+          "L",
+          "R",
+          "teeth",
+          "tongue"
+        ]
+      },
+      "extra": {
+        "contract": "CharacterActorProps",
+        "engine": "stage-library/src/characters/SdqEngine.tsx",
+        "grid": "144x240",
+        "identity": "IS mascot, short hair, glasses, sage shirt"
+      },
+      "id": "character:is",
+      "name": "is",
+      "params": [
+        "pose",
+        "expression",
+        "viseme",
+        "gaze",
+        "blink",
+        "intensity",
+        "height",
+        "style"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "stage-library/src/characters/IsActor.tsx",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "note": "Di luar scope sampai B5 lolos (contract §6). Skin di atas engine karakter bersama di Remotion.",
+        "status": "not-started"
+      },
+      "category": "character",
+      "enums": {
+        "expression": [
+          "neutral",
+          "smile",
+          "focus",
+          "confused",
+          "surprised",
+          "sad",
+          "angry",
+          "proud",
+          "tired",
+          "curious",
+          "confident",
+          "doubtful",
+          "laugh"
+        ],
+        "pose": [
+          "idle",
+          "talk",
+          "explain",
+          "think",
+          "walk",
+          "sit",
+          "pointRight",
+          "pointLeft",
+          "pointUp",
+          "pointDown",
+          "wave",
+          "celebrate",
+          "surprised",
+          "approve",
+          "reject",
+          "hold",
+          "pull",
+          "count",
+          "open",
+          "close"
+        ],
+        "viseme": [
+          "rest",
+          "A",
+          "E",
+          "I",
+          "O",
+          "U",
+          "MBP",
+          "FV",
+          "SZ",
+          "L",
+          "R",
+          "teeth",
+          "tongue"
+        ]
+      },
+      "extra": {
+        "contract": "CharacterActorProps",
+        "engine": "stage-library/src/characters/SdqEngine.tsx",
+        "grid": "144x240",
+        "identity": "long hair, cream shirt, sage pants, archival binder"
+      },
+      "id": "character:nara",
+      "name": "nara",
+      "params": [
+        "pose",
+        "expression",
+        "viseme",
+        "gaze",
+        "blink",
+        "intensity",
+        "height",
+        "style"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "stage-library/src/characters/NaraActor.tsx",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "note": "Di luar scope sampai B5 lolos (contract §6). Skin di atas engine karakter bersama di Remotion.",
+        "status": "not-started"
+      },
+      "category": "character",
+      "enums": {
+        "expression": [
+          "neutral",
+          "smile",
+          "focus",
+          "confused",
+          "surprised",
+          "sad",
+          "angry",
+          "proud",
+          "tired",
+          "curious",
+          "confident",
+          "doubtful",
+          "laugh"
+        ],
+        "pose": [
+          "idle",
+          "talk",
+          "explain",
+          "think",
+          "walk",
+          "sit",
+          "pointRight",
+          "pointLeft",
+          "pointUp",
+          "pointDown",
+          "wave",
+          "celebrate",
+          "surprised",
+          "approve",
+          "reject",
+          "hold",
+          "pull",
+          "count",
+          "open",
+          "close"
+        ],
+        "viseme": [
+          "rest",
+          "A",
+          "E",
+          "I",
+          "O",
+          "U",
+          "MBP",
+          "FV",
+          "SZ",
+          "L",
+          "R",
+          "teeth",
+          "tongue"
+        ]
+      },
+      "extra": {
+        "contract": "CharacterActorProps",
+        "engine": "stage-library/src/characters/SdqEngine.tsx",
+        "grid": "144x240",
+        "identity": "spiky hair, headphones, rust shirt, navy pants"
+      },
+      "id": "character:kai",
+      "name": "kai",
+      "params": [
+        "pose",
+        "expression",
+        "viseme",
+        "gaze",
+        "blink",
+        "intensity",
+        "height",
+        "style"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "stage-library/src/characters/KaiActor.tsx",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:envelope",
+      "name": "envelope",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:cloud",
+      "name": "cloud",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:box",
+      "name": "box",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:container",
+      "name": "container",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:stack",
+      "name": "stack",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:queue",
+      "name": "queue",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:compare",
+      "name": "compare",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:clock",
+      "name": "clock",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:plug",
+      "name": "plug",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:database",
+      "name": "database",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:arrow",
+      "name": "arrow",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:change",
+      "name": "change",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:document",
+      "name": "document",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:screen",
+      "name": "screen",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:house",
+      "name": "house",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:tree",
+      "name": "tree",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:key",
+      "name": "key",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:lock",
+      "name": "lock",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:chart",
+      "name": "chart",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:loop",
+      "name": "loop",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:path",
+      "name": "path",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Bloodshot shape/text.",
+        "status": "parity-partial"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:label-card",
+      "name": "label-card",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Bloodshot shape/text.",
+        "status": "parity-partial"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:check",
+      "name": "check",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Bloodshot shape/text.",
+        "status": "parity-partial"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:cross",
+      "name": "cross",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Bloodshot shape/text.",
+        "status": "parity-partial"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:question",
+      "name": "question",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Bloodshot shape/text.",
+        "status": "parity-partial"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:exclaim",
+      "name": "exclaim",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Bloodshot shape/text.",
+        "status": "parity-partial"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:number-badge",
+      "name": "number-badge",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:phone",
+      "name": "phone",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:laptop",
+      "name": "laptop",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:money",
+      "name": "money",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:calendar",
+      "name": "calendar",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:map-pin",
+      "name": "map-pin",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:progress-bar",
+      "name": "progress-bar",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "thing",
+      "enums": {},
+      "id": "thing:gauge",
+      "name": "gauge",
+      "params": [
+        "shape",
+        "state",
+        "label",
+        "position",
+        "scale",
+        "color",
+        "value"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/things",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "component",
+      "enums": {
+        "state": [
+          "idle",
+          "active",
+          "success",
+          "warning",
+          "error",
+          "disabled"
+        ],
+        "theme": [
+          "paper",
+          "dark",
+          "sage",
+          "board"
+        ]
+      },
+      "extra": {
+        "component": "BrowserWindow",
+        "proof": "ComponentsSheet + ComponentsProofLandscape/Portrait",
+        "style": "clean"
+      },
+      "id": "component:browser-window",
+      "name": "browser-window",
+      "params": [
+        "theme",
+        "state",
+        "width",
+        "height",
+        "progress",
+        "highlight",
+        "label",
+        "style",
+        "children",
+        "url",
+        "title",
+        "tabs",
+        "activeTab",
+        "loading"
+      ],
+      "parityPriority": "pareto",
+      "remotion": {
+        "implementation": "stage-library/src/components/BrowserWindow.tsx",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "component",
+      "enums": {
+        "state": [
+          "idle",
+          "active",
+          "success",
+          "warning",
+          "error",
+          "disabled"
+        ],
+        "theme": [
+          "paper",
+          "dark",
+          "sage",
+          "board"
+        ]
+      },
+      "extra": {
+        "component": "Terminal",
+        "proof": "ComponentsSheet + ComponentsProofLandscape/Portrait",
+        "style": "clean"
+      },
+      "id": "component:terminal",
+      "name": "terminal",
+      "params": [
+        "theme",
+        "state",
+        "width",
+        "height",
+        "progress",
+        "highlight",
+        "label",
+        "style",
+        "children",
+        "lines",
+        "visibleLines",
+        "cursor",
+        "title"
+      ],
+      "parityPriority": "pareto",
+      "remotion": {
+        "implementation": "stage-library/src/components/Terminal.tsx",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "component",
+      "enums": {
+        "state": [
+          "idle",
+          "active",
+          "success",
+          "warning",
+          "error",
+          "disabled"
+        ],
+        "theme": [
+          "paper",
+          "dark",
+          "sage",
+          "board"
+        ]
+      },
+      "extra": {
+        "component": "CodeEditor",
+        "proof": "ComponentsSheet + ComponentsProofLandscape/Portrait",
+        "style": "clean"
+      },
+      "id": "component:code-editor",
+      "name": "code-editor",
+      "params": [
+        "theme",
+        "state",
+        "width",
+        "height",
+        "progress",
+        "highlight",
+        "label",
+        "style",
+        "children",
+        "filename",
+        "language",
+        "code",
+        "highlightLines",
+        "visibleLines"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "stage-library/src/components/CodeEditor.tsx",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "component",
+      "enums": {
+        "state": [
+          "idle",
+          "active",
+          "success",
+          "warning",
+          "error",
+          "disabled"
+        ],
+        "theme": [
+          "paper",
+          "dark",
+          "sage",
+          "board"
+        ]
+      },
+      "extra": {
+        "component": "PhoneFrame",
+        "proof": "ComponentsSheet + ComponentsProofLandscape/Portrait",
+        "style": "hybrid"
+      },
+      "id": "component:phone-frame",
+      "name": "phone-frame",
+      "params": [
+        "theme",
+        "state",
+        "width",
+        "height",
+        "progress",
+        "highlight",
+        "label",
+        "style",
+        "children",
+        "statusBar",
+        "notch"
+      ],
+      "parityPriority": "pareto",
+      "remotion": {
+        "implementation": "stage-library/src/components/PhoneFrame.tsx",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "component",
+      "enums": {
+        "state": [
+          "idle",
+          "active",
+          "success",
+          "warning",
+          "error",
+          "disabled"
+        ],
+        "theme": [
+          "paper",
+          "dark",
+          "sage",
+          "board"
+        ]
+      },
+      "extra": {
+        "component": "VideoFrame",
+        "proof": "ComponentsSheet + ComponentsProofLandscape/Portrait",
+        "style": "clean"
+      },
+      "id": "component:video-frame",
+      "name": "video-frame",
+      "params": [
+        "theme",
+        "state",
+        "width",
+        "height",
+        "progress",
+        "highlight",
+        "label",
+        "style",
+        "children",
+        "src",
+        "treatment",
+        "blurZones"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "stage-library/src/components/VideoFrame.tsx",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "component",
+      "enums": {
+        "state": [
+          "idle",
+          "active",
+          "success",
+          "warning",
+          "error",
+          "disabled"
+        ],
+        "theme": [
+          "paper",
+          "dark",
+          "sage",
+          "board"
+        ]
+      },
+      "extra": {
+        "component": "Chart",
+        "proof": "ComponentsSheet + ComponentsProofLandscape/Portrait",
+        "style": "clean"
+      },
+      "id": "component:chart",
+      "name": "chart",
+      "params": [
+        "theme",
+        "state",
+        "width",
+        "height",
+        "progress",
+        "highlight",
+        "label",
+        "style",
+        "children",
+        "kind",
+        "data",
+        "unit"
+      ],
+      "parityPriority": "pareto",
+      "remotion": {
+        "implementation": "stage-library/src/components/Chart.tsx",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "component",
+      "enums": {
+        "state": [
+          "idle",
+          "active",
+          "success",
+          "warning",
+          "error",
+          "disabled"
+        ],
+        "theme": [
+          "paper",
+          "dark",
+          "sage",
+          "board"
+        ]
+      },
+      "extra": {
+        "component": "DiagramNode",
+        "proof": "ComponentsSheet + ComponentsProofLandscape/Portrait",
+        "style": "hybrid"
+      },
+      "id": "component:diagram-node",
+      "name": "diagram-node",
+      "params": [
+        "theme",
+        "state",
+        "width",
+        "height",
+        "progress",
+        "highlight",
+        "label",
+        "style",
+        "children",
+        "icon",
+        "title",
+        "subtitle"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "stage-library/src/components/Diagram.tsx",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "component",
+      "enums": {
+        "state": [
+          "idle",
+          "active",
+          "success",
+          "warning",
+          "error",
+          "disabled"
+        ],
+        "theme": [
+          "paper",
+          "dark",
+          "sage",
+          "board"
+        ]
+      },
+      "extra": {
+        "component": "Arrow",
+        "proof": "ComponentsSheet + ComponentsProofLandscape/Portrait",
+        "style": "hybrid"
+      },
+      "id": "component:arrow",
+      "name": "arrow",
+      "params": [
+        "theme",
+        "state",
+        "width",
+        "height",
+        "progress",
+        "highlight",
+        "label",
+        "style",
+        "from",
+        "to",
+        "packet"
+      ],
+      "parityPriority": "pareto",
+      "remotion": {
+        "implementation": "stage-library/src/components/Diagram.tsx",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Bloodshot 2D; tail/layout not JVC-final.",
+        "status": "parity-partial"
+      },
+      "category": "component",
+      "enums": {
+        "state": [
+          "idle",
+          "active",
+          "success",
+          "warning",
+          "error",
+          "disabled"
+        ],
+        "theme": [
+          "paper",
+          "dark",
+          "sage",
+          "board"
+        ]
+      },
+      "extra": {
+        "component": "LabelCard",
+        "proof": "ComponentsSheet + ComponentsProofLandscape/Portrait",
+        "style": "hybrid"
+      },
+      "id": "component:label-card",
+      "name": "label-card",
+      "params": [
+        "theme",
+        "state",
+        "width",
+        "height",
+        "progress",
+        "highlight",
+        "label",
+        "style",
+        "children",
+        "title",
+        "body",
+        "icon",
+        "badge"
+      ],
+      "parityPriority": "pareto",
+      "remotion": {
+        "implementation": "stage-library/src/components/LabelCard.tsx",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Bloodshot 2D; tail/layout not JVC-final.",
+        "status": "parity-partial"
+      },
+      "category": "component",
+      "enums": {
+        "align": [
+          "mouth",
+          "head",
+          "center",
+          "feet"
+        ],
+        "layoutPreset": [
+          "illustration-corner",
+          "center-minimal",
+          "side",
+          "split"
+        ],
+        "mode": [
+          "bubble",
+          "top"
+        ],
+        "placement": [
+          "below",
+          "above",
+          "free"
+        ],
+        "preset": [
+          "illustration-corner",
+          "center-minimal",
+          "side",
+          "split"
+        ],
+        "state": [
+          "idle",
+          "active",
+          "success",
+          "warning",
+          "error",
+          "disabled"
+        ],
+        "theme": [
+          "paper",
+          "dark",
+          "sage",
+          "board"
+        ],
+        "variant": [
+          "overlay-bottom",
+          "overlay-top"
+        ]
+      },
+      "extra": {
+        "component": "ChatBubble",
+        "highlight": "active-word",
+        "layoutHelper": "bubbleSceneLayout({sceneWidth,sceneHeight,format,preset,side,charHeight,bubbleHeight,margin,bubbleGap}) -> {preset,illustration,objectSlots,character,mouth,bubble,tailLength,safeZone}",
+        "layoutPresets": {
+          "center-minimal": "character focus near center, minimal objects (1-2 objectSlots), bubble bound beside/above character",
+          "illustration-corner": "illustration dominant, small character at edge/corner, low bubble strip below illustration",
+          "side": "character owns one side medium scale, illustration owns other side, bubble strip bound to character",
+          "split": "illustration and character+bubble split frame in two tidy zones (columns landscape, rows portrait)"
+        },
+        "layoutRule": "Flexible JVC-like tidy space use: character is NOT locked to a corner. Choose preset by focal need. No empty space except bottom safe zone, which is filled by BottomBar. Bubble one integrated shape, bound to and aligned with character, natural gap, tail points toward mouth without touching.",
+        "maxWords": 5,
+        "note": "ONE integrated SVG path (body+tail single shape), compact minimalist; bound to character, tail points toward mouth stopping tailGap short with natural breathing room (bubbleGap 52 landscape/44 portrait). LAYOUT RULE (JVC-reference composition studied 2026-12-27, proportions only): dark stage fills frame, illustration dominant panel upper ~72% landscape edge-to-edge, character small (~300px landscape/400 portrait) bottom-left overlapping illustration lower corner, bubble = LOW WIDE STRIP below illustration (120px landscape/216 portrait) starting beside char, feet aligned with strip, stretching to far edge; bubble never overlays illustration, no blank space reserved for caption, only bottom safe zone set aside and filled by BottomBar; overlay-top mirrors strip above illustration; top = caption fallback FLEXIBLE PRESETS 2026-12-27: illustration-corner / center-minimal / side / split; character center when objects minimal.",
+        "proof": "LayoutPresetsSheet + ChatBubbleLandscape/Portrait (corner) + LayoutCenterLandscape/Portrait (center-minimal)",
+        "style": "clean"
+      },
+      "id": "component:chat-bubble",
+      "name": "chat-bubble",
+      "params": [
+        "theme",
+        "state",
+        "width",
+        "height",
+        "progress",
+        "highlight",
+        "label",
+        "style",
+        "children",
+        "words",
+        "activeIndex",
+        "mode",
+        "x",
+        "y",
+        "mouth",
+        "flip",
+        "scale",
+        "fontSize",
+        "maxWords",
+        "tailGap",
+        "tailLength",
+        "format",
+        "placement",
+        "anchor",
+        "sceneWidth",
+        "edgeMargin",
+        "gap",
+        "character",
+        "align",
+        "variant",
+        "side",
+        "bubbleGap",
+        "preset",
+        "layoutPreset"
+      ],
+      "parityPriority": "pareto",
+      "remotion": {
+        "implementation": "stage-library/src/components/ChatBubble.tsx",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Brand color surface.",
+        "status": "parity-partial"
+      },
+      "category": "stage-surface",
+      "enums": {},
+      "id": "stage-surface:plain-warm-paper",
+      "name": "plain-warm-paper",
+      "params": [],
+      "parityPriority": "pareto",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/surfaces",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Brand color surface.",
+        "status": "parity-partial"
+      },
+      "category": "stage-surface",
+      "enums": {},
+      "id": "stage-surface:graphpaper",
+      "name": "graphpaper",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/surfaces",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Brand color surface.",
+        "status": "parity-partial"
+      },
+      "category": "stage-surface",
+      "enums": {},
+      "id": "stage-surface:board",
+      "name": "board",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/surfaces",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Brand color surface.",
+        "status": "parity-partial"
+      },
+      "category": "stage-surface",
+      "enums": {},
+      "id": "stage-surface:sky-plain",
+      "name": "sky-plain",
+      "params": [],
+      "parityPriority": "pareto",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/surfaces",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Brand color surface.",
+        "status": "parity-partial"
+      },
+      "category": "stage-surface",
+      "enums": {},
+      "id": "stage-surface:dark-plate",
+      "name": "dark-plate",
+      "params": [],
+      "parityPriority": "pareto",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/surfaces",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Brand color surface.",
+        "status": "parity-partial"
+      },
+      "category": "stage-surface",
+      "enums": {},
+      "id": "stage-surface:sky",
+      "name": "sky",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/surfaces",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Accepted; surface/background carries visual, location/time overlay not rendered.",
+        "status": "parity-partial"
+      },
+      "category": "stage-location",
+      "enums": {},
+      "id": "stage-location:studio",
+      "name": "studio",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/locations",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Accepted; surface/background carries visual, location/time overlay not rendered.",
+        "status": "parity-partial"
+      },
+      "category": "stage-location",
+      "enums": {},
+      "id": "stage-location:home",
+      "name": "home",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/locations",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Accepted; surface/background carries visual, location/time overlay not rendered.",
+        "status": "parity-partial"
+      },
+      "category": "stage-location",
+      "enums": {},
+      "id": "stage-location:outdoor",
+      "name": "outdoor",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/locations",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Accepted; surface/background carries visual, location/time overlay not rendered.",
+        "status": "parity-partial"
+      },
+      "category": "stage-location",
+      "enums": {},
+      "id": "stage-location:plain",
+      "name": "plain",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/locations",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Accepted; surface/background carries visual, location/time overlay not rendered.",
+        "status": "parity-partial"
+      },
+      "category": "stage-location",
+      "enums": {},
+      "id": "stage-location:halaman-rumah",
+      "name": "halaman-rumah",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/locations",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Accepted; surface/background carries visual, location/time overlay not rendered.",
+        "status": "parity-partial"
+      },
+      "category": "stage-location",
+      "enums": {},
+      "id": "stage-location:kebun",
+      "name": "kebun",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/locations",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Accepted; surface/background carries visual, location/time overlay not rendered.",
+        "status": "parity-partial"
+      },
+      "category": "stage-location",
+      "enums": {},
+      "id": "stage-location:ruang-kerja",
+      "name": "ruang-kerja",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/locations",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Accepted; surface/background carries visual, location/time overlay not rendered.",
+        "status": "parity-partial"
+      },
+      "category": "stage-location",
+      "enums": {},
+      "id": "stage-location:jalan-kampung",
+      "name": "jalan-kampung",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/locations",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Accepted; surface/background carries visual, location/time overlay not rendered.",
+        "status": "parity-partial"
+      },
+      "category": "stage-location",
+      "enums": {},
+      "id": "stage-location:warung",
+      "name": "warung",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/locations",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Accepted; surface/background carries visual, location/time overlay not rendered.",
+        "status": "parity-partial"
+      },
+      "category": "stage-location",
+      "enums": {},
+      "id": "stage-location:kafe",
+      "name": "kafe",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/locations",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Accepted; surface/background carries visual, location/time overlay not rendered.",
+        "status": "parity-partial"
+      },
+      "category": "stage-location",
+      "enums": {},
+      "id": "stage-location:pantai",
+      "name": "pantai",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/locations",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Accepted; surface/background carries visual, location/time overlay not rendered.",
+        "status": "parity-partial"
+      },
+      "category": "stage-location",
+      "enums": {},
+      "id": "stage-location:pegunungan-desa",
+      "name": "pegunungan-desa",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/locations",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Accepted; surface/background carries visual, location/time overlay not rendered.",
+        "status": "parity-partial"
+      },
+      "category": "stage-time",
+      "enums": {
+        "timeOfDay": [
+          "subuh",
+          "siang",
+          "sore",
+          "malam"
+        ]
+      },
+      "id": "stage-time:subuh",
+      "name": "subuh",
+      "params": [
+        "timeOfDay"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/times",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Accepted; surface/background carries visual, location/time overlay not rendered.",
+        "status": "parity-partial"
+      },
+      "category": "stage-time",
+      "enums": {
+        "timeOfDay": [
+          "subuh",
+          "siang",
+          "sore",
+          "malam"
+        ]
+      },
+      "id": "stage-time:siang",
+      "name": "siang",
+      "params": [
+        "timeOfDay"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/times",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Accepted; surface/background carries visual, location/time overlay not rendered.",
+        "status": "parity-partial"
+      },
+      "category": "stage-time",
+      "enums": {
+        "timeOfDay": [
+          "subuh",
+          "siang",
+          "sore",
+          "malam"
+        ]
+      },
+      "id": "stage-time:sore",
+      "name": "sore",
+      "params": [
+        "timeOfDay"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/times",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Accepted; surface/background carries visual, location/time overlay not rendered.",
+        "status": "parity-partial"
+      },
+      "category": "stage-time",
+      "enums": {
+        "timeOfDay": [
+          "subuh",
+          "siang",
+          "sore",
+          "malam"
+        ]
+      },
+      "id": "stage-time:malam",
+      "name": "malam",
+      "params": [
+        "timeOfDay"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/stage/times",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/backgrounds/halaman-rumah.png"
+      ],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "background-code",
+      "enums": {
+        "format": [
+          "landscape",
+          "portrait"
+        ]
+      },
+      "extra": {
+        "kind": "code-background",
+        "label": "Halaman depan rumah"
+      },
+      "id": "background-code:halaman-rumah",
+      "name": "halaman-rumah",
+      "params": [
+        "format",
+        "timeOfDayOverlay"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/backgrounds/halaman-rumah.png",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/backgrounds/kebun.png"
+      ],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "background-code",
+      "enums": {
+        "format": [
+          "landscape",
+          "portrait"
+        ]
+      },
+      "extra": {
+        "kind": "code-background",
+        "label": "Kebun"
+      },
+      "id": "background-code:kebun",
+      "name": "kebun",
+      "params": [
+        "format",
+        "timeOfDayOverlay"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/backgrounds/kebun.png",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/backgrounds/ruang-kerja.png"
+      ],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "background-code",
+      "enums": {
+        "format": [
+          "landscape",
+          "portrait"
+        ]
+      },
+      "extra": {
+        "kind": "code-background",
+        "label": "Ruang kerja / studio"
+      },
+      "id": "background-code:ruang-kerja",
+      "name": "ruang-kerja",
+      "params": [
+        "format",
+        "timeOfDayOverlay"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/backgrounds/ruang-kerja.png",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/backgrounds/jalan-kampung.png"
+      ],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "background-code",
+      "enums": {
+        "format": [
+          "landscape",
+          "portrait"
+        ]
+      },
+      "extra": {
+        "kind": "code-background",
+        "label": "Jalan kampung"
+      },
+      "id": "background-code:jalan-kampung",
+      "name": "jalan-kampung",
+      "params": [
+        "format",
+        "timeOfDayOverlay"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/backgrounds/jalan-kampung.png",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/backgrounds/warung.png"
+      ],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "background-code",
+      "enums": {
+        "format": [
+          "landscape",
+          "portrait"
+        ]
+      },
+      "extra": {
+        "kind": "code-background",
+        "label": "Warung"
+      },
+      "id": "background-code:warung",
+      "name": "warung",
+      "params": [
+        "format",
+        "timeOfDayOverlay"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/backgrounds/warung.png",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/backgrounds/kafe.png"
+      ],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "background-code",
+      "enums": {
+        "format": [
+          "landscape",
+          "portrait"
+        ]
+      },
+      "extra": {
+        "kind": "code-background",
+        "label": "Kafe"
+      },
+      "id": "background-code:kafe",
+      "name": "kafe",
+      "params": [
+        "format",
+        "timeOfDayOverlay"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/backgrounds/kafe.png",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/backgrounds/pantai.png"
+      ],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "background-code",
+      "enums": {
+        "format": [
+          "landscape",
+          "portrait"
+        ]
+      },
+      "extra": {
+        "kind": "code-background",
+        "label": "Pantai"
+      },
+      "id": "background-code:pantai",
+      "name": "pantai",
+      "params": [
+        "format",
+        "timeOfDayOverlay"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/backgrounds/pantai.png",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/backgrounds/pegunungan-desa.png"
+      ],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "background-code",
+      "enums": {
+        "format": [
+          "landscape",
+          "portrait"
+        ]
+      },
+      "extra": {
+        "kind": "code-background",
+        "label": "Pegunungan desa"
+      },
+      "id": "background-code:pegunungan-desa",
+      "name": "pegunungan-desa",
+      "params": [
+        "format",
+        "timeOfDayOverlay"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/backgrounds/pegunungan-desa.png",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/backgrounds/binary/kebun-danau-landscape.png",
+        "primitives/backgrounds/binary/kebun-danau-portrait.png"
+      ],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Binary PNG via Stage.image.",
+        "status": "parity-partial"
+      },
+      "category": "background-binary",
+      "enums": {
+        "format": [
+          "landscape",
+          "portrait"
+        ]
+      },
+      "extra": {
+        "kind": "binary-background",
+        "label": "Kebun dan danau pagi",
+        "personCheck": "pending",
+        "style": "detailed pixel art, archival warm paper/soot/dried sage"
+      },
+      "id": "background-binary:kebun-danau",
+      "name": "kebun-danau",
+      "params": [
+        "format",
+        "timeOfDayOverlay"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/backgrounds/binary/kebun-danau-landscape.png",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/backgrounds/binary/kebun-danau-v2-landscape.png",
+        "primitives/backgrounds/binary/kebun-danau-v2-portrait.png"
+      ],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Binary PNG via Stage.image.",
+        "status": "parity-partial"
+      },
+      "category": "background-binary",
+      "enums": {
+        "format": [
+          "landscape",
+          "portrait"
+        ]
+      },
+      "extra": {
+        "kind": "binary-background",
+        "label": "Kebun dan danau archival watercolor v2",
+        "personCheck": "pending",
+        "style": "archival watercolor / Japanese woodblock, warm paper negative space, muted sage; NOT pixel art"
+      },
+      "id": "background-binary:kebun-danau-v2",
+      "name": "kebun-danau-v2",
+      "params": [
+        "format",
+        "timeOfDayOverlay"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/backgrounds/binary/kebun-danau-v2-landscape.png",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/backgrounds/binary/warung-landscape.png",
+        "primitives/backgrounds/binary/warung-portrait.png"
+      ],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Binary PNG via Stage.image.",
+        "status": "parity-partial"
+      },
+      "category": "background-binary",
+      "enums": {
+        "format": [
+          "landscape",
+          "portrait"
+        ]
+      },
+      "extra": {
+        "kind": "binary-background",
+        "label": "Warung kampung",
+        "personCheck": "pending",
+        "style": "archival watercolor / Japanese woodblock, warm paper negative space, muted sage; NOT pixel art"
+      },
+      "id": "background-binary:warung",
+      "name": "warung",
+      "params": [
+        "format",
+        "timeOfDayOverlay"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/backgrounds/binary/warung-landscape.png",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/backgrounds/binary/jalan-kampung-landscape.png",
+        "primitives/backgrounds/binary/jalan-kampung-portrait.png"
+      ],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Binary PNG via Stage.image.",
+        "status": "parity-partial"
+      },
+      "category": "background-binary",
+      "enums": {
+        "format": [
+          "landscape",
+          "portrait"
+        ]
+      },
+      "extra": {
+        "kind": "binary-background",
+        "label": "Jalan kampung",
+        "personCheck": "pending",
+        "style": "archival watercolor / Japanese woodblock, warm paper negative space, muted sage; NOT pixel art"
+      },
+      "id": "background-binary:jalan-kampung",
+      "name": "jalan-kampung",
+      "params": [
+        "format",
+        "timeOfDayOverlay"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/backgrounds/binary/jalan-kampung-landscape.png",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/backgrounds/binary/ruang-kerja-landscape.png",
+        "primitives/backgrounds/binary/ruang-kerja-portrait.png"
+      ],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Binary PNG via Stage.image.",
+        "status": "parity-partial"
+      },
+      "category": "background-binary",
+      "enums": {
+        "format": [
+          "landscape",
+          "portrait"
+        ]
+      },
+      "extra": {
+        "kind": "binary-background",
+        "label": "Ruang kerja",
+        "personCheck": "pending",
+        "style": "archival watercolor / Japanese woodblock, warm paper negative space, muted sage; NOT pixel art"
+      },
+      "id": "background-binary:ruang-kerja",
+      "name": "ruang-kerja",
+      "params": [
+        "format",
+        "timeOfDayOverlay"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/backgrounds/binary/ruang-kerja-landscape.png",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/backgrounds/binary/pantai-landscape.png",
+        "primitives/backgrounds/binary/pantai-portrait.png"
+      ],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Binary PNG via Stage.image.",
+        "status": "parity-partial"
+      },
+      "category": "background-binary",
+      "enums": {
+        "format": [
+          "landscape",
+          "portrait"
+        ]
+      },
+      "extra": {
+        "kind": "binary-background",
+        "label": "Pantai",
+        "personCheck": "pending",
+        "style": "archival watercolor / Japanese woodblock, warm paper negative space, muted sage; NOT pixel art"
+      },
+      "id": "background-binary:pantai",
+      "name": "pantai",
+      "params": [
+        "format",
+        "timeOfDayOverlay"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/backgrounds/binary/pantai-landscape.png",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/backgrounds/binary/ruang-kerja-v3-landscape.png",
+        "primitives/backgrounds/binary/ruang-kerja-v3-portrait.png"
+      ],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Binary PNG via Stage.image.",
+        "status": "parity-partial"
+      },
+      "category": "background-binary",
+      "enums": {
+        "format": [
+          "landscape",
+          "portrait"
+        ]
+      },
+      "extra": {
+        "kind": "binary-background",
+        "label": "Ruang kerja v3 — brand bible style sample",
+        "personCheck": "pending",
+        "style": "minimalist flat gouache on warm archival paper, few large objects, 40-60% quiet negative space, muted sage focal accent <=15%, conceptual editorial still life; NOT detailed busy watercolor landscape, NOT woodblock scenery, NOT pixel art"
+      },
+      "id": "background-binary:ruang-kerja-v3",
+      "name": "ruang-kerja-v3",
+      "params": [
+        "format",
+        "timeOfDayOverlay"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/backgrounds/binary/ruang-kerja-v3-landscape.png",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Paged maxWords, active highlight.",
+        "status": "parity-partial"
+      },
+      "category": "caption",
+      "enums": {
+        "highlight": [
+          "active-word"
+        ],
+        "mode": [
+          "top",
+          "bubble"
+        ]
+      },
+      "extra": {
+        "bubble": "chat-bubble component; tail points toward character mouth without touching; flexible x/y/scale/flip",
+        "defaultMode": "top",
+        "font": "readable-sans",
+        "lines": "2-3",
+        "maxWords": 5,
+        "size": "3x"
+      },
+      "id": "caption:top",
+      "name": "top",
+      "params": [
+        "mode",
+        "maxWords",
+        "highlight",
+        "text"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/caption",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Paged maxWords, active highlight.",
+        "status": "parity-partial"
+      },
+      "category": "caption",
+      "enums": {
+        "highlight": [
+          "active-word"
+        ],
+        "mode": [
+          "top",
+          "bubble"
+        ]
+      },
+      "extra": {
+        "bubble": "chat-bubble component; tail points toward character mouth without touching; flexible x/y/scale/flip",
+        "defaultMode": "top",
+        "font": "readable-sans",
+        "lines": "2-3",
+        "maxWords": 5,
+        "size": "3x"
+      },
+      "id": "caption:bubble",
+      "name": "bubble",
+      "params": [
+        "mode",
+        "maxWords",
+        "highlight",
+        "text"
+      ],
+      "parityPriority": "pareto",
+      "remotion": {
+        "implementation": "stage-library/src/components/ChatBubble.tsx",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "layout-preset",
+      "enums": {
+        "format": [
+          "landscape",
+          "portrait"
+        ]
+      },
+      "extra": {
+        "description": "illustration dominant, small character at edge/corner, low bubble strip below illustration"
+      },
+      "id": "layout-preset:illustration-corner",
+      "name": "illustration-corner",
+      "params": [
+        "preset",
+        "side",
+        "format"
+      ],
+      "parityPriority": "pareto",
+      "remotion": {
+        "implementation": "stage-library/src/components/ChatBubble.tsx",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "layout-preset",
+      "enums": {
+        "format": [
+          "landscape",
+          "portrait"
+        ]
+      },
+      "extra": {
+        "description": "character focus near center, minimal objects (1-2 objectSlots), bubble bound beside/above character"
+      },
+      "id": "layout-preset:center-minimal",
+      "name": "center-minimal",
+      "params": [
+        "preset",
+        "side",
+        "format"
+      ],
+      "parityPriority": "pareto",
+      "remotion": {
+        "implementation": "stage-library/src/components/ChatBubble.tsx",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "layout-preset",
+      "enums": {
+        "format": [
+          "landscape",
+          "portrait"
+        ]
+      },
+      "extra": {
+        "description": "character owns one side medium scale, illustration owns other side, bubble strip bound to character"
+      },
+      "id": "layout-preset:side",
+      "name": "side",
+      "params": [
+        "preset",
+        "side",
+        "format"
+      ],
+      "parityPriority": "pareto",
+      "remotion": {
+        "implementation": "stage-library/src/components/ChatBubble.tsx",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "layout-preset",
+      "enums": {
+        "format": [
+          "landscape",
+          "portrait"
+        ]
+      },
+      "extra": {
+        "description": "illustration and character+bubble split frame in two tidy zones (columns landscape, rows portrait)"
+      },
+      "id": "layout-preset:split",
+      "name": "split",
+      "params": [
+        "preset",
+        "side",
+        "format"
+      ],
+      "parityPriority": "pareto",
+      "remotion": {
+        "implementation": "stage-library/src/components/ChatBubble.tsx",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Enter transform/cuts.",
+        "status": "parity-partial"
+      },
+      "category": "transition",
+      "enums": {},
+      "id": "transition:continuous",
+      "name": "continuous",
+      "params": [],
+      "parityPriority": "pareto-candidate",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/transitions",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Enter transform/cuts.",
+        "status": "parity-partial"
+      },
+      "category": "transition",
+      "enums": {},
+      "id": "transition:pop",
+      "name": "pop",
+      "params": [],
+      "parityPriority": "pareto-candidate",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/transitions",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Enter transform/cuts.",
+        "status": "parity-partial"
+      },
+      "category": "transition",
+      "enums": {},
+      "id": "transition:slide-left",
+      "name": "slide-left",
+      "params": [],
+      "parityPriority": "pareto-candidate",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/transitions",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Enter transform/cuts.",
+        "status": "parity-partial"
+      },
+      "category": "transition",
+      "enums": {},
+      "id": "transition:slide-right",
+      "name": "slide-right",
+      "params": [],
+      "parityPriority": "pareto-candidate",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/transitions",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Enter transform/cuts.",
+        "status": "parity-partial"
+      },
+      "category": "transition",
+      "enums": {},
+      "id": "transition:rise",
+      "name": "rise",
+      "params": [],
+      "parityPriority": "pareto-candidate",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/transitions",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "transition",
+      "enums": {},
+      "id": "transition:paper-wipe",
+      "name": "paper-wipe",
+      "params": [],
+      "parityPriority": "pareto-candidate",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/transitions",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "transition",
+      "enums": {},
+      "id": "transition:zoom-through",
+      "name": "zoom-through",
+      "params": [],
+      "parityPriority": "pareto-candidate",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/transitions",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Enter transform/cuts.",
+        "status": "parity-partial"
+      },
+      "category": "transition",
+      "enums": {},
+      "id": "transition:none",
+      "name": "none",
+      "params": [],
+      "parityPriority": "pareto-candidate",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/transitions",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/audio/sfx/pop.wav"
+      ],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Synth mapped via audio.sfx.Track.",
+        "status": "parity-partial"
+      },
+      "category": "sfx",
+      "enums": {},
+      "id": "sfx:pop",
+      "name": "pop",
+      "params": [],
+      "parityPriority": "pareto-candidate",
+      "remotion": {
+        "implementation": "content-engine/primitives/audio/sfx/pop.wav",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/audio/sfx/thread.wav"
+      ],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Synth mapped via audio.sfx.Track.",
+        "status": "parity-partial"
+      },
+      "category": "sfx",
+      "enums": {},
+      "id": "sfx:thread",
+      "name": "thread",
+      "params": [],
+      "parityPriority": "pareto-candidate",
+      "remotion": {
+        "implementation": "content-engine/primitives/audio/sfx/thread.wav",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/audio/sfx/packet.wav"
+      ],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Synth mapped via audio.sfx.Track.",
+        "status": "parity-partial"
+      },
+      "category": "sfx",
+      "enums": {},
+      "id": "sfx:packet",
+      "name": "packet",
+      "params": [],
+      "parityPriority": "pareto-candidate",
+      "remotion": {
+        "implementation": "content-engine/primitives/audio/sfx/packet.wav",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/audio/sfx/click.wav"
+      ],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Synth mapped via audio.sfx.Track.",
+        "status": "parity-partial"
+      },
+      "category": "sfx",
+      "enums": {},
+      "id": "sfx:click",
+      "name": "click",
+      "params": [],
+      "parityPriority": "pareto-candidate",
+      "remotion": {
+        "implementation": "content-engine/primitives/audio/sfx/click.wav",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/audio/sfx/done.wav"
+      ],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Synth mapped via audio.sfx.Track.",
+        "status": "parity-partial"
+      },
+      "category": "sfx",
+      "enums": {},
+      "id": "sfx:done",
+      "name": "done",
+      "params": [],
+      "parityPriority": "pareto-candidate",
+      "remotion": {
+        "implementation": "content-engine/primitives/audio/sfx/done.wav",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/audio/sfx/whoosh.wav"
+      ],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Synth mapped via audio.sfx.Track.",
+        "status": "parity-partial"
+      },
+      "category": "sfx",
+      "enums": {},
+      "id": "sfx:whoosh",
+      "name": "whoosh",
+      "params": [],
+      "parityPriority": "pareto-candidate",
+      "remotion": {
+        "implementation": "content-engine/primitives/audio/sfx/whoosh.wav",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [
+        "primitives/audio/sfx/error.wav"
+      ],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Synth mapped via audio.sfx.Track.",
+        "status": "parity-partial"
+      },
+      "category": "sfx",
+      "enums": {},
+      "id": "sfx:error",
+      "name": "error",
+      "params": [],
+      "parityPriority": "pareto-candidate",
+      "remotion": {
+        "implementation": "content-engine/primitives/audio/sfx/error.wav",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Enter transform.",
+        "status": "parity-partial"
+      },
+      "category": "motion",
+      "enums": {},
+      "id": "motion:pop",
+      "name": "pop",
+      "params": [],
+      "parityPriority": "pareto",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/motion",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Enter transform.",
+        "status": "parity-partial"
+      },
+      "category": "motion",
+      "enums": {},
+      "id": "motion:slide",
+      "name": "slide",
+      "params": [],
+      "parityPriority": "pareto",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/motion",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": "adapters/bloodshot/generate_scene.py",
+        "note": "Enter transform.",
+        "status": "parity-partial"
+      },
+      "category": "motion",
+      "enums": {},
+      "id": "motion:rise",
+      "name": "rise",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/motion",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "motion",
+      "enums": {},
+      "id": "motion:thread-draw",
+      "name": "thread-draw",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/motion",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "motion",
+      "enums": {},
+      "id": "motion:packet-travel",
+      "name": "packet-travel",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/motion",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "motion",
+      "enums": {},
+      "id": "motion:highlight-pulse",
+      "name": "highlight-pulse",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/motion",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "motion",
+      "enums": {},
+      "id": "motion:count-up",
+      "name": "count-up",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/motion",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "motion",
+      "enums": {},
+      "id": "motion:morph-change",
+      "name": "morph-change",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/motion",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "motion",
+      "enums": {},
+      "id": "motion:camera-pan-zoom",
+      "name": "camera-pan-zoom",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/motion",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "motion",
+      "enums": {},
+      "id": "motion:parallax",
+      "name": "parallax",
+      "params": [],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/motion",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "raw-layer",
+      "enums": {
+        "kind": [
+          "pip",
+          "full",
+          "screen",
+          "blurZones"
+        ]
+      },
+      "id": "raw-layer:pip",
+      "name": "pip",
+      "params": [
+        "kind",
+        "src"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/rawLayer",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "raw-layer",
+      "enums": {
+        "kind": [
+          "pip",
+          "full",
+          "screen",
+          "blurZones"
+        ]
+      },
+      "id": "raw-layer:full",
+      "name": "full",
+      "params": [
+        "kind",
+        "src"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/rawLayer",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "raw-layer",
+      "enums": {
+        "kind": [
+          "pip",
+          "full",
+          "screen",
+          "blurZones"
+        ]
+      },
+      "id": "raw-layer:screen",
+      "name": "screen",
+      "params": [
+        "kind",
+        "src"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/rawLayer",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "raw-layer",
+      "enums": {
+        "kind": [
+          "pip",
+          "full",
+          "screen",
+          "blurZones"
+        ]
+      },
+      "id": "raw-layer:blurZones",
+      "name": "blurZones",
+      "params": [
+        "kind",
+        "src"
+      ],
+      "parityPriority": "later",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/rawLayer",
+        "status": "available"
+      }
+    },
+    {
+      "assets": [],
+      "bloodshot": {
+        "implementation": null,
+        "status": "not-started"
+      },
+      "category": "bottom-bar",
+      "enums": {},
+      "extra": {
+        "alwaysFilled": true,
+        "progress": true,
+        "text": "SDQ · SELF DEV QUEST"
+      },
+      "id": "bottom-bar:bottom-bar",
+      "name": "bottom-bar",
+      "params": [
+        "alwaysFilled",
+        "text",
+        "progress"
+      ],
+      "parityPriority": "pareto",
+      "remotion": {
+        "implementation": "content-engine/primitives/registry.json#/bottomBar",
+        "status": "available"
+      }
+    }
+  ],
+  "renderers": [
+    "remotion",
+    "bloodshot"
+  ],
+  "specVersion": 1,
+  "statusVocabulary": {
+    "available": "Ada dan terdaftar di engine tersebut.",
+    "not-started": "Belum ada implementasi di engine tersebut; cue yang memakainya harus gagal validasi untuk engine itu dengan pesan jelas.",
+    "parity": "Setara kontrak dan lolos person check James (belum ada yang berstatus ini di B1).",
+    "parity-partial": "Ada sebagian; lihat note per primitif (belum ada yang berstatus ini di B1)."
+  }
+}
