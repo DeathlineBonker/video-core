@@ -174,7 +174,7 @@
         }
       },
       "kind": "binary-background",
-      "label": "Ruang kerja v3 — Henry style contract sample",
+      "label": "Ruang kerja v3 — brand bible style contract sample",
       "personCheck": "pending",
       "prompt": "Minimalist flat gouache on warm archival paper #FBF9F5, fibrous texture, only 3 large simple objects (muted sage desk lamp, closed notebook, tiny botanical sprig) on pale wood desk, 55-60% quiet negative space, muted sage focal accent <=15%, cream/linen/graphite, soft flat shapes, almost no outline, conceptual editorial still life. Separate landscape/portrait compositions. No text/logo/character/people/clutter/window/shelves/chair. Not detailed watercolor landscape, not woodblock scenery, not pixel art.",
       "reference": "Henry-generated examples supplied by James 2026-12-28 (lamp/book, pond/gears, bricks) used as style reference only; compositions remade, not copied.",
@@ -205,14 +205,14 @@
       "No purple/cyan/magenta gradients, neon, glossy 3D, or generic AI hype",
       "40-50% clean quiet negative space minimum (Chief doc); v3 sample 55-60%",
       "Sage is ONE focal accent, never exceed 10-15% of canvas",
-      "Binary backgrounds: minimalist flat gouache conceptual still life per Henry style contract v3; detailed busy watercolor/woodblock scenery off-contract; pixel art only code assets"
+      "Binary backgrounds: minimalist flat gouache conceptual still life per brand bible style contract v3; detailed busy watercolor/woodblock scenery off-contract; pixel art only code assets"
     ],
     "styleSource": "Google Drive Branding folder / Master Brand Bible (Ilham Safari), Design.md, Chief Visual Art Director & Prompt Architect — this is the reference for binary backgrounds"
   },
   "policy": "Binary PNG backgrounds/illustrations follow the Drive brand bible as interpreted by Henry's examples: minimalist flat gouache on warm archival paper, few large simple objects, 40-60% quiet negative space, muted sage focal accent <=15% of canvas, conceptual/restrained editorial still life. Detailed busy watercolor landscapes and woodblock scenery are off-contract for new binary assets. Pixel art only for code assets; clean lines for text-heavy UI. Heavy PNGs stay local; GitHub sync only manifest/docs/code.",
   "version": 3,
   "styleContract": {
-    "name": "Henry style contract v3 (2026-12-28)",
+    "name": "brand bible style contract v3 (2026-12-28)",
     "medium": "minimalist flat gouache, subtle fibrous warm-paper texture, soft flat shapes, gentle tonal modeling, almost no outline",
     "composition": "3-4 large simple objects maximum; one conceptual metaphor/still life; centered specimen, asymmetric thirds, or low horizon; 40-60% quiet negative space reserved for character/caption/typography",
     "palette": {

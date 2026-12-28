@@ -35,6 +35,14 @@ Catatan jujur: contoh kolam+gear Henry lebih line-art/diagram dan gear-nya ramai
 
 Hasil kami bukan jelek sebagai gambar, tapi off-contract sebagai brand.
 
+## Klarifikasi James
+
+Tidak harus mengikuti gambar Henry. Targetnya style yang sama karena sama-sama berangkat dari brand bible. Contoh Henry adalah bukti interpretasi yang lebih tepat, bukan template komposisi untuk ditiru. Sampel v3 dibuat dari deskripsi bible: restraint, negative space, sage terbatas, satu metafora.
+
+## Kenapa prompt kami meleset
+
+Prompt lama kami sendiri yang mengarahkan model ke scenery: kami menulis "detailed", "archival watercolor/Japanese woodblock", lalu mendaftar banyak objek tempat (rumah, pohon, tiang listrik, rak, tanaman, perahu). Model patuh pada prompt itu. Kami tidak menulis batas keras bible: negative space 40–50%, sage ≤10–15%, maksimum objek, satu metafora. Jadi perbedaan style bukan karena bible ambigu saja, tapi karena prompt kami memilih tafsir scenery dan menghilangkan hukum komposisinya.
+
 ## Style contract v3 (mengikat generate berikutnya)
 
 Binary background/ilustrasi:
@@ -49,6 +57,6 @@ Pixel art tetap hanya asset code. UI banyak teks tetap garis bersih/paper-cut.
 
 ## Sampel pembuktian
 
-`ruang-kerja-v3` landscape 1920×1080 + portrait 1080×1920: lampu sage, notebook, ranting kecil, meja kayu pucat, negative space besar. Generate baru mengikuti contoh Henry sebagai referensi style, komposisi dibuat ulang. Percobaan landscape pertama ditolak sendiri karena terlalu mirip komposisi lampu/buku Henry; versi final objek dikelompokkan di sepertiga kanan.
+`ruang-kerja-v3` landscape 1920×1080 + portrait 1080×1920: lampu sage, notebook, ranting kecil, meja kayu pucat, negative space besar. Generate baru berdasarkan deskripsi brand bible; contoh Henry hanya bukti interpretasi, bukan template komposisi. Percobaan landscape pertama ditolak sendiri karena terlalu mirip komposisi lampu/buku Henry; versi final objek dikelompokkan di sepertiga kanan.
 
 Status: teknis selesai, person check James pending. Background lama tidak dihapus, tapi ditandai off-contract untuk generate baru sampai James memutuskan lain.

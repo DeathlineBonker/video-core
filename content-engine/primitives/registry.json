@@ -1460,7 +1460,7 @@
           "kebun-danau-v2",
           "ruang-kerja-v3"
         ],
-        "note": "latar storytelling/explanation; binary minimalist flat gouache Henry style contract v3 (bukan detailed watercolor scenery, bukan pixel art), negative space besar untuk karakter/component"
+        "note": "latar storytelling/explanation; binary minimalist flat gouache brand bible style contract v3 (bukan detailed watercolor scenery, bukan pixel art), negative space besar untuk karakter/component"
       },
       "explanation": {
         "places": [
@@ -1561,7 +1561,7 @@
         "personCheck": "pending"
       },
       "ruang-kerja-v3": {
-        "label": "Ruang kerja v3 — Henry style sample",
+        "label": "Ruang kerja v3 — brand bible style sample",
         "kind": "binary-background",
         "style": "minimalist flat gouache on warm archival paper, few large objects, 40-60% quiet negative space, muted sage focal accent <=15%, conceptual editorial still life; NOT detailed busy watercolor landscape, NOT woodblock scenery, NOT pixel art",
         "files": {
@@ -1576,7 +1576,7 @@
       }
     },
     "binaryStyleContract": {
-      "name": "Henry style contract v3 (2026-12-28)",
+      "name": "brand bible style contract v3 (2026-12-28)",
       "medium": "minimalist flat gouache, subtle fibrous warm-paper texture, soft flat shapes, gentle tonal modeling, almost no outline",
       "composition": "3-4 large simple objects maximum; one conceptual metaphor/still life; centered specimen, asymmetric thirds, or low horizon; 40-60% quiet negative space reserved for character/caption/typography",
       "palette": {
@@ -2032,7 +2032,7 @@
       "style",
       "children"
     ],
-    "artDirection": "Pixel art only for code assets; clean vector/paper-cut for text-heavy UI; binary backgrounds minimalist flat gouache Henry style contract v3, not detailed watercolor scenery, not pixel art.",
+    "artDirection": "Pixel art only for code assets; clean vector/paper-cut for text-heavy UI; binary backgrounds minimalist flat gouache brand bible style contract v3, not detailed watercolor scenery, not pixel art.",
     "person": "Ilham",
     "brand": "SDQ"
   }
