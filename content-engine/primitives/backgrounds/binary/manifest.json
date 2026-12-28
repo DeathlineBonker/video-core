@@ -233,8 +233,12 @@
       "glossy 3D",
       "neon/gradients",
       "clutter",
-      "text/logo/watermark"
+      "text/logo/watermark",
+      "woodblock scenery"
     ],
-    "auditFinding": "Brand bible itself specifies palette, anti-hype, Japanese bookmaking restraint, 40-50% negative space, sage <=10-15%, and Chief doc media options (risograph/paper cut/patent/shin-hanga) with single metaphor. It does NOT mandate detailed watercolor place scenery. Our v2/locations over-read watercolor/woodblock into busy detailed landscapes; Henry examples correctly read restraint as flat gouache conceptual still life."
+    "auditFinding": "Brand bible itself specifies palette, anti-hype, Japanese bookmaking restraint, 40-50% negative space, sage <=10-15%, and Chief doc media options (risograph/paper cut/patent/shin-hanga) with single metaphor. It does NOT mandate detailed watercolor place scenery. Our v2/locations over-read watercolor/woodblock into busy detailed landscapes; Henry examples correctly read restraint as flat gouache conceptual still life.",
+    "referencePolicy": "Henry's examples are evidence of the correct brand-bible interpretation, not compositions to copy.",
+    "pixelArtRule": "Pixel art is only for code assets; never for binary backgrounds/illustrations.",
+    "lockedContract": "minimalist flat gouache on warm paper, maximum 3–4 large objects, one physical metaphor/still life, 40–60% negative space, sage focal accent ≤15%, almost no outline, no detailed busy landscape, no woodblock scenery, no pixel art, no clutter/text/logo. Henry's examples are evidence of the correct brand-bible interpretation, not compositions to copy. Pixel art is only for code assets."
   }
 }
