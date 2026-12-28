@@ -12,6 +12,28 @@ import {VideoComponentProps, THEMES, STATE_COLOR} from './types';
  */
 export type CaptionMode = 'bubble' | 'top';
 export type BubblePlacement = 'below' | 'above' | 'free';
+/**
+ * ChatBubble STANDARD v1 — James-approved examples 2026-12-29.
+ * The bubble body is DETACHED from the character. A short integrated tail
+ * points toward the mouth and stops `tailGap` px before it; it never
+ * touches or connects to the mouth. The body also keeps at least
+ * `minCharacterGap` px from the character bounding box and is aligned to
+ * the mouth. These are minimums/maximums, not suggestions: smaller gaps or
+ * longer tails passed as props are clamped back to the standard.
+ */
+export const CHAT_BUBBLE_STANDARD = {
+  version: 1,
+  name: 'detached-mouth-gap',
+  detachedFromMouth: true,
+  align: 'mouth',
+  maxWords: 5,
+  landscape: {minCharacterGap: 64, tailGap: 96, tailLength: 72, tailSpread: 26,
+    radius: 18, borderWidth: 3, paddingX: 34, paddingY: 18, fontSize: 56, minHeight: 150},
+  portrait: {minCharacterGap: 56, tailGap: 80, tailLength: 64, tailSpread: 24,
+    radius: 18, borderWidth: 3, paddingX: 30, paddingY: 18, fontSize: 56, minHeight: 190},
+} as const;
+export const chatBubbleStandard = (format: 'landscape' | 'portrait') =>
+  CHAT_BUBBLE_STANDARD[format];
 export interface ChatBubbleProps extends VideoComponentProps {
   words: string[];
   activeIndex: number;
@@ -36,6 +58,9 @@ export interface ChatBubbleProps extends VideoComponentProps {
   maxWords?: number;
   tailGap?: number;
   tailLength?: number;
+  tailSpread?: number;
+  minCharacterGap?: number;
+  detachedFromMouth?: boolean;
   format?: 'landscape' | 'portrait';
 }
 
@@ -88,7 +113,8 @@ export function bubbleSceneLayout(opts: BubbleSceneLayoutOptions): BubbleSceneLa
   const safeZoneH = P ? 92 : 72;
   const floorGap = P ? 40 : 34;
   const illGap = P ? 26 : 24;
-  const bubbleGap = opts.bubbleGap ?? (P ? 44 : 52);
+  const std = chatBubbleStandard(format);
+  const bubbleGap = Math.max(opts.bubbleGap ?? std.minCharacterGap, std.minCharacterGap);
   const usableH = H - safeZoneH;
   const safeZone: BubbleSceneRect = {x: 0, y: H - safeZoneH, width: W, height: safeZoneH};
   const finish = (illustration: BubbleSceneRect, objectSlots: BubbleSceneRect[],
@@ -100,8 +126,8 @@ export function bubbleSceneLayout(opts: BubbleSceneLayoutOptions): BubbleSceneLa
       const mx = character.x + character.height * 0.3, my = character.y + character.height * 0.175;
       const cx = Math.max(bubble.x, Math.min(bubble.x + bubble.width, mx));
       const cy = Math.max(bubble.y, Math.min(bubble.y + bubble.height, my));
-      // short stub tail: points toward mouth, never a long pointer line
-      return Math.max(36, Math.min(96, Math.hypot(mx - cx, my - cy) - 90));
+      // STANDARD v1: short tail, stops tailGap before the mouth
+      return Math.max(0, Math.min(std.tailLength, Math.hypot(mx - cx, my - cy) - std.tailGap));
     })(),
     safeZone, margin, safeZoneH,
   });
@@ -133,7 +159,7 @@ export function bubbleSceneLayout(opts: BubbleSceneLayoutOptions): BubbleSceneLa
     // group (object + character + bubble) centered as one tidy unit
     const character = {x: W / 2 - charW * 0.72, y: usableH - floorGap - charH - 56, height: charH};
     const bubbleH = opts.bubbleHeight ?? 190;
-    const bubbleX = character.x + charW + bubbleGap + 28;
+    const bubbleX = character.x + charW + bubbleGap;
     const bubble: BubbleSceneRect = {x: bubbleX, y: character.y + charH * 0.175 - bubbleH / 2 + 24,
       width: W - margin - 36 - bubbleX, height: bubbleH};
     const slotW = character.x - margin - 36 - 44;
@@ -198,7 +224,9 @@ export function bubbleSceneLayout(opts: BubbleSceneLayoutOptions): BubbleSceneLa
     const charH = opts.charHeight ?? 520;
     const charW = charH * 0.6;
     const character = {x: zoneX + 16, y: margin + 40, height: charH};
-    const bubble: BubbleSceneRect = {x: zoneX + 150, y: character.y + charH + 48, width: zoneW - 150, height: bubbleH};
+    const bubbleX = zoneX + Math.round(charW * 0.35);
+    const bubble: BubbleSceneRect = {x: bubbleX, y: character.y + charH + bubbleGap,
+      width: zoneX + zoneW - bubbleX, height: bubbleH};
     return finish(illustration, [], character, bubble);
   }
 
@@ -255,9 +283,15 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
   words, activeIndex, mode = 'bubble', placement = 'free', anchor,
   sceneWidth, edgeMargin = 24, gap = 18,
   x = 0, y = 0, mouth, character, align = 'mouth', flip,
-  scale = 1, fontSize = 56, maxWords = 5, tailGap = 54, tailLength = 150,
-  format = 'landscape',
+  scale = 1, fontSize, maxWords = 5, tailGap, tailLength, tailSpread,
+  minCharacterGap, format = 'landscape',
 }) => {
+  const std = chatBubbleStandard(format);
+  const effFontSize = fontSize ?? std.fontSize;
+  const effTailGap = Math.max(tailGap ?? std.tailGap, std.tailGap);
+  const effTailLength = Math.min(tailLength ?? std.tailLength, std.tailLength);
+  const effTailSpread = Math.min(tailSpread ?? std.tailSpread, std.tailSpread);
+  const effMinCharacterGap = Math.max(minCharacterGap ?? std.minCharacterGap, std.minCharacterGap);
   const t = THEMES[theme];
   const {start, visible} = visibleWords(words, activeIndex, Math.min(5, maxWords));
   const wordSpans = visible.map((w, j) => {
@@ -284,7 +318,7 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
   }
 
   // compact height: ~2 lines max, tight padding
-  const bubbleH = height ?? Math.round(fontSize * 2.9);
+  const bubbleH = height ?? Math.max(std.minHeight, Math.round(effFontSize * 2.9));
   let bx = x, by = y, bw = width ?? 640;
   const charW = character ? character.height * 0.6 : 0;
   const charMouth: [number, number] | undefined = character
@@ -295,8 +329,9 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
     if (character && charMouth) {
       // bound to character: stretch from beside char to far scene edge
       const charRightSide = character.x + charW / 2 > sw / 2;
-      if (charRightSide) { bx = edgeMargin; bw = width ?? (character.x + charW * 0.25 - edgeMargin); }
-      else { bx = character.x + charW * 0.78; bw = width ?? (sw - edgeMargin - bx); }
+      if (charRightSide) { bx = edgeMargin; bw = width ?? (character.x - effMinCharacterGap - edgeMargin); }
+      else { bx = Math.max(character.x + charW + effMinCharacterGap,
+        charMouth[0] + effTailLength + effTailGap); bw = width ?? (sw - edgeMargin - bx); }
       // sejajar char: align bubble to mouth/head/center/feet, clamped
       // so it stays below/above illustration without detaching from char
       const alignY = align === 'mouth' ? charMouth[1]
@@ -314,11 +349,16 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
     // (explicit width+x/y from bubbleSceneLayout is respected as-is)
     const sw = sceneWidth ?? 1920;
     const charRightSide = character.x + charW / 2 > sw / 2;
-    bx = charRightSide ? Math.max(edgeMargin, character.x - bw + charW * 0.22) : character.x + charW * 0.78;
+    bx = charRightSide
+      ? Math.max(edgeMargin, Math.min(character.x - effMinCharacterGap - bw,
+          charMouth[0] - effTailLength - effTailGap - bw))
+      : Math.max(character.x + charW + effMinCharacterGap,
+          charMouth[0] + effTailLength + effTailGap);
     by = charMouth[1] - bubbleH / 2;
   }
   const cx = bx + bw / 2, cy = by + bubbleH / 2;
-  const mouthPt: [number, number] = mouth ?? charMouth ?? [flip ? bx + bw + tailLength + tailGap : bx - tailLength - tailGap, cy];
+  const mouthPt: [number, number] = mouth ?? charMouth ??
+    [flip ? bx + bw + effTailLength + effTailGap : bx - effTailLength - effTailGap, cy];
   // tail edge = dominant direction toward mouth
   const dxm = mouthPt[0] - cx, dym = mouthPt[1] - cy;
   const edge: 'left'|'right'|'top'|'bottom' =
@@ -330,10 +370,11 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
     : edge === 'top' ? [base, 0] : [base, bubbleH];
   const dx = mouthPt[0] - (bx + basePt[0]), dy = mouthPt[1] - (by + basePt[1]);
   const dist = Math.hypot(dx, dy) || 1;
-  const tipLen = Math.max(24, Math.min(tailLength, 110, dist - tailGap)); // hard cap: natural stub, not a pointer line
+  // STANDARD v1 hard clamp: short tail, tip stops effTailGap before mouth.
+  const tipLen = Math.max(0, Math.min(effTailLength, dist - effTailGap));
   const tip: [number, number] = [basePt[0] + (dx / dist) * tipLen, basePt[1] + (dy / dist) * tipLen];
   const border = state === 'idle' ? t.line : STATE_COLOR[state];
-  const d = bubblePath(bw, bubbleH, 18, edge, base, tip, 26);
+  const d = bubblePath(bw, bubbleH, std.radius, edge, base, tip, effTailSpread);
 
   return (
     <div style={{
@@ -344,12 +385,13 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
       <svg style={{position: 'absolute', left: 0, top: 0, overflow: 'visible', pointerEvents: 'none',
         filter: 'drop-shadow(6px 8px 0 rgba(0,0,0,.35))'}}
         width={bw} height={bubbleH} viewBox={`0 0 ${bw} ${bubbleH}`}>
-        <path d={d} fill={t.bg} stroke={border} strokeWidth={3} strokeLinejoin="round" />
+        <path d={d} fill={t.bg} stroke={border} strokeWidth={std.borderWidth} strokeLinejoin="round" />
       </svg>
       <div style={{
         position: 'relative', color: t.ink, height: '100%', boxSizing: 'border-box',
         display: 'flex', flexDirection: 'column', justifyContent: 'center',
-        padding: '10px 34px', fontSize, lineHeight: 1.12, fontWeight: 800, letterSpacing: -0.5,
+        padding: `${std.paddingY}px ${std.paddingX}px`, fontSize: effFontSize,
+        lineHeight: 1.12, fontWeight: 800, letterSpacing: -0.5,
       }}>
         {label && <div style={{fontSize: 18, letterSpacing: 3, color: t.muted, marginBottom: 4, fontWeight: 800}}>{label}</div>}
         <div>{wordSpans}</div>

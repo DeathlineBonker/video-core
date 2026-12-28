@@ -161,7 +161,7 @@ def build_spec(reg: dict, blood: dict, reg_sha: str, blood_sha: str | None) -> d
             enums["preset"] = list(comp["layoutPresets"].keys())
         extra = {k: comp[k] for k in
                  ("component", "style", "proof", "maxWords", "highlight",
-                  "note", "layoutHelper", "layoutPresets", "layoutRule")
+                  "note", "layoutHelper", "layoutPresets", "layoutRule", "standard")
                  if k in comp}
         add("component", name, params=comp.get("parameters", []), enums=enums,
             remotion_impl=comp.get("file"),
@@ -217,7 +217,7 @@ def build_spec(reg: dict, blood: dict, reg_sha: str, blood_sha: str | None) -> d
             blood_path=("caption", mode),
             extra={"maxWords": cap["maxWords"], "defaultMode": cap["defaultMode"],
                    "lines": cap["lines"], "font": cap["font"], "size": cap["size"],
-                   "bubble": cap["bubble"]})
+                   "bubble": cap["bubble"], "bubbleStandard": cap.get("bubbleStandard")})
 
     # --- layout presets (defined on chat-bubble in the registry) ------------
     presets = (reg["components"].get("chat-bubble") or {}).get("layoutPresets") or {}

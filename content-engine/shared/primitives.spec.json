@@ -120,7 +120,7 @@
     "generator": "content-engine/shared/tools/generate_spec.py",
     "note": "Deterministic: no timestamps. Do not hand-edit; change the registries and re-run the generator.",
     "remotionRegistry": "content-engine/primitives/registry.json",
-    "remotionRegistrySha256": "687c901335e39c4316cd27063e9b4d1a16db5ec99c44612f42079bb729f30112",
+    "remotionRegistrySha256": "6b92be121717c67d2957e6753bf4ffc01298145d490d91fc843841a055aeeaeb",
     "remotionRegistryVersion": 2
   },
   "parityRule": "A cue may render on a renderer only if every primitive it uses has status available|parity for that renderer.",
@@ -2133,10 +2133,43 @@
           "side": "character owns one side medium scale, illustration owns other side, bubble strip bound to character",
           "split": "illustration and character+bubble split frame in two tidy zones (columns landscape, rows portrait)"
         },
-        "layoutRule": "Flexible JVC-like tidy space use: character is NOT locked to a corner. Choose preset by focal need. No empty space except bottom safe zone, which is filled by BottomBar. Bubble one integrated shape, bound to and aligned with character, natural gap, tail points toward mouth without touching.",
+        "layoutRule": "Flexible JVC-like tidy space use. ChatBubble standard v1 is mandatory: detached body, mouth alignment, short tail stopping before mouth with proper spacing. Flexible JVC-like tidy space use: character is NOT locked to a corner. Choose preset by focal need. No empty space except bottom safe zone, which is filled by BottomBar. Bubble one integrated shape, bound to and aligned with character, natural gap, tail points toward mouth without touching.",
         "maxWords": 5,
-        "note": "ONE integrated SVG path (body+tail single shape), compact minimalist; bound to character, tail points toward mouth stopping tailGap short with natural breathing room (bubbleGap 52 landscape/44 portrait). LAYOUT RULE (JVC-reference composition studied 2026-12-27, proportions only): dark stage fills frame, illustration dominant panel upper ~72% landscape edge-to-edge, character small (~300px landscape/400 portrait) bottom-left overlapping illustration lower corner, bubble = LOW WIDE STRIP below illustration (120px landscape/216 portrait) starting beside char, feet aligned with strip, stretching to far edge; bubble never overlays illustration, no blank space reserved for caption, only bottom safe zone set aside and filled by BottomBar; overlay-top mirrors strip above illustration; top = caption fallback FLEXIBLE PRESETS 2026-12-27: illustration-corner / center-minimal / side / split; character center when objects minimal.",
+        "note": "STANDARD v1 (James-approved 2026-12-29): ONE integrated compact shape, detached from character and mouth; aligned to mouth; short tail (72 landscape/64 portrait) points toward mouth and stops tailGap short (96/80), body at least minCharacterGap from character bbox (64/56). Never connect tail to mouth. ONE integrated SVG path (body+tail single shape), compact minimalist; bound to character, tail points toward mouth stopping tailGap short with natural breathing room (bubbleGap 52 landscape/44 portrait). LAYOUT RULE (JVC-reference composition studied 2026-12-27, proportions only): dark stage fills frame, illustration dominant panel upper ~72% landscape edge-to-edge, character small (~300px landscape/400 portrait) bottom-left overlapping illustration lower corner, bubble = LOW WIDE STRIP below illustration (120px landscape/216 portrait) starting beside char, feet aligned with strip, stretching to far edge; bubble never overlays illustration, no blank space reserved for caption, only bottom safe zone set aside and filled by BottomBar; overlay-top mirrors strip above illustration; top = caption fallback FLEXIBLE PRESETS 2026-12-27: illustration-corner / center-minimal / side / split; character center when objects minimal.",
         "proof": "LayoutPresetsSheet + ChatBubbleLandscape/Portrait (corner) + LayoutCenterLandscape/Portrait (center-minimal)",
+        "standard": {
+          "align": "mouth",
+          "detachedFromMouth": true,
+          "landscape": {
+            "borderWidth": 3,
+            "fontSize": 56,
+            "minCharacterGap": 64,
+            "minHeight": 150,
+            "paddingX": 34,
+            "paddingY": 18,
+            "radius": 18,
+            "tailGap": 96,
+            "tailLength": 72,
+            "tailSpread": 26
+          },
+          "maxWords": 5,
+          "name": "detached-mouth-gap",
+          "portrait": {
+            "borderWidth": 3,
+            "fontSize": 56,
+            "minCharacterGap": 56,
+            "minHeight": 190,
+            "paddingX": 30,
+            "paddingY": 18,
+            "radius": 18,
+            "tailGap": 80,
+            "tailLength": 64,
+            "tailSpread": 24
+          },
+          "reference": "James-approved examples 2026-12-29: center character with bubble beside head; small edge character with low bubble strip. Proportions only.",
+          "rule": "Bubble body is detached from the character; a short integrated tail points toward the mouth and stops before it. Never connect the tail to the mouth or overlap the character.",
+          "version": 1
+        },
         "style": "clean"
       },
       "id": "component:chat-bubble",
@@ -2175,7 +2208,10 @@
         "side",
         "bubbleGap",
         "preset",
-        "layoutPreset"
+        "layoutPreset",
+        "tailSpread",
+        "minCharacterGap",
+        "detachedFromMouth"
       ],
       "parityPriority": "pareto",
       "remotion": {
@@ -3126,7 +3162,40 @@
         ]
       },
       "extra": {
-        "bubble": "chat-bubble component; tail points toward character mouth without touching; flexible x/y/scale/flip",
+        "bubble": "chat-bubble component; detached standard v1: short tail points toward mouth, tailGap 96 landscape/80 portrait, never touches/connects",
+        "bubbleStandard": {
+          "align": "mouth",
+          "detachedFromMouth": true,
+          "landscape": {
+            "borderWidth": 3,
+            "fontSize": 56,
+            "minCharacterGap": 64,
+            "minHeight": 150,
+            "paddingX": 34,
+            "paddingY": 18,
+            "radius": 18,
+            "tailGap": 96,
+            "tailLength": 72,
+            "tailSpread": 26
+          },
+          "maxWords": 5,
+          "name": "detached-mouth-gap",
+          "portrait": {
+            "borderWidth": 3,
+            "fontSize": 56,
+            "minCharacterGap": 56,
+            "minHeight": 190,
+            "paddingX": 30,
+            "paddingY": 18,
+            "radius": 18,
+            "tailGap": 80,
+            "tailLength": 64,
+            "tailSpread": 24
+          },
+          "reference": "James-approved examples 2026-12-29: center character with bubble beside head; small edge character with low bubble strip. Proportions only.",
+          "rule": "Bubble body is detached from the character; a short integrated tail points toward the mouth and stops before it. Never connect the tail to the mouth or overlap the character.",
+          "version": 1
+        },
         "defaultMode": "top",
         "font": "readable-sans",
         "lines": "2-3",
@@ -3165,7 +3234,40 @@
         ]
       },
       "extra": {
-        "bubble": "chat-bubble component; tail points toward character mouth without touching; flexible x/y/scale/flip",
+        "bubble": "chat-bubble component; detached standard v1: short tail points toward mouth, tailGap 96 landscape/80 portrait, never touches/connects",
+        "bubbleStandard": {
+          "align": "mouth",
+          "detachedFromMouth": true,
+          "landscape": {
+            "borderWidth": 3,
+            "fontSize": 56,
+            "minCharacterGap": 64,
+            "minHeight": 150,
+            "paddingX": 34,
+            "paddingY": 18,
+            "radius": 18,
+            "tailGap": 96,
+            "tailLength": 72,
+            "tailSpread": 26
+          },
+          "maxWords": 5,
+          "name": "detached-mouth-gap",
+          "portrait": {
+            "borderWidth": 3,
+            "fontSize": 56,
+            "minCharacterGap": 56,
+            "minHeight": 190,
+            "paddingX": 30,
+            "paddingY": 18,
+            "radius": 18,
+            "tailGap": 80,
+            "tailLength": 64,
+            "tailSpread": 24
+          },
+          "reference": "James-approved examples 2026-12-29: center character with bubble beside head; small edge character with low bubble strip. Proportions only.",
+          "rule": "Bubble body is detached from the character; a short integrated tail points toward the mouth and stops before it. Never connect the tail to the mouth or overlap the character.",
+          "version": 1
+        },
         "defaultMode": "top",
         "font": "readable-sans",
         "lines": "2-3",

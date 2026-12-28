@@ -4,7 +4,7 @@ import {Stage} from '../paper/Stage';
 import {Thing, type Shape} from '../paper/Thing';
 import {IlhamActor} from '../characters/IlhamActor';
 import type {CharacterExpression, CharacterPose, Viseme} from '../characters/types';
-import {ChatBubble} from '../components/ChatBubble';
+import {ChatBubble, chatBubbleStandard} from '../components/ChatBubble';
 import {LabelCard} from '../components/LabelCard';
 import {BottomBar, Continuous} from '../motion';
 import type {Format, Surface, TimeOfDay} from '../tokens';
@@ -30,7 +30,8 @@ import proofCueJson from '../../../content-engine/shared/examples/proof-cue.json
 export interface SharedActor {id: string; pose?: string; expression?: string; viseme?: string; height?: number; x?: number; y?: number}
 export interface SharedThing {shape: string; label?: string; value?: number; x?: number; y?: number; motion?: string}
 export interface SharedComponent {type: string; title?: string; body?: string; badge?: string; label?: string;
-  mode?: string; text?: string; words?: string[]; x?: number; y?: number; width?: number; height?: number; motion?: string}
+  mode?: string; text?: string; words?: string[]; x?: number; y?: number; width?: number; height?: number; motion?: string;
+  tailGap?: number; tailLength?: number; tailSpread?: number; minCharacterGap?: number}
 export interface SharedBeat {id?: string; startFrame?: number; durationInFrames?: number; start?: number; end?: number;
   quote?: string; sfx?: string; motion?: string; actor?: SharedActor; things?: SharedThing[];
   components?: SharedComponent[]; caption?: {mode?: string; text?: string; words?: string[]}}
@@ -86,6 +87,14 @@ const Beat: React.FC<{beat: SharedBeat; format: Format; durationInFrames: number
   const captionWords = beat.caption?.words ?? captionText.split(/\s+/).filter(Boolean);
   const activeIndex = Math.min(captionWords.length - 1, Math.floor(progress * captionWords.length));
   const hasBubbleComponent = (beat.components ?? []).some((c) => c.type === 'chat-bubble');
+  // ChatBubble STANDARD v1 placement: detached body beside the character,
+  // vertically aligned to the mouth, short tail stopping before the mouth.
+  const bStd = chatBubbleStandard(format);
+  const mouthX = charX + charH * 0.3, mouthY = charY + charH * 0.175;
+  const stdBubbleX = Math.max(charX + charH * 0.6 + bStd.minCharacterGap,
+    mouthX + bStd.tailLength + bStd.tailGap);
+  const stdBubbleH = bStd.minHeight;
+  const stdBubbleY = Math.max(36, mouthY - stdBubbleH / 2);
 
   return (
     <AbsoluteFill>
@@ -104,10 +113,12 @@ const Beat: React.FC<{beat: SharedBeat; format: Format; durationInFrames: number
               style={{left: 0, top: 0, width: W, height: H}}>
               <ChatBubble words={words} activeIndex={Math.min(words.length - 1, Math.floor(progress * words.length))}
                 mode={c.mode === 'top' ? 'top' : 'bubble'} format={format}
-                x={c.x ?? charX + charH * 0.68} y={c.y ?? charY + charH * 0.1}
-                width={c.width ?? Math.max(320, W - (c.x ?? charX + charH * 0.68) - 64)} height={c.height ?? 190}
-                character={actor ? {x: charX, y: charY, height: charH} : undefined}
-                fontSize={P ? 56 : 48} />
+                x={c.x ?? stdBubbleX} y={c.y ?? stdBubbleY}
+                width={c.width ?? Math.max(320, W - (c.x ?? stdBubbleX) - 64)}
+                height={c.height ?? stdBubbleH}
+                tailGap={c.tailGap} tailLength={c.tailLength} tailSpread={c.tailSpread}
+                minCharacterGap={c.minCharacterGap} detachedFromMouth
+                character={actor ? {x: charX, y: charY, height: charH} : undefined} />
             </Continuous>);
         }
         return <Stub key={i} text={`component: ${c.type}`} x={x} y={y} />;
@@ -133,9 +144,10 @@ const Beat: React.FC<{beat: SharedBeat; format: Format; durationInFrames: number
       {!hasBubbleComponent && beat.caption && captionWords.length > 0 && (
         <ChatBubble words={captionWords} activeIndex={activeIndex}
           mode={beat.caption.mode === 'top' ? 'top' : 'bubble'} format={format}
-          x={charX + charH * 0.68} y={charY + charH * 0.1}
-          width={Math.max(320, W - (charX + charH * 0.68) - 64)} height={190}
-          character={actor ? {x: charX, y: charY, height: charH} : undefined} fontSize={P ? 56 : 48} />
+          x={stdBubbleX} y={stdBubbleY}
+          width={Math.max(320, W - stdBubbleX - 64)} height={stdBubbleH}
+          detachedFromMouth
+          character={actor ? {x: charX, y: charY, height: charH} : undefined} />
       )}
 
       {beat.sfx && KNOWN_SFX.includes(beat.sfx) && (

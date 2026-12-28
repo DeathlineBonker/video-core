@@ -131,3 +131,16 @@ it does not check quote↔transcript matching, beat timing, layout geometry
 (no-empty-space, bubble-tail-to-mouth, safe zones), or brand/style rules.
 Those stay with `cue.schema.json`, `tools/cues.py`, and person check.
 Existing Remotion source is untouched by this folder.
+
+## ChatBubble standard v1 (2026-12-29)
+
+James-approved examples are the standard: the bubble body is **detached**
+from the character, aligned to the mouth, with a short integrated tail
+pointing toward the mouth and stopping before it — never touching or
+connecting. Reference-px props (1920×1080 / 1080×1920): landscape
+`minCharacterGap 64, tailGap 96, tailLength 72, tailSpread 26`; portrait
+`minCharacterGap 56, tailGap 80, tailLength 64, tailSpread 24`; radius 18,
+border 3, max 5 words, active word sage-highlighted. Stored in the registry
+(`caption.bubbleStandard`, `components.chat-bubble.standard`), generated into
+`primitives.spec.json`, enforced by clamping in Remotion `ChatBubble` and by
+`CHAT_BUBBLE_STANDARD` in the Bloodshot adapter.

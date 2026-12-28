@@ -28,3 +28,9 @@ Is/Nara/Kai, browser-window/terminal/code-editor/phone-frame/video-frame/chart/d
 
 ## Cara pilih renderer
 Satu cue JSON. Validasi: `validate_parity.py cue.json --target remotion|bloodshot`. Remotion: composition SharedSceneProof + inputProps {cue}. Bloodshot: `adapters/bloodshot/generate_scene.py cue.json -o scene.blood`.
+
+ChatBubble standard v1 (detached body, mouth-aligned, short tail stopping
+tailGap 96 landscape / 80 portrait before the mouth, never connecting) is
+implemented in both adapters; Remotion stills rendered 2026-12-29 from
+`examples/proof-cue.json` + `examples/proof-cue-landscape.json`. Bloodshot
+scenes generate from the same cues; render proof pending isolated-env build.
