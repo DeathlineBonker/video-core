@@ -1457,9 +1457,10 @@
           "pantai",
           "pegunungan-desa",
           "kebun-danau",
-          "kebun-danau-v2"
+          "kebun-danau-v2",
+          "ruang-kerja-v3"
         ],
-        "note": "latar tempat storytelling; binary archival watercolor/woodblock (bukan pixel art), karakter fleksibel tepi/tengah-minimal"
+        "note": "latar storytelling/explanation; binary minimalist flat gouache Henry style contract v3 (bukan detailed watercolor scenery, bukan pixel art), negative space besar untuk karakter/component"
       },
       "explanation": {
         "places": [
@@ -1472,7 +1473,7 @@
         "note": "latar agak polos untuk explanation/ilustrasi agar primitif terbaca; graphpaper/board/sky sudah ada di Stage, plain-warm-paper/dark-plate dari token brand"
       }
     },
-    "binaryPolicy": "Binary PNG place backgrounds use detailed archival watercolor/Japanese woodblock, never pixel art. Pixel art is only for code assets (characters/code primitives/props); clean lines for text-heavy UI. Heavy PNGs stay local in Muse; GitHub sync carries only manifest/docs/code, not heavy PNGs.",
+    "binaryPolicy": "Binary PNG backgrounds/illustrations follow the Drive brand bible as interpreted by Henry's examples: minimalist flat gouache on warm archival paper, few large simple objects, 40-60% quiet negative space, muted sage focal accent <=15% of canvas, conceptual/restrained editorial still life. Detailed busy watercolor landscapes and woodblock scenery are off-contract for new binary assets. Pixel art only for code assets; clean lines for text-heavy UI. Heavy PNGs stay local; GitHub sync only manifest/docs/code.",
     "binaryManifest": "primitives/backgrounds/binary/manifest.json",
     "binaryPlaces": {
       "kebun-danau": {
@@ -1558,7 +1559,47 @@
           "timeOfDayOverlay"
         ],
         "personCheck": "pending"
+      },
+      "ruang-kerja-v3": {
+        "label": "Ruang kerja v3 — Henry style sample",
+        "kind": "binary-background",
+        "style": "minimalist flat gouache on warm archival paper, few large objects, 40-60% quiet negative space, muted sage focal accent <=15%, conceptual editorial still life; NOT detailed busy watercolor landscape, NOT woodblock scenery, NOT pixel art",
+        "files": {
+          "landscape": "primitives/backgrounds/binary/ruang-kerja-v3-landscape.png",
+          "portrait": "primitives/backgrounds/binary/ruang-kerja-v3-portrait.png"
+        },
+        "parameters": [
+          "format",
+          "timeOfDayOverlay"
+        ],
+        "personCheck": "pending"
       }
+    },
+    "binaryStyleContract": {
+      "name": "Henry style contract v3 (2026-12-28)",
+      "medium": "minimalist flat gouache, subtle fibrous warm-paper texture, soft flat shapes, gentle tonal modeling, almost no outline",
+      "composition": "3-4 large simple objects maximum; one conceptual metaphor/still life; centered specimen, asymmetric thirds, or low horizon; 40-60% quiet negative space reserved for character/caption/typography",
+      "palette": {
+        "base": "#FBF9F5",
+        "linen": "#F4F0E8",
+        "soot": "#1C1A18 tiny edges only",
+        "graphite": "#5E5953",
+        "driedSage": "#3F5244",
+        "mutedSage": "#7C9282",
+        "sageRule": "one focal accent, <=10-15% canvas"
+      },
+      "banned": [
+        "detailed busy landscape",
+        "full scenery with many houses/trees/props",
+        "woodblock scenery as default",
+        "pixel art",
+        "photorealism",
+        "glossy 3D",
+        "neon/gradients",
+        "clutter",
+        "text/logo/watermark"
+      ],
+      "auditFinding": "Brand bible itself specifies palette, anti-hype, Japanese bookmaking restraint, 40-50% negative space, sage <=10-15%, and Chief doc media options (risograph/paper cut/patent/shin-hanga) with single metaphor. It does NOT mandate detailed watercolor place scenery. Our v2/locations over-read watercolor/woodblock into busy detailed landscapes; Henry examples correctly read restraint as flat gouache conceptual still life."
     }
   },
   "pareto": {
@@ -1991,7 +2032,7 @@
       "style",
       "children"
     ],
-    "artDirection": "Pixel art only for code assets; clean vector/paper-cut for text-heavy UI; binary place backgrounds archival watercolor/Japanese woodblock, not pixel art.",
+    "artDirection": "Pixel art only for code assets; clean vector/paper-cut for text-heavy UI; binary backgrounds minimalist flat gouache Henry style contract v3, not detailed watercolor scenery, not pixel art.",
     "person": "Ilham",
     "brand": "SDQ"
   }

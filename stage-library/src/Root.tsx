@@ -26,4 +26,6 @@ export const Root:React.FC=()=><>
  <Composition id="BinaryBgLandscape" component={()=> <BinaryBackgroundProof format="landscape"/>} durationInFrames={90} fps={30} width={1920} height={1080}/>
  <Composition id="BinaryBgWarungLandscape" component={()=> <BinaryBackgroundProof format="landscape" place="warung"/>} durationInFrames={90} fps={30} width={1920} height={1080}/>
  <Composition id="BinaryBgPortrait" component={()=> <BinaryBackgroundProof format="portrait"/>} durationInFrames={90} fps={30} width={1080} height={1920}/>
+ <Composition id="BinaryBgV3Landscape" component={()=> <BinaryBackgroundProof format="landscape" place="ruang-kerja-v3"/>} durationInFrames={90} fps={30} width={1920} height={1080}/>
+ <Composition id="BinaryBgV3Portrait" component={()=> <BinaryBackgroundProof format="portrait" place="ruang-kerja-v3"/>} durationInFrames={90} fps={30} width={1080} height={1920}/>
 </>;
