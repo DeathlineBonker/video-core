@@ -1,5 +1,6 @@
 import React from 'react';
-import {VideoComponentProps, THEMES, STATE_COLOR} from './types';
+import {VideoComponentProps, THEMES, STATE_COLOR, type SafeZoneRole} from './types';
+export type {SafeZoneRole};
 
 /**
  * ChatBubble — compact minimalist subtitle bubble.
@@ -41,10 +42,39 @@ export const chatBubbleStandard = (format: 'landscape' | 'portrait') =>
  * margins): L-shaped portrait zone at 1080x1920 — left 70, top 250,
  * upper right 55 for the first 860px of safe height (y250..1110,
  * x70..1025), lower right 193 (y1110..1500, x70..887), bottom 420.
- * Landscape unchanged: 5% title-safe. Backgrounds may bleed;
- * text/bubble/faces/components stay inside the L-shape. */
+ * Landscape unchanged: 5% title-safe. Backgrounds may bleed.
+ *
+ * ROLE SEMANTICS (geometry unchanged): focus elements — caption/
+ * chat-bubble, main illustration, key text, data, logo, face — must
+ * stay inside and are clamped. Supporting elements — decorative,
+ * background/stage, props/things, transitions, bottom bar, actor
+ * body — may extend into the red zone and are NOT rigidly clamped.
+ * Defaults: chat-bubble/caption focus (locked), label-card focus
+ * unless role supporting, things supporting unless role focus, actor
+ * supporting unless role focus (face always focus). Cue field:
+ * safeZoneRole (alias: role).
+ *
+ * NO DOUBLE PADDING: the safe zone already includes the gap/red zone,
+ * so focus elements may sit exactly at the safe-zone edge; adapters
+ * must not add an extra inset/padding inside the safe zone. */
 export const SAFE_ZONE_STANDARD = {
   version: 3,
+  roles: {
+    field: 'safeZoneRole', aliasField: 'role',
+    values: ['focus', 'supporting'],
+    focusMustInside: ['caption', 'chat-bubble', 'main illustration',
+      'key text', 'data', 'logo', 'face'],
+    supportingMayExtendIntoRed: ['decorative', 'background', 'stage',
+      'props', 'things', 'transition', 'bottom-bar', 'actor body'],
+    defaults: {caption: 'focus', 'chat-bubble': 'focus',
+      'label-card': 'focus', component: 'focus', arrow: 'supporting',
+      thing: 'supporting', actor: 'supporting', background: 'supporting',
+      stage: 'supporting', transition: 'supporting',
+      'bottom-bar': 'supporting', layoutIllustration: 'supporting',
+      layoutObjectSlots: 'supporting', rawLayer: 'focus'},
+    lockedFocus: ['caption', 'chat-bubble'],
+    noDoublePadding: true,
+  },
   portrait: {canvas: [1080, 1920], profile: 'reels-manual-template-james',
     margins: {left: 70, top: 250, rightUpper: 55, upperHeight: 860, rightLower: 193, bottom: 420},
     safeRect: {x: 70, y: 250, width: 955, height: 1250},
@@ -83,6 +113,72 @@ export const clampRectToSafeZone = (rect: SafeRect, format: 'landscape'|'portrai
   width = Math.min(width, right - z.x);
   return {width, height,
     x: Math.max(z.x, Math.min(rect.x, right - width)), y};
+};
+/** Default safe-zone role per element kind (see SAFE_ZONE_STANDARD.roles). */
+export const SAFE_ZONE_ROLE_DEFAULTS: Record<string, SafeZoneRole> = {
+  caption: 'focus', 'chat-bubble': 'focus', 'label-card': 'focus',
+  component: 'focus', arrow: 'supporting', thing: 'supporting',
+  actor: 'supporting', background: 'supporting', stage: 'supporting',
+  transition: 'supporting', 'bottom-bar': 'supporting',
+  layoutIllustration: 'supporting', layoutObjectSlots: 'supporting',
+  rawLayer: 'focus',
+};
+/** Resolve explicit safeZoneRole/role against the kind default.
+ * Caption/chat-bubble are locked focus. */
+export const resolveSafeZoneRole = (
+  kind: string,
+  explicit?: SafeZoneRole | string | null,
+): SafeZoneRole => {
+  if (kind === 'caption' || kind === 'chat-bubble') return 'focus';
+  if (explicit === 'focus' || explicit === 'supporting') return explicit;
+  return SAFE_ZONE_ROLE_DEFAULTS[kind] ?? 'supporting';
+};
+/** True when rect lies fully inside the safe zone. Edge-touching passes:
+ * no double padding — sitting exactly at the safe-zone edge is inside. */
+export const rectInsideSafeZone = (
+  rect: SafeRect, format: 'landscape'|'portrait', W: number, H: number,
+): boolean => {
+  const rects = safeZoneRects(format, W, H);
+  const xs = [...new Set([rect.x, rect.x + rect.width,
+    ...rects.flatMap((r) => [r.x, r.x + r.width])
+      .filter((e) => e > rect.x && e < rect.x + rect.width)])].sort((a, b) => a - b);
+  const ys = [...new Set([rect.y, rect.y + rect.height,
+    ...rects.flatMap((r) => [r.y, r.y + r.height])
+      .filter((e) => e > rect.y && e < rect.y + rect.height)])].sort((a, b) => a - b);
+  for (let i = 0; i + 1 < xs.length; i++) {
+    for (let j = 0; j + 1 < ys.length; j++) {
+      if (!rects.some((r) => r.x <= xs[i] && r.y <= ys[j] &&
+          xs[i + 1] <= r.x + r.width && ys[j + 1] <= r.y + r.height)) return false;
+    }
+  }
+  return true;
+};
+/** Clamp only focus rects; supporting rects pass through untouched and
+ * may extend into the red zone. Focus clamping lands exactly on the
+ * safe-zone edge when needed — no extra inset (no double padding). */
+export const clampRectForSafeZoneRole = (
+  rect: SafeRect, role: SafeZoneRole,
+  format: 'landscape'|'portrait', W: number, H: number,
+): SafeRect => role === 'focus' ? clampRectToSafeZone(rect, format, W, H) : rect;
+/** Approx face rect of an actor (width 0.6*height, mouth at 0.175*height).
+ * The face is always focus, even when the actor body is supporting. */
+export const actorFaceRect = (x: number, y: number, height: number): SafeRect =>
+  ({x: x + height * 0.12, y, width: height * 0.36, height: height * 0.30});
+/** Place an actor by role: focus clamps the whole body inside; supporting
+ * keeps the authored position (body/feet may enter the red zone) and only
+ * shifts minimally so the face stays inside. */
+export const placeActorForSafeZoneRole = (
+  x: number, y: number, height: number, role: SafeZoneRole,
+  format: 'landscape'|'portrait', W: number, H: number,
+): {x: number; y: number} => {
+  if (role === 'focus') {
+    const r = clampRectToSafeZone(
+      {x, y, width: height * 0.6, height}, format, W, H);
+    return {x: r.x, y: r.y};
+  }
+  const face = actorFaceRect(x, y, height);
+  const clamped = clampRectToSafeZone(face, format, W, H);
+  return {x: x + (clamped.x - face.x), y: y + (clamped.y - face.y)};
 };
 /** Compact bubble size: width follows text, max 2 lines, left aligned. */
 export const estimateBubbleSize = (words: string[], format: 'landscape'|'portrait', maxWidth?: number) => {
@@ -128,6 +224,9 @@ export interface ChatBubbleProps extends VideoComponentProps {
   minCharacterGap?: number;
   detachedFromMouth?: boolean;
   format?: 'landscape' | 'portrait';
+  /** locked focus: bubble/caption always stay inside the safe zone */
+  safeZoneRole?: 'focus';
+  role?: 'focus';
 }
 
 export interface BubbleSceneRect {x: number; y: number; width: number; height: number}
@@ -169,6 +268,10 @@ export interface BubbleSceneLayout {
   /** tail length so tip points at mouth with natural gap, never touching head */
   tailLength: number;
   safeZone: BubbleSceneRect; margin: number; safeZoneH: number;
+  /** bubble focus (clamped, may touch safe edge); illustration,
+   * objectSlots and character body supporting (may extend into red) */
+  roles: {bubble: SafeZoneRole; illustration: SafeZoneRole;
+    objectSlots: SafeZoneRole; character: SafeZoneRole};
 }
 export function bubbleSceneLayout(opts: BubbleSceneLayoutOptions): BubbleSceneLayout {
   const {sceneWidth: W, sceneHeight: H, format} = opts;
@@ -186,8 +289,11 @@ export function bubbleSceneLayout(opts: BubbleSceneLayoutOptions): BubbleSceneLa
   const safeZone: BubbleSceneRect = safe;
   const finish = (illustration: BubbleSceneRect, objectSlotsIn: BubbleSceneRect[],
     character: {x: number; y: number; height: number}, bubbleIn: BubbleSceneRect): BubbleSceneLayout => {
-    const bubble = clampRectToSafeZone(bubbleIn, format, W, H);
-    const objectSlots = objectSlotsIn.map((r) => clampRectToSafeZone(r, format, W, H));
+    // Focus bubble clamps to the safe zone (exactly at the edge is fine,
+    // no double padding); supporting objectSlots are not rigidly clamped
+    // and may extend into the red zone.
+    const bubble = clampRectForSafeZoneRole(bubbleIn, 'focus', format, W, H);
+    const objectSlots = objectSlotsIn;
     return {
     preset, side, illustration, objectSlots, character,
     mouth: [character.x + character.height * 0.3, character.y + character.height * 0.175],
@@ -200,6 +306,8 @@ export function bubbleSceneLayout(opts: BubbleSceneLayoutOptions): BubbleSceneLa
       return Math.max(0, Math.min(std.tailLength, Math.hypot(mx - cx, my - cy) - std.tailGap));
     })(),
     safeZone, margin, safeZoneH,
+    roles: {bubble: 'focus', illustration: 'supporting',
+      objectSlots: 'supporting', character: 'supporting'},
     };
   };
 
@@ -213,8 +321,9 @@ export function bubbleSceneLayout(opts: BubbleSceneLayoutOptions): BubbleSceneLa
       const charW = charH * 0.6;
       const bubbleH = opts.bubbleHeight ?? 240;
       // bubble above the character, tail points DOWN toward the mouth
-      const bubble: BubbleSceneRect = {x: margin + 36, y: margin + 36,
-        width: W - (margin + 36) * 2, height: bubbleH};
+      // no double padding: focus bubble exactly at the safe-zone edge
+      const bubble: BubbleSceneRect = {x: safe.x, y: safe.y,
+        width: safe.width, height: bubbleH};
       const character = {x: (W - charW) / 2, y: bubble.y + bubbleH + 140, height: charH};
       const slotY = character.y + charH + 44;
       const slotH = illustration.y + illustration.height - slotY - 36;
@@ -231,8 +340,9 @@ export function bubbleSceneLayout(opts: BubbleSceneLayoutOptions): BubbleSceneLa
     const character = {x: W / 2 - charW * 0.72, y: usableH - floorGap - charH - 56, height: charH};
     const bubbleH = opts.bubbleHeight ?? 190;
     const bubbleX = character.x + charW + bubbleGap;
+    // no double padding: focus bubble right edge exactly at safe-zone edge
     const bubble: BubbleSceneRect = {x: bubbleX, y: character.y + charH * 0.175 - bubbleH / 2 + 24,
-      width: W - margin - 36 - bubbleX, height: bubbleH};
+      width: safe.x + safe.width - bubbleX, height: bubbleH};
     const slotW = character.x - margin - 36 - 44;
     const illBottom = illustration.y + illustration.height;
     const underY = bubble.y + bubbleH + 32;
@@ -380,8 +490,10 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
   if (mode === 'top') {
     return (
       <div style={{
-        position: 'absolute', left: format === 'portrait' ? 120 : 96, right: format === 'portrait' ? 300 : 96,
-        top: format === 'portrait' ? 288 : 54, textAlign: 'center',
+        // focus caption exactly at the safe-zone edge, no double padding:
+        // portrait x70..1025 y250, landscape title-safe x96..1824 y54
+        position: 'absolute', left: format === 'portrait' ? 70 : 96, right: format === 'portrait' ? 55 : 96,
+        top: format === 'portrait' ? 250 : 54, textAlign: 'center',
         fontFamily: 'Arial,Helvetica,sans-serif', fontSize: format === 'portrait' ? 104 : 92,
         lineHeight: 1.1, fontWeight: 900, letterSpacing: -1, ...style,
       }}>{wordSpans}</div>

@@ -34,6 +34,39 @@ CATEGORY_ORDER = [
 ]
 ASSET_SUFFIXES = (".png", ".wav", ".mp3", ".webp", ".svg")
 
+# Safe-zone role semantics (geometry in registry safeZone, unchanged):
+# focus = caption/chat-bubble, main illustration, key text, data, logo,
+# face -> must stay inside, clamped/validated. supporting = decorative,
+# background/stage, props/things, transitions, bottom bar, actor body ->
+# may extend into the red zone, never rigidly clamped. Cue field is
+# safeZoneRole (alias: role); caption/chat-bubble are locked focus.
+SAFE_ZONE_ROLE_DEFAULTS = {
+    "character": "supporting",       # body may bleed; face stays focus
+    "thing": "supporting",           # props, unless role focus
+    "component": "focus",            # key text/data; label-card focus
+    "stage-surface": "supporting",
+    "stage-location": "supporting",
+    "stage-time": "supporting",
+    "background-code": "supporting",
+    "background-binary": "supporting",
+    "caption": "focus",              # locked
+    "layout-preset": "supporting",   # illustration/objectSlots may bleed
+    "transition": "supporting",
+    "sfx": "supporting",
+    "motion": "supporting",
+    "raw-layer": "focus",
+    "bottom-bar": "supporting",
+}
+SAFE_ZONE_ROLE_OVERRIDES = {("component", "arrow"): "supporting"}
+SAFE_ZONE_ROLE_LOCKED_FOCUS = {("caption", "top"), ("caption", "bubble"),
+                               ("component", "chat-bubble")}
+
+
+def safe_zone_role(category: str, name: str) -> str:
+    return SAFE_ZONE_ROLE_OVERRIDES.get(
+        (category, name), SAFE_ZONE_ROLE_DEFAULTS.get(category, "supporting"))
+
+
 
 def find_input(candidates: list[Path]) -> Path | None:
     for c in candidates:
@@ -112,7 +145,10 @@ def build_spec(reg: dict, blood: dict, reg_sha: str, blood_sha: str | None) -> d
                 "implementation": b.get("implementation"),
             },
             "parityPriority": entry.get("parityPriority"),
+            "safeZoneRole": safe_zone_role(category, name),
         }
+        if (category, name) in SAFE_ZONE_ROLE_LOCKED_FOCUS:
+            prim["safeZoneRoleLocked"] = True
         if b.get("note"):
             prim["bloodshot"]["note"] = b["note"]
         if extra:
@@ -209,7 +245,7 @@ def build_spec(reg: dict, blood: dict, reg_sha: str, blood_sha: str | None) -> d
     cap = reg["caption"]
     for mode in cap["modes"]:
         add("caption", mode,
-            params=["mode", "maxWords", "highlight", "text"],
+            params=["mode", "maxWords", "highlight", "text", "safeZoneRole"],
             enums={"mode": cap["modes"], "highlight": [cap["highlight"]]},
             remotion_impl=("stage-library/src/components/ChatBubble.tsx"
                            if mode == "bubble"
@@ -222,7 +258,7 @@ def build_spec(reg: dict, blood: dict, reg_sha: str, blood_sha: str | None) -> d
     # --- layout presets (defined on chat-bubble in the registry) ------------
     presets = (reg["components"].get("chat-bubble") or {}).get("layoutPresets") or {}
     for name, desc in presets.items():
-        add("layout-preset", name, params=["preset", "side", "format"],
+        add("layout-preset", name, params=["preset", "side", "format", "safeZoneRole"],
             enums={"format": stage["formats"]},
             remotion_impl="stage-library/src/components/ChatBubble.tsx",
             blood_path=("layoutPresets", name), extra={"description": desc})
@@ -241,7 +277,7 @@ def build_spec(reg: dict, blood: dict, reg_sha: str, blood_sha: str | None) -> d
             remotion_impl="content-engine/primitives/registry.json#/motion",
             blood_path=("motion", name))
     for name in reg["rawLayer"]:
-        add("raw-layer", name, params=["kind", "src"],
+        add("raw-layer", name, params=["kind", "src", "safeZoneRole"],
             enums={"kind": reg["rawLayer"]},
             remotion_impl="content-engine/primitives/registry.json#/rawLayer",
             blood_path=("rawLayer", name))
@@ -284,6 +320,7 @@ def build_spec(reg: dict, blood: dict, reg_sha: str, blood_sha: str | None) -> d
             "format": stage["formats"],
             "mode": stage["modes"],
             "facing": ["left", "right", "front"],
+            "safeZoneRole": ["focus", "supporting"],
         },
         "componentContract": reg.get("componentContract"),
         "safeZone": reg.get("safeZone"),

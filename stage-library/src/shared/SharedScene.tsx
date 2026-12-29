@@ -4,7 +4,7 @@ import {Stage} from '../paper/Stage';
 import {Thing, type Shape} from '../paper/Thing';
 import {IlhamActor} from '../characters/IlhamActor';
 import type {CharacterExpression, CharacterPose, Viseme} from '../characters/types';
-import {ChatBubble, chatBubbleStandard, clampRectToSafeZone, estimateBubbleSize, safeZoneRect} from '../components/ChatBubble';
+import {ChatBubble, chatBubbleStandard, clampRectForSafeZoneRole, estimateBubbleSize, placeActorForSafeZoneRole, resolveSafeZoneRole, safeZoneRect, type SafeZoneRole} from '../components/ChatBubble';
 import {LabelCard} from '../components/LabelCard';
 import {BottomBar, Continuous} from '../motion';
 import type {Format, Surface, TimeOfDay} from '../tokens';
@@ -26,15 +26,24 @@ import proofCueJson from '../../../content-engine/shared/examples/proof-cue.json
  * IlhamActor, Continuous motion (pop/slide/rise), BottomBar, public/sfx/*.wav.
  * Stubbed: non-Ilham actors and unknown thing/component types render a
  * labelled placeholder div; unknown sfx names are skipped (no audio file).
+ *
+ * Safe-zone roles (cue field safeZoneRole, alias role): focus elements
+ * (caption/chat-bubble locked focus, label-card and other components by
+ * default) are clamped inside the safe zone and may sit exactly at its
+ * edge — no double padding, no extra inset. Supporting elements (things/
+ * props and actor body by default, background/stage, bottom bar, or any
+ * element with safeZoneRole supporting) are NOT rigidly clamped and may
+ * extend into the red zone; a supporting actor's face still stays inside.
  */
-export interface SharedActor {id: string; pose?: string; expression?: string; viseme?: string; height?: number; x?: number; y?: number}
-export interface SharedThing {shape: string; label?: string; value?: number; x?: number; y?: number; motion?: string}
+export interface SharedActor {id: string; pose?: string; expression?: string; viseme?: string; height?: number; x?: number; y?: number; safeZoneRole?: SafeZoneRole; role?: SafeZoneRole}
+export interface SharedThing {shape: string; label?: string; value?: number; x?: number; y?: number; width?: number; height?: number; w?: number; h?: number; motion?: string; safeZoneRole?: SafeZoneRole; role?: SafeZoneRole}
 export interface SharedComponent {type: string; title?: string; body?: string; badge?: string; label?: string;
-  mode?: string; text?: string; words?: string[]; x?: number; y?: number; width?: number; height?: number; motion?: string;
-  tailGap?: number; tailLength?: number; tailSpread?: number; minCharacterGap?: number}
+  mode?: string; text?: string; words?: string[]; x?: number; y?: number; width?: number; height?: number; w?: number; h?: number; motion?: string;
+  tailGap?: number; tailLength?: number; tailSpread?: number; minCharacterGap?: number;
+  safeZoneRole?: SafeZoneRole; role?: SafeZoneRole}
 export interface SharedBeat {id?: string; startFrame?: number; durationInFrames?: number; start?: number; end?: number;
   quote?: string; sfx?: string; motion?: string; actor?: SharedActor; things?: SharedThing[];
-  components?: SharedComponent[]; caption?: {mode?: string; text?: string; words?: string[]}}
+  components?: SharedComponent[]; caption?: {mode?: string; text?: string; words?: string[]; safeZoneRole?: SafeZoneRole; role?: SafeZoneRole}}
 export interface SharedCue {version?: number; id?: string; renderer?: string; format?: Format;
   width?: number; height?: number; fps?: number; durationInFrames?: number;
   stage?: {surface?: string; location?: string; timeOfDay?: string}; beats: SharedBeat[]}
@@ -77,8 +86,13 @@ const Beat: React.FC<{beat: SharedBeat; format: Format; durationInFrames: number
 
   const actor = beat.actor;
   const charH = actor?.height ?? (P ? 560 : 440);
-  const charX = actor?.x ?? (P ? 36 : 64);
-  const charY = actor?.y ?? H - (P ? 180 : 150) - charH;
+  // Actor supporting by default: body/feet may enter the red zone, face
+  // stays inside. safeZoneRole focus clamps the whole body inside.
+  const actorRole = resolveSafeZoneRole('actor', actor?.safeZoneRole ?? actor?.role);
+  const placed = placeActorForSafeZoneRole(
+    actor?.x ?? (P ? 36 : 64), actor?.y ?? H - (P ? 180 : 150) - charH,
+    charH, actorRole, format, W, H);
+  const charX = placed.x, charY = placed.y;
   const talking = actor?.pose === 'talk';
   const viseme = (actor?.viseme as Viseme | undefined) ??
     (talking ? TALK_VISEMES[Math.floor(f / 4) % TALK_VISEMES.length] : 'rest');
@@ -102,7 +116,10 @@ const Beat: React.FC<{beat: SharedBeat; format: Format; durationInFrames: number
       {(beat.components ?? []).map((c, i) => {
         const x = c.x ?? (P ? 64 : 480), y = c.y ?? (P ? 180 + i * 280 : 140 + i * 280);
         if (c.type === 'label-card') {
-          const r = clampRectToSafeZone({x, y, width: c.width ?? 720, height: c.height ?? 240}, format, W, H);
+          // label-card focus by default (clamped, edge-touching allowed,
+          // no double padding); role supporting may extend into the red.
+          const role = resolveSafeZoneRole('label-card', c.safeZoneRole ?? c.role);
+          const r = clampRectForSafeZoneRole({x, y, width: c.width ?? c.w ?? 720, height: c.height ?? c.h ?? 240}, role, format, W, H);
           return (
           <Continuous key={i} progress={enter(c.motion ?? beat.motion)} enter={motionOf(c.motion ?? beat.motion)}
             style={{left: r.x, top: r.y}}>
@@ -112,8 +129,10 @@ const Beat: React.FC<{beat: SharedBeat; format: Format; durationInFrames: number
         if (c.type === 'chat-bubble') {
           const words = c.words ?? (c.text ?? captionText).split(/\s+/).filter(Boolean);
           const est = estimateBubbleSize(words, format);
-          const r = clampRectToSafeZone({x: c.x ?? stdBubbleX, y: c.y ?? stdBubbleY,
-            width: c.width ?? est.width, height: c.height ?? est.height}, format, W, H);
+          // chat-bubble locked focus: always clamped inside, may touch edge
+          const r = clampRectForSafeZoneRole({x: c.x ?? stdBubbleX, y: c.y ?? stdBubbleY,
+            width: c.width ?? c.w ?? est.width, height: c.height ?? c.h ?? est.height},
+            resolveSafeZoneRole('chat-bubble', c.safeZoneRole ?? c.role), format, W, H);
           return (
             <Continuous key={i} progress={enter(c.motion ?? beat.motion)} enter={motionOf(c.motion ?? beat.motion)}
               style={{left: 0, top: 0, width: W, height: H}}>
@@ -125,11 +144,19 @@ const Beat: React.FC<{beat: SharedBeat; format: Format; durationInFrames: number
                 character={actor ? {x: charX, y: charY, height: charH} : undefined} />
             </Continuous>);
         }
-        return <Stub key={i} text={`component: ${c.type}`} x={x} y={y} />;
+        const stubRole = resolveSafeZoneRole(
+          c.type === 'arrow' ? 'arrow' : 'component', c.safeZoneRole ?? c.role);
+        const sr = clampRectForSafeZoneRole(
+          {x, y, width: c.width ?? c.w ?? 360, height: c.height ?? c.h ?? 90},
+          stubRole, format, W, H);
+        return <Stub key={i} text={`component: ${c.type}`} x={sr.x} y={sr.y} />;
       })}
 
       {(beat.things ?? []).map((t, i) => {
-        const tr = clampRectToSafeZone({x: t.x ?? (P ? 620 : 1350), y: t.y ?? (P ? 520 + i * 300 : 300 + i * 300), width: 160, height: 160}, format, W, H); const x = tr.x, y = tr.y;
+        // things/props supporting by default: authored position kept,
+        // may extend into the red zone; only role focus clamps inside.
+        const thingRole = resolveSafeZoneRole('thing', t.safeZoneRole ?? t.role);
+        const tr = clampRectForSafeZoneRole({x: t.x ?? (P ? 620 : 1350), y: t.y ?? (P ? 520 + i * 300 : 300 + i * 300), width: t.width ?? t.w ?? 160, height: t.height ?? t.h ?? 160}, thingRole, format, W, H); const x = tr.x, y = tr.y;
         if (!SHAPES.includes(t.shape as Shape)) return <Stub key={i} text={`thing: ${t.shape}`} x={x} y={y} />;
         return (
           <Continuous key={i} progress={enter(t.motion ?? beat.motion)} enter={motionOf(t.motion ?? beat.motion)}
@@ -148,8 +175,12 @@ const Beat: React.FC<{beat: SharedBeat; format: Format; durationInFrames: number
       {!hasBubbleComponent && beat.caption && captionWords.length > 0 && (
         <ChatBubble words={captionWords} activeIndex={activeIndex}
           mode={beat.caption.mode === 'top' ? 'top' : 'bubble'} format={format}
-          x={stdBubbleX} y={stdBubbleY}
-          width={estimateBubbleSize(captionWords, format).width} height={stdBubbleH}
+          {...(() => { const r = clampRectForSafeZoneRole(
+            {x: stdBubbleX, y: stdBubbleY,
+             width: estimateBubbleSize(captionWords, format).width, height: stdBubbleH},
+            resolveSafeZoneRole('caption', beat.caption.safeZoneRole ?? beat.caption.role),
+            format, W, H);
+            return {x: r.x, y: r.y, width: r.width, height: r.height}; })()}
           detachedFromMouth
           character={actor ? {x: charX, y: charY, height: charH} : undefined} />
       )}
@@ -188,6 +219,7 @@ export const SharedScene: React.FC<{cue: SharedCue}> = ({cue = SHARED_PROOF_CUE}
           </Sequence>
         );
       })}
+      {/* bottom bar: supporting/decorative, may extend into the red zone */}
       <BottomBar format={format} progress={f / Math.max(1, total - 1)} />
     </Stage>
   );

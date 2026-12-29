@@ -84,6 +84,9 @@ Grouped, with beat locations:
   caption `maxWords > 5`.
 - **NOT-IMPLEMENTED** — primitive exists but its status on the target
   renderer is not `available|parity`.
+- **SAFE-ZONE** — focus element whose known rect leaves the safe zone
+  (supporting elements outside are allowed; edge-touching focus passes,
+  no double padding).
 - **Warnings** (never fail): deprecated alias `sdq` (use `ilham`; SDQ is
   the brand), caption `text` longer than 5 visible words.
 
@@ -127,8 +130,9 @@ Both dialects already in the workspace are accepted and mean the same thing:
 ## Limits
 
 This is a *parity* validator, not a full cue-schema/transcript validator:
-it does not check quote↔transcript matching, beat timing, layout geometry
-(no-empty-space, bubble-tail-to-mouth, safe zones), or brand/style rules.
+it does not check quote↔transcript matching, beat timing, or layout
+geometry beyond safe-zone role rects (no-empty-space, bubble-tail-to-mouth),
+or brand/style rules.
 Those stay with `cue.schema.json`, `tools/cues.py`, and person check.
 Existing Remotion source is untouched by this folder.
 
@@ -139,4 +143,11 @@ landscape, `tailGap 64 / tailLength 48` portrait in every preset/variant
 (side-mouth, low-strip); detached, tail stops before the mouth, never
 connects; compact text-width body, max 2 lines, left aligned.
 
-**Safe Zone v3 portrait (default):** exactly James's manual Reels template supplied 2026-12-29 (fullstackcreative image, labels read verbatim, no alternate margins): L-shaped zone at 1080x1920 — left 70, top 250, upper right 55 for the first 860px of safe height (upper rect x70..1025, y250..1110), lower right 193 (lower rect x70..887, y1110..1500), bottom 420. Landscape unchanged 5% title-safe **x96..1824, y54..1026**. Backgrounds may bleed; important elements clamp inside the L-shape (`clampRectToSafeZone` Remotion, `clamp_safe` Bloodshot). Stored in registry (`safeZone`), generated into `primitives.spec.json`.
+**Safe Zone v3 portrait (default):** exactly James's manual Reels template supplied 2026-12-29 (fullstackcreative image, labels read verbatim, no alternate margins): L-shaped zone at 1080x1920 — left 70, top 250, upper right 55 for the first 860px of safe height (upper rect x70..1025, y250..1110), lower right 193 (lower rect x70..887, y1110..1500), bottom 420. Landscape unchanged 5% title-safe **x96..1824, y54..1026**. Stored in registry (`safeZone`), generated into `primitives.spec.json`.
+
+**Safe-zone roles (geometry unchanged):** every element carries `safeZoneRole` (alias `role`): `focus` or `supporting`, also recorded per-primitive in the spec (`safeZoneRole`, plus `safeZoneRoleLocked` for caption/chat-bubble).
+
+- **focus** — caption/chat-bubble, main illustration, key text, data, logo, face: must stay fully inside the safe zone. Adapters clamp focus rects (`clampRectForSafeZoneRole` Remotion); the validator rejects (SAFE-ZONE) a focus rect known from `x/y/width/height` (or `w/h`) that leaves the zone.
+- **supporting** — decorative, background/stage, props/things, transitions, bottom bar, actor body: may extend into the red zone; adapters must not rigidly clamp them and the validator allows them outside.
+- **Defaults:** chat-bubble/caption focus (locked — `supporting` is rejected), label-card focus unless `role: supporting`, other components focus (arrow supporting), things supporting unless `role: focus`, actor supporting unless `role: focus` (the face is always focus and stays inside even when the body/feet enter the red zone), background/stage/transition/bottom-bar supporting.
+- **No double padding:** the safe zone already includes the gap/red zone, so focus elements may sit exactly at the safe-zone edge (edge-touching passes validation); do not add extra inset/padding inside the safe zone. The proof cue's focus label-card sits exactly at x70..1025 y250, with an intentional supporting thing (x920..1080) and supporting label-card in the bottom red zone, and a supporting actor whose feet enter the bottom red while the face stays inside.

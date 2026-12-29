@@ -6,11 +6,13 @@
         "height": 640,
         "id": "ilham",
         "pose": "talk",
+        "safeZoneRole": "supporting",
         "x": 620,
         "y": 300
       },
       "caption": {
         "mode": "bubble",
+        "safeZoneRole": "focus",
         "text": "karakter bisa di tengah juga"
       },
       "components": [
@@ -19,16 +21,18 @@
           "body": "Satu fokus visual, space tetap terisi.",
           "height": 300,
           "motion": "pop",
+          "safeZoneRole": "focus",
           "title": "Objek minimal",
           "type": "label-card",
           "width": 470,
           "x": 96,
-          "y": 300
+          "y": 54
         },
         {
           "height": 150,
           "mode": "bubble",
           "motion": "pop",
+          "safeZoneRole": "focus",
           "text": "karakter bisa di tengah juga",
           "type": "chat-bubble",
           "width": 600,
@@ -44,11 +48,14 @@
       "startFrame": 0,
       "things": [
         {
+          "height": 160,
           "label": "OK",
           "motion": "pop",
+          "safeZoneRole": "supporting",
           "shape": "check",
-          "x": 1450,
-          "y": 680
+          "width": 160,
+          "x": 1700,
+          "y": 880
         }
       ]
     }

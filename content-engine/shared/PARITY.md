@@ -34,6 +34,10 @@ tailGap 72/64 + tailLength 56/48, compact text-width, detached, never
 connecting) + Safe Zone v3 James manual Reels template (portrait L-shape upper
 x70..1025 y250..1110, lower x70..887 y1110..1500; landscape title-safe
 x96..1824 y54..1026) implemented in
-both adapters with clamping; Remotion stills + safe-zone overlay audit
-rendered 2026-12-29. Bloodshot scenes generate from the same cues at
+both adapters; safe-zone role semantics: focus (caption/bubble, main
+illustration, key text, data, logo, face) clamped/validated inside,
+supporting (decorative/background/props/transition/bottom-bar/actor body)
+may extend into the red zone without rigid clamping; no double padding —
+focus may sit exactly at the safe-zone edge. Remotion stills + safe-zone
+overlay audit rendered 2026-12-29. Bloodshot scenes generate from the same cues at
 1080x1920/1920x1080; render proof pending isolated-env build approval.

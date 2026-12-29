@@ -5,6 +5,21 @@ Checks a cue JSON against primitives.spec.json (the shared source of truth)
 for one target renderer. Rejects, with a clear grouped list:
   UNKNOWN          primitive / enum value / param not in the spec
   NOT-IMPLEMENTED  primitive known but status not in available|parity|parity-partial on target
+  SAFE-ZONE        focus element (safeZoneRole focus: caption/chat-bubble,
+                   main illustration, key text, data, logo, face) whose
+                   rect is known from x/y/width/height (or w/h) leaves the
+                   safe zone (portrait L-shape x70..1025 y250..1110 /
+                   x70..887 y1110..1500; landscape title-safe
+                   x96..1824 y54..1026). Supporting elements (decorative,
+                   background, props/things, transition, bottom bar, actor
+                   body) may extend into the red zone and are allowed
+                   outside. Defaults: chat-bubble/caption focus (locked),
+                   label-card focus unless role supporting, things
+                   supporting unless role focus, actor supporting unless
+                   role focus (face always focus). Cue field: safeZoneRole
+                   (alias: role). No double padding: the safe zone already
+                   includes the gap/red zone, so a focus rect exactly at
+                   the safe-zone edge (edge-touching) passes.
 Warnings (do not fail): deprecated alias use (sdq -> ilham), caption text
 longer than maxWords visible words.
 
@@ -34,8 +49,20 @@ from pathlib import Path
 
 OK_STATUSES = {"available", "parity", "parity-partial"}
 # Placement keys any primitive may carry regardless of its own param list.
-PLACEMENT = {"x", "y", "width", "height", "scale", "position", "rotation",
-             "opacity", "zIndex", "anchor", "side"}
+PLACEMENT = {"x", "y", "width", "height", "w", "h", "scale", "position",
+             "rotation", "opacity", "zIndex", "anchor", "side",
+             "safeZoneRole", "role"}
+SAFE_ZONE_ROLES = ("focus", "supporting")
+# Default role per element kind when the cue sets no safeZoneRole/role.
+# Mirrors registry safeZone.roles.defaults + spec primitive safeZoneRole.
+ROLE_DEFAULTS = {"caption": "focus", "chat-bubble": "focus",
+                 "label-card": "focus", "component": "focus",
+                 "arrow": "supporting", "thing": "supporting",
+                 "actor": "supporting", "background": "supporting",
+                 "stage": "supporting", "transition": "supporting",
+                 "bottom-bar": "supporting", "rawLayer": "focus"}
+ROLE_LOCKED_FOCUS = {"caption", "chat-bubble"}
+CANVAS = {"portrait": (1080, 1920), "landscape": (1920, 1080)}
 
 
 class Report:
@@ -43,12 +70,13 @@ class Report:
         self.target = target
         self.unknown: list[str] = []
         self.not_implemented: list[str] = []
+        self.safe_zone: list[str] = []
         self.warnings: list[str] = []
         self.used: dict[str, list[str]] = {}  # primitive id -> beat locations
 
     @property
     def ok(self) -> bool:
-        return not self.unknown and not self.not_implemented
+        return not self.unknown and not self.not_implemented and not self.safe_zone
 
     def render_text(self, cue_path: str) -> str:
         lines = [f"cue: {cue_path}", f"target renderer: {self.target}",
@@ -60,6 +88,10 @@ class Report:
         if self.unknown:
             lines.append(f"UNKNOWN ({len(self.unknown)}) — not in primitives.spec.json:")
             lines += [f"  - {u}" for u in self.unknown]
+        if self.safe_zone:
+            lines.append(f"SAFE-ZONE ({len(self.safe_zone)}) — focus element "
+                         "outside the safe zone:")
+            lines += [f"  - {u}" for u in self.safe_zone]
         if self.not_implemented:
             lines.append(f"NOT-IMPLEMENTED on {self.target} "
                          f"({len(self.not_implemented)}) — status is not available|parity|parity-partial:")
@@ -72,6 +104,7 @@ class Report:
         return {"cue": cue_path, "target": self.target, "ok": self.ok,
                 "used": {k: sorted(set(v)) for k, v in sorted(self.used.items())},
                 "unknown": self.unknown,
+                "safeZone": self.safe_zone,
                 "notImplemented": self.not_implemented,
                 "warnings": self.warnings}
 
@@ -83,6 +116,8 @@ class Validator:
         self.report = Report(target)
         self.by_id = {p["id"]: p for p in spec["primitives"]}
         self.by_cat_name = {(p["category"], p["name"]): p for p in spec["primitives"]}
+        self.format = "portrait"
+        self.canvas = CANVAS["portrait"]
 
     # -- core ---------------------------------------------------------------
     def use(self, category: str, name, where: str) -> dict | None:
@@ -128,15 +163,112 @@ class Validator:
             self.report.unknown.append(
                 f"{where}: {label}={value!r} not in enum [{', '.join(map(str, values))}]")
 
+    # -- safe-zone roles ------------------------------------------------------
+    def role_of(self, obj: dict, kind: str, where: str,
+                params: dict | None = None) -> str:
+        """Resolve safeZoneRole (alias role) against the kind default."""
+        raw = obj.get("safeZoneRole", obj.get("role"))
+        if raw is None and params:
+            raw = params.get("safeZoneRole", params.get("role"))
+        if raw is not None and raw not in SAFE_ZONE_ROLES:
+            self.report.unknown.append(
+                f"{where}: safeZoneRole={raw!r} not in enum [focus, supporting]")
+            raw = None
+        role = raw or ROLE_DEFAULTS.get(kind, "supporting")
+        if kind in ROLE_LOCKED_FOCUS and role != "focus":
+            self.report.safe_zone.append(
+                f"{where}: {kind} is locked safeZoneRole focus "
+                "(caption/bubble must stay inside); role supporting rejected")
+            role = "focus"
+        return role
+
+    def safe_rects(self) -> list[tuple[float, float, float, float]]:
+        """Safe zone as (x, y, right, bottom) rects scaled to cue canvas."""
+        zone = (self.spec.get("safeZone") or {}).get(self.format) or {}
+        canvas = zone.get("canvas") or CANVAS[self.format]
+        sx, sy = self.canvas[0] / canvas[0], self.canvas[1] / canvas[1]
+        rects = zone.get("safeRects") or ([zone["safeRect"]] if zone.get("safeRect") else [])
+        return [(r["x"] * sx, r["y"] * sy,
+                 (r["x"] + r["width"]) * sx, (r["y"] + r["height"]) * sy)
+                for r in rects]
+
+    @staticmethod
+    def _rect_of(obj: dict, params: dict | None = None):
+        """(x, y, w, h) when fully known from x/y/width/height or w/h."""
+        src = {**(params or {}), **obj}
+        x, y = src.get("x"), src.get("y")
+        w = src.get("width", src.get("w"))
+        h = src.get("height", src.get("h"))
+        if all(isinstance(v, (int, float)) and not isinstance(v, bool)
+               for v in (x, y, w, h)):
+            return float(x), float(y), float(w), float(h)
+        return None
+
+    def _inside_safe_zone(self, rect) -> bool:
+        x, y, w, h = rect
+        rects = self.safe_rects()
+        if not rects:
+            return True
+        # Split by safe-rect edges (portrait L-step); every cell must be
+        # contained in some safe rect.
+        xs = sorted({x, x + w} | {e for r in rects for e in (r[0], r[2])
+                                   if x < e < x + w})
+        ys = sorted({y, y + h} | {e for r in rects for e in (r[1], r[3])
+                                   if y < e < y + h})
+        for x0, x1 in zip(xs, xs[1:]):
+            for y0, y1 in zip(ys, ys[1:]):
+                if not any(r[0] <= x0 and r[1] <= y0 and x1 <= r[2] and y1 <= r[3]
+                           for r in rects):
+                    return False
+        return True
+
+    def check_safe_zone(self, obj: dict, kind: str, where: str,
+                        params: dict | None = None, rect=None):
+        """Focus rects must stay inside; supporting may enter the red zone."""
+        role = self.role_of(obj, kind, where, params)
+        if role != "focus":
+            return role
+        rect = rect if rect is not None else self._rect_of(obj, params)
+        if rect is not None and not self._inside_safe_zone(rect):
+            x, y, w, h = rect
+            zone = " / ".join(
+                f"x{r[0]:g}..{r[2]:g} y{r[1]:g}..{r[3]:g}"
+                for r in self.safe_rects())
+            self.report.safe_zone.append(
+                f"{where}: {kind} safeZoneRole focus rect "
+                f"x{x:g}..{x + w:g} y{y:g}..{y + h:g} leaves the "
+                f"{self.format} safe zone ({zone}); move it inside or set "
+                "safeZoneRole supporting if it is not key content")
+        return role
+
     # -- cue pieces -----------------------------------------------------------
     def actor(self, actor: dict, where: str):
         name = actor.get("name") or actor.get("id")
         prim = self.use("character", name, where)
         if prim:
             self.check_params(prim, actor, where,
-                              extra_allowed={"name", "id", "cap", "blink", "facing"})
+                              extra_allowed={"name", "id", "cap", "blink", "facing",
+                                             "height"})
             self.check_enum("facing", actor.get("facing"),
                             self.spec["cueEnums"].get("facing", []), where)
+        # Supporting by default: body/feet may enter the red zone, but the
+        # face is always focus. Focus actor: whole body must stay inside.
+        role = self.role_of(actor, "actor", where)
+        x, y, h = actor.get("x"), actor.get("y"), actor.get("height", actor.get("h"))
+        if all(isinstance(v, (int, float)) and not isinstance(v, bool)
+               for v in (x, y, h)):
+            if role == "focus":
+                self.check_safe_zone(actor, "actor", where,
+                                     rect=(float(x), float(y), 0.6 * h, float(h)))
+            else:
+                face = (x + 0.12 * h, float(y), 0.36 * h, 0.30 * h)
+                if not self._inside_safe_zone(face):
+                    self.report.safe_zone.append(
+                        f"{where}: actor face (always safeZoneRole focus) at "
+                        f"x{face[0]:g}..{face[0] + face[2]:g} "
+                        f"y{face[1]:g}..{face[1] + face[3]:g} leaves the "
+                        f"{self.format} safe zone; body may extend into the "
+                        "red zone, face may not")
 
     def thing(self, thing: dict, where: str):
         name = thing.get("name") or thing.get("id") or thing.get("shape") or thing.get("type")
@@ -145,6 +277,7 @@ class Validator:
             # 'shape' is both the dialect-B name key and a thing param.
             self.check_params(prim, thing, where,
                               extra_allowed={"name", "id", "type", "motion"})
+        self.check_safe_zone(thing, "thing", where)
         if thing.get("motion"):
             self.motion(thing["motion"], where)
 
@@ -169,6 +302,10 @@ class Validator:
                 val = params.get(key) or flat.get(key)
                 if val:
                     self.use("layout-preset", val, where)
+        kind = name if name in ROLE_DEFAULTS else "component"
+        self.check_safe_zone(comp, kind, where,
+                             params=comp.get("params")
+                             if isinstance(comp.get("params"), dict) else None)
         if comp.get("motion"):
             self.motion(comp["motion"], where)
         for i, child in enumerate(comp.get("children") or []):
@@ -220,6 +357,7 @@ class Validator:
             if isinstance(max_words, int) and max_words > 5:
                 self.report.unknown.append(
                     f"{where}: caption maxWords={max_words} exceeds spec maximum 5")
+            self.check_safe_zone(caption, "caption", where)
             text = caption.get("text")
             if isinstance(text, str) and len(text.split()) > 5:
                 self.report.warnings.append(
@@ -258,6 +396,12 @@ class Validator:
             self.stage({"background": beat["background"]}, where)
 
     def cue(self, cue: dict) -> Report:
+        if cue.get("format") in CANVAS:
+            self.format = cue["format"]
+        w, h = cue.get("width"), cue.get("height")
+        self.canvas = (w, h) if (isinstance(w, (int, float))
+                                  and isinstance(h, (int, float))
+                                  and w > 0 and h > 0) else CANVAS[self.format]
         self.check_enum("format", cue.get("format"),
                         self.spec["cueEnums"].get("format", []), "cue")
         self.check_enum("mode", cue.get("mode"),

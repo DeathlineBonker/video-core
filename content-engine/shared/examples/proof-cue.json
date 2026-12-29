@@ -6,11 +6,13 @@
         "height": 480,
         "id": "ilham",
         "pose": "talk",
+        "safeZoneRole": "supporting",
         "x": 80,
-        "y": 1000
+        "y": 1180
       },
       "caption": {
         "mode": "bubble",
+        "safeZoneRole": "focus",
         "text": "satu cue dua renderer"
       },
       "components": [
@@ -19,6 +21,7 @@
           "body": "Satu JSON, renderer bisa dipilih.",
           "height": 320,
           "motion": "pop",
+          "safeZoneRole": "focus",
           "title": "Shared cue",
           "type": "label-card",
           "width": 955,
@@ -29,11 +32,24 @@
           "height": 150,
           "mode": "bubble",
           "motion": "pop",
+          "safeZoneRole": "focus",
           "text": "satu cue dua renderer",
           "type": "chat-bubble",
           "width": 428,
           "x": 380,
-          "y": 1080
+          "y": 1180
+        },
+        {
+          "badge": "SUPPORTING",
+          "body": "Dekoratif: boleh masuk zona merah.",
+          "height": 180,
+          "motion": "pop",
+          "safeZoneRole": "supporting",
+          "title": "Supporting",
+          "type": "label-card",
+          "width": 320,
+          "x": 690,
+          "y": 1560
         }
       ],
       "durationInFrames": 90,
@@ -44,11 +60,14 @@
       "startFrame": 0,
       "things": [
         {
+          "height": 160,
           "label": "OK",
           "motion": "pop",
+          "safeZoneRole": "supporting",
           "shape": "check",
-          "x": 700,
-          "y": 650
+          "width": 160,
+          "x": 920,
+          "y": 1250
         }
       ]
     }

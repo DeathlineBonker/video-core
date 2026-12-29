@@ -80,7 +80,8 @@
         "scale",
         "outfit",
         "headVariant",
-        "cap"
+        "cap",
+        "safeZoneRole"
       ],
       "outfits": {
         "sage-tee-cargo": {
@@ -594,7 +595,8 @@
         "scale",
         "outfit",
         "headVariant",
-        "cap"
+        "cap",
+        "safeZoneRole"
       ],
       "outfits": {
         "sage-tee-cargo": {
@@ -1097,7 +1099,8 @@
         "blink",
         "intensity",
         "height",
-        "style"
+        "style",
+        "safeZoneRole"
       ]
     },
     "nara": {
@@ -1166,7 +1169,8 @@
         "blink",
         "intensity",
         "height",
-        "style"
+        "style",
+        "safeZoneRole"
       ]
     },
     "kai": {
@@ -1235,7 +1239,8 @@
         "blink",
         "intensity",
         "height",
-        "style"
+        "style",
+        "safeZoneRole"
       ]
     }
   },
@@ -1345,14 +1350,14 @@
     "lines": "2-3",
     "font": "readable-sans",
     "size": "3x",
-    "bubble": "chat-bubble component; standard v2 consistent spacing: exact tailGap 72 landscape/64 portrait, tailLength 56/48, compact text-width body, detached, never touches/connects; clamped to safeZone",
+    "bubble": "chat-bubble component; standard v2 consistent spacing: exact tailGap 72 landscape/64 portrait, tailLength 56/48, compact text-width body, detached, never touches/connects; safeZoneRole focus (locked): clamped inside safeZone",
     "bubbleStandard": {
       "version": 2,
       "name": "consistent-detached-spacing",
       "detachedFromMouth": true,
       "align": "mouth",
       "maxWords": 5,
-      "rule": "Flexible position, consistent spacing: exact tailGap from mouth and exact tailLength in every preset/variant (side beside head or low strip diagonal); tail points toward mouth, stops before it, never connects; bubble body compact width follows text (max 2 lines, left aligned, no justify, no empty interior); important elements clamped inside safeZone.",
+      "rule": "Flexible position, consistent spacing: exact tailGap from mouth and exact tailLength in every preset/variant (side beside head or low strip diagonal); tail points toward mouth, stops before it, never connects; bubble body compact width follows text (max 2 lines, left aligned, no justify, no empty interior); bubble/caption are safeZoneRole focus (locked) and clamped inside safeZone; supporting elements may extend into the red zone.",
       "variants": [
         "side-mouth",
         "low-strip"
@@ -1385,8 +1390,10 @@
         "minHeight": 150,
         "maxWidth": 640
       },
-      "reference": "James examples 2026-12-29 + correction: consistent spacing, flexible position. Proportions only."
-    }
+      "reference": "James examples 2026-12-29 + correction: consistent spacing, flexible position. Proportions only.",
+      "safeZoneRole": "focus"
+    },
+    "safeZoneRole": "focus"
   },
   "thingParameters": [
     "shape",
@@ -1395,7 +1402,8 @@
     "position",
     "scale",
     "color",
-    "value"
+    "value",
+    "safeZoneRole"
   ],
   "motion": [
     "pop",
@@ -1418,7 +1426,8 @@
   "bottomBar": {
     "alwaysFilled": true,
     "text": "SDQ · SELF DEV QUEST",
-    "progress": true
+    "progress": true,
+    "safeZoneRole": "supporting"
   },
   "stages": {
     "00_brief": [
@@ -1682,7 +1691,8 @@
         "title",
         "tabs",
         "activeTab",
-        "loading"
+        "loading",
+        "safeZoneRole"
       ],
       "themes": [
         "paper",
@@ -1717,7 +1727,8 @@
         "lines",
         "visibleLines",
         "cursor",
-        "title"
+        "title",
+        "safeZoneRole"
       ],
       "themes": [
         "paper",
@@ -1753,7 +1764,8 @@
         "language",
         "code",
         "highlightLines",
-        "visibleLines"
+        "visibleLines",
+        "safeZoneRole"
       ],
       "themes": [
         "paper",
@@ -1786,7 +1798,8 @@
         "style",
         "children",
         "statusBar",
-        "notch"
+        "notch",
+        "safeZoneRole"
       ],
       "themes": [
         "paper",
@@ -1820,7 +1833,8 @@
         "children",
         "src",
         "treatment",
-        "blurZones"
+        "blurZones",
+        "safeZoneRole"
       ],
       "themes": [
         "paper",
@@ -1854,7 +1868,8 @@
         "children",
         "kind",
         "data",
-        "unit"
+        "unit",
+        "safeZoneRole"
       ],
       "themes": [
         "paper",
@@ -1888,7 +1903,8 @@
         "children",
         "icon",
         "title",
-        "subtitle"
+        "subtitle",
+        "safeZoneRole"
       ],
       "themes": [
         "paper",
@@ -1921,7 +1937,8 @@
         "style",
         "from",
         "to",
-        "packet"
+        "packet",
+        "safeZoneRole"
       ],
       "themes": [
         "paper",
@@ -1956,7 +1973,8 @@
         "title",
         "body",
         "icon",
-        "badge"
+        "badge",
+        "safeZoneRole"
       ],
       "themes": [
         "paper",
@@ -1972,7 +1990,8 @@
         "error",
         "disabled"
       ],
-      "proof": "ComponentsSheet + ComponentsProofLandscape/Portrait"
+      "proof": "ComponentsSheet + ComponentsProofLandscape/Portrait",
+      "safeZoneRoleDefault": "focus"
     },
     "chat-bubble": {
       "component": "ChatBubble",
@@ -2015,7 +2034,8 @@
         "layoutPreset",
         "tailSpread",
         "minCharacterGap",
-        "detachedFromMouth"
+        "detachedFromMouth",
+        "safeZoneRole"
       ],
       "themes": [
         "paper",
@@ -2037,7 +2057,7 @@
       ],
       "maxWords": 5,
       "highlight": "active-word",
-      "note": "STANDARD v2: flexible position (side-mouth/low-strip/presets), consistent exact spacing tailGap 72/64 + tailLength 56/48, compact text-width bubble max2 lines left-aligned, detached never connects; all important elements clamped to safeZone standard. LAYOUT RULE (JVC-reference composition studied 2026-12-27, proportions only): dark stage fills frame, illustration dominant panel upper ~72% landscape edge-to-edge, character small (~300px landscape/400 portrait) bottom-left overlapping illustration lower corner, bubble = LOW WIDE STRIP below illustration (120px landscape/216 portrait) starting beside char, feet aligned with strip, stretching to far edge; bubble never overlays illustration, no blank space reserved for caption, only bottom safe zone set aside and filled by BottomBar; overlay-top mirrors strip above illustration; top = caption fallback FLEXIBLE PRESETS 2026-12-27: illustration-corner / center-minimal / side / split; character center when objects minimal.",
+      "note": "STANDARD v2: flexible position (side-mouth/low-strip/presets), consistent exact spacing tailGap 72/64 + tailLength 56/48, compact text-width bubble max2 lines left-aligned, detached never connects; bubble is safeZoneRole focus (locked) and clamped to safeZone; supporting illustration/props/character body may extend into the red zone (face stays inside). LAYOUT RULE (JVC-reference composition studied 2026-12-27, proportions only): dark stage fills frame, illustration dominant panel upper ~72% landscape edge-to-edge, character small (~300px landscape/400 portrait) bottom-left overlapping illustration lower corner, bubble = LOW WIDE STRIP below illustration (120px landscape/216 portrait) starting beside char, feet aligned with strip, stretching to far edge; bubble never overlays illustration, no blank space reserved for caption, only bottom safe zone set aside and filled by BottomBar; overlay-top mirrors strip above illustration; top = caption fallback FLEXIBLE PRESETS 2026-12-27: illustration-corner / center-minimal / side / split; character center when objects minimal.",
       "proof": "LayoutPresetsSheet + ChatBubbleLandscape/Portrait (corner) + LayoutCenterLandscape/Portrait (center-minimal)",
       "placements": [
         "below",
@@ -2050,7 +2070,7 @@
         "center",
         "feet"
       ],
-      "layoutHelper": "bubbleSceneLayout({sceneWidth,sceneHeight,format,preset,side,charHeight,bubbleHeight,margin,bubbleGap}) -> {preset,illustration,objectSlots,character,mouth,bubble,tailLength,safeZone}",
+      "layoutHelper": "bubbleSceneLayout({sceneWidth,sceneHeight,format,preset,side,charHeight,bubbleHeight,margin,bubbleGap}) -> {preset,illustration,objectSlots,character,mouth,bubble,tailLength,safeZone,roles}",
       "variants": [
         "overlay-bottom",
         "overlay-top"
@@ -2068,7 +2088,7 @@
         "detachedFromMouth": true,
         "align": "mouth",
         "maxWords": 5,
-        "rule": "Flexible position, consistent spacing: exact tailGap from mouth and exact tailLength in every preset/variant (side beside head or low strip diagonal); tail points toward mouth, stops before it, never connects; bubble body compact width follows text (max 2 lines, left aligned, no justify, no empty interior); important elements clamped inside safeZone.",
+        "rule": "Flexible position, consistent spacing: exact tailGap from mouth and exact tailLength in every preset/variant (side beside head or low strip diagonal); tail points toward mouth, stops before it, never connects; bubble body compact width follows text (max 2 lines, left aligned, no justify, no empty interior); bubble/caption are safeZoneRole focus (locked) and clamped inside safeZone; supporting elements may extend into the red zone.",
         "variants": [
           "side-mouth",
           "low-strip"
@@ -2101,7 +2121,8 @@
           "minHeight": 150,
           "maxWidth": 640
         },
-        "reference": "James examples 2026-12-29 + correction: consistent spacing, flexible position. Proportions only."
+        "reference": "James examples 2026-12-29 + correction: consistent spacing, flexible position. Proportions only.",
+        "safeZoneRole": "focus"
       }
     }
   },
@@ -2115,7 +2136,8 @@
       "highlight",
       "label",
       "style",
-      "children"
+      "children",
+      "safeZoneRole"
     ],
     "artDirection": "Pixel art only for code assets; clean vector/paper-cut for text-heavy UI; binary backgrounds minimalist flat gouache brand bible style contract v3, not detailed watercolor scenery, not pixel art.",
     "person": "Ilham",
@@ -2124,7 +2146,7 @@
   "safeZone": {
     "version": 3,
     "name": "reels-manual-template-james",
-    "rule": "Portrait default is exactly James's manual Reels safe-zone template (fullstackcreative image supplied 2026-12-29): L-shaped zone, left 70px, top 250px, upper right 55px for first 860px of safe height, lower right 193px, bottom 420px at 1080x1920. Backgrounds/stage may bleed full frame; text, bubble, faces, logos, component content stay inside the L-shape. No alternate/invented portrait margins. Decorative bottom bar is not important content but must not carry text that matters.",
+    "rule": "Portrait default is exactly James's manual Reels safe-zone template (fullstackcreative image supplied 2026-12-29): L-shaped zone, left 70px, top 250px, upper right 55px for first 860px of safe height, lower right 193px, bottom 420px at 1080x1920 (upper x70..1025 y250..1110, lower x70..887 y1110..1500); landscape is the 5% title-safe rect x96..1824 y54..1026. Geometry unchanged; what changed is role semantics: focus elements (caption/chat-bubble, main illustration, key text, data, logo, face) must stay inside and are clamped/validated; supporting elements (decorative, background/stage, props/things, transitions, bottom bar, actor body) may extend into the red zone and are NOT rigidly clamped. No alternate/invented portrait margins. Decorative bottom bar is supporting and must not carry text that matters. No double padding: focus may sit exactly at the safe-zone edge.",
     "portrait": {
       "canvas": [
         1080,
@@ -2200,6 +2222,65 @@
         "youtubeOrganic": "5% title-safe operational margin; no official organic pixel zone",
         "youtubeHorizontalAds": "38 top center (183/133 stepped corners) / 387 bottom / 38 left / 162 right"
       }
+    },
+    "roles": {
+      "field": "safeZoneRole",
+      "aliasField": "role",
+      "values": [
+        "focus",
+        "supporting"
+      ],
+      "focus": {
+        "rule": "Must stay fully inside the safe zone (portrait L-shape / landscape title-safe). Adapters clamp focus rects; validator rejects a focus rect known from x/y/width/height (or w/h) that leaves the zone.",
+        "mustInside": [
+          "caption",
+          "chat-bubble",
+          "main illustration",
+          "key text",
+          "data",
+          "logo",
+          "face"
+        ],
+        "clamped": true
+      },
+      "supporting": {
+        "rule": "May extend into the red zone outside the safe zone. Adapters must not rigidly clamp supporting rects; validator allows supporting rects outside.",
+        "mayExtendIntoRed": [
+          "supporting",
+          "decorative",
+          "background",
+          "stage",
+          "props",
+          "things",
+          "transition",
+          "bottom-bar",
+          "actor body"
+        ],
+        "clamped": false
+      },
+      "defaults": {
+        "caption": "focus",
+        "chat-bubble": "focus",
+        "label-card": "focus",
+        "component": "focus",
+        "arrow": "supporting",
+        "thing": "supporting",
+        "actor": "supporting",
+        "background": "supporting",
+        "stage": "supporting",
+        "transition": "supporting",
+        "bottom-bar": "supporting",
+        "layoutIllustration": "supporting",
+        "layoutObjectSlots": "supporting",
+        "rawLayer": "focus"
+      },
+      "lockedFocus": [
+        "caption",
+        "chat-bubble"
+      ],
+      "actorFace": "Actor defaults to supporting (body/feet may enter the red zone) unless safeZoneRole focus; the face is always focus and must stay inside even for a supporting actor.",
+      "override": "Any non-locked element may set safeZoneRole (alias: role) to focus or supporting in the cue; e.g. label-card focus unless role supporting, things supporting unless role focus.",
+      "noDoublePadding": "The safe zone already includes the gap/red zone: focus elements may sit exactly at the safe-zone edge (edge-touching passes validation); adapters must not add extra inset/padding inside the safe zone."
     }
   }
 }

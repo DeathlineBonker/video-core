@@ -71,7 +71,8 @@
       "highlight",
       "label",
       "style",
-      "children"
+      "children",
+      "safeZoneRole"
     ]
   },
   "counts": {
@@ -106,6 +107,10 @@
       "A",
       "B",
       "C"
+    ],
+    "safeZoneRole": [
+      "focus",
+      "supporting"
     ]
   },
   "deprecatedAliases": {
@@ -120,7 +125,7 @@
     "generator": "content-engine/shared/tools/generate_spec.py",
     "note": "Deterministic: no timestamps. Do not hand-edit; change the registries and re-run the generator.",
     "remotionRegistry": "content-engine/primitives/registry.json",
-    "remotionRegistrySha256": "7bf91421b7330da7a4cb548b9052cb2a85253ad7a3b24d08ea67ef6dc3af382d",
+    "remotionRegistrySha256": "fe72b57fe269091fe19bb641b956b37695fd6a7e0bc0491f2126edd11bc35395",
     "remotionRegistryVersion": 2
   },
   "parityRule": "A cue may render on a renderer only if every primitive it uses has status available|parity for that renderer.",
@@ -303,13 +308,15 @@
         "scale",
         "outfit",
         "headVariant",
-        "cap"
+        "cap",
+        "safeZoneRole"
       ],
       "parityPriority": "pareto",
       "remotion": {
         "implementation": "stage-library/src/characters/IlhamActor.tsx",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -491,13 +498,15 @@
         "scale",
         "outfit",
         "headVariant",
-        "cap"
+        "cap",
+        "safeZoneRole"
       ],
       "parityPriority": "pareto",
       "remotion": {
         "implementation": "stage-library/src/characters/IlhamActor.tsx",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -577,13 +586,15 @@
         "blink",
         "intensity",
         "height",
-        "style"
+        "style",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "stage-library/src/characters/IsActor.tsx",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -663,13 +674,15 @@
         "blink",
         "intensity",
         "height",
-        "style"
+        "style",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "stage-library/src/characters/NaraActor.tsx",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -749,13 +762,15 @@
         "blink",
         "intensity",
         "height",
-        "style"
+        "style",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "stage-library/src/characters/KaiActor.tsx",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -774,13 +789,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -799,13 +816,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -824,13 +843,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -849,13 +870,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -874,13 +897,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -899,13 +924,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -924,13 +951,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -949,13 +978,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -974,13 +1005,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -999,13 +1032,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1024,13 +1059,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1049,13 +1086,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1074,13 +1113,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1099,13 +1140,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1124,13 +1167,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1149,13 +1194,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1174,13 +1221,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1199,13 +1248,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1224,13 +1275,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1249,13 +1302,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1274,13 +1329,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1300,13 +1357,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1326,13 +1385,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1352,13 +1413,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1378,13 +1441,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1404,13 +1469,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1430,13 +1497,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1455,13 +1524,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1480,13 +1551,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1505,13 +1578,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1530,13 +1605,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1555,13 +1632,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1580,13 +1659,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1605,13 +1686,15 @@
         "position",
         "scale",
         "color",
-        "value"
+        "value",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/things",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -1657,13 +1740,15 @@
         "title",
         "tabs",
         "activeTab",
-        "loading"
+        "loading",
+        "safeZoneRole"
       ],
       "parityPriority": "pareto",
       "remotion": {
         "implementation": "stage-library/src/components/BrowserWindow.tsx",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "focus"
     },
     {
       "assets": [],
@@ -1708,13 +1793,15 @@
         "lines",
         "visibleLines",
         "cursor",
-        "title"
+        "title",
+        "safeZoneRole"
       ],
       "parityPriority": "pareto",
       "remotion": {
         "implementation": "stage-library/src/components/Terminal.tsx",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "focus"
     },
     {
       "assets": [],
@@ -1760,13 +1847,15 @@
         "language",
         "code",
         "highlightLines",
-        "visibleLines"
+        "visibleLines",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "stage-library/src/components/CodeEditor.tsx",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "focus"
     },
     {
       "assets": [],
@@ -1809,13 +1898,15 @@
         "style",
         "children",
         "statusBar",
-        "notch"
+        "notch",
+        "safeZoneRole"
       ],
       "parityPriority": "pareto",
       "remotion": {
         "implementation": "stage-library/src/components/PhoneFrame.tsx",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "focus"
     },
     {
       "assets": [],
@@ -1859,13 +1950,15 @@
         "children",
         "src",
         "treatment",
-        "blurZones"
+        "blurZones",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "stage-library/src/components/VideoFrame.tsx",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "focus"
     },
     {
       "assets": [],
@@ -1909,13 +2002,15 @@
         "children",
         "kind",
         "data",
-        "unit"
+        "unit",
+        "safeZoneRole"
       ],
       "parityPriority": "pareto",
       "remotion": {
         "implementation": "stage-library/src/components/Chart.tsx",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "focus"
     },
     {
       "assets": [],
@@ -1959,13 +2054,15 @@
         "children",
         "icon",
         "title",
-        "subtitle"
+        "subtitle",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "stage-library/src/components/Diagram.tsx",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "focus"
     },
     {
       "assets": [],
@@ -2008,13 +2105,15 @@
         "style",
         "from",
         "to",
-        "packet"
+        "packet",
+        "safeZoneRole"
       ],
       "parityPriority": "pareto",
       "remotion": {
         "implementation": "stage-library/src/components/Diagram.tsx",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2060,13 +2159,15 @@
         "title",
         "body",
         "icon",
-        "badge"
+        "badge",
+        "safeZoneRole"
       ],
       "parityPriority": "pareto",
       "remotion": {
         "implementation": "stage-library/src/components/LabelCard.tsx",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "focus"
     },
     {
       "assets": [],
@@ -2126,7 +2227,7 @@
       "extra": {
         "component": "ChatBubble",
         "highlight": "active-word",
-        "layoutHelper": "bubbleSceneLayout({sceneWidth,sceneHeight,format,preset,side,charHeight,bubbleHeight,margin,bubbleGap}) -> {preset,illustration,objectSlots,character,mouth,bubble,tailLength,safeZone}",
+        "layoutHelper": "bubbleSceneLayout({sceneWidth,sceneHeight,format,preset,side,charHeight,bubbleHeight,margin,bubbleGap}) -> {preset,illustration,objectSlots,character,mouth,bubble,tailLength,safeZone,roles}",
         "layoutPresets": {
           "center-minimal": "character focus near center, minimal objects (1-2 objectSlots), bubble bound beside/above character",
           "illustration-corner": "illustration dominant, small character at edge/corner, low bubble strip below illustration",
@@ -2135,7 +2236,7 @@
         },
         "layoutRule": "Flexible JVC-like tidy space use. ChatBubble standard v1 is mandatory: detached body, mouth alignment, short tail stopping before mouth with proper spacing. Flexible JVC-like tidy space use: character is NOT locked to a corner. Choose preset by focal need. No empty space except bottom safe zone, which is filled by BottomBar. Bubble one integrated shape, bound to and aligned with character, natural gap, tail points toward mouth without touching.",
         "maxWords": 5,
-        "note": "STANDARD v2: flexible position (side-mouth/low-strip/presets), consistent exact spacing tailGap 72/64 + tailLength 56/48, compact text-width bubble max2 lines left-aligned, detached never connects; all important elements clamped to safeZone standard. LAYOUT RULE (JVC-reference composition studied 2026-12-27, proportions only): dark stage fills frame, illustration dominant panel upper ~72% landscape edge-to-edge, character small (~300px landscape/400 portrait) bottom-left overlapping illustration lower corner, bubble = LOW WIDE STRIP below illustration (120px landscape/216 portrait) starting beside char, feet aligned with strip, stretching to far edge; bubble never overlays illustration, no blank space reserved for caption, only bottom safe zone set aside and filled by BottomBar; overlay-top mirrors strip above illustration; top = caption fallback FLEXIBLE PRESETS 2026-12-27: illustration-corner / center-minimal / side / split; character center when objects minimal.",
+        "note": "STANDARD v2: flexible position (side-mouth/low-strip/presets), consistent exact spacing tailGap 72/64 + tailLength 56/48, compact text-width bubble max2 lines left-aligned, detached never connects; bubble is safeZoneRole focus (locked) and clamped to safeZone; supporting illustration/props/character body may extend into the red zone (face stays inside). LAYOUT RULE (JVC-reference composition studied 2026-12-27, proportions only): dark stage fills frame, illustration dominant panel upper ~72% landscape edge-to-edge, character small (~300px landscape/400 portrait) bottom-left overlapping illustration lower corner, bubble = LOW WIDE STRIP below illustration (120px landscape/216 portrait) starting beside char, feet aligned with strip, stretching to far edge; bubble never overlays illustration, no blank space reserved for caption, only bottom safe zone set aside and filled by BottomBar; overlay-top mirrors strip above illustration; top = caption fallback FLEXIBLE PRESETS 2026-12-27: illustration-corner / center-minimal / side / split; character center when objects minimal.",
         "proof": "LayoutPresetsSheet + ChatBubbleLandscape/Portrait (corner) + LayoutCenterLandscape/Portrait (center-minimal)",
         "standard": {
           "align": "mouth",
@@ -2171,7 +2272,8 @@
             "tailSpread": 22
           },
           "reference": "James examples 2026-12-29 + correction: consistent spacing, flexible position. Proportions only.",
-          "rule": "Flexible position, consistent spacing: exact tailGap from mouth and exact tailLength in every preset/variant (side beside head or low strip diagonal); tail points toward mouth, stops before it, never connects; bubble body compact width follows text (max 2 lines, left aligned, no justify, no empty interior); important elements clamped inside safeZone.",
+          "rule": "Flexible position, consistent spacing: exact tailGap from mouth and exact tailLength in every preset/variant (side beside head or low strip diagonal); tail points toward mouth, stops before it, never connects; bubble body compact width follows text (max 2 lines, left aligned, no justify, no empty interior); bubble/caption are safeZoneRole focus (locked) and clamped inside safeZone; supporting elements may extend into the red zone.",
+          "safeZoneRole": "focus",
           "variants": [
             "side-mouth",
             "low-strip"
@@ -2219,13 +2321,16 @@
         "layoutPreset",
         "tailSpread",
         "minCharacterGap",
-        "detachedFromMouth"
+        "detachedFromMouth",
+        "safeZoneRole"
       ],
       "parityPriority": "pareto",
       "remotion": {
         "implementation": "stage-library/src/components/ChatBubble.tsx",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "focus",
+      "safeZoneRoleLocked": true
     },
     {
       "assets": [],
@@ -2243,7 +2348,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/surfaces",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2261,7 +2367,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/surfaces",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2279,7 +2386,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/surfaces",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2297,7 +2405,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/surfaces",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2315,7 +2424,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/surfaces",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2333,7 +2443,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/surfaces",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2351,7 +2462,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/locations",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2369,7 +2481,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/locations",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2387,7 +2500,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/locations",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2405,7 +2519,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/locations",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2423,7 +2538,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/locations",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2441,7 +2557,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/locations",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2459,7 +2576,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/locations",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2477,7 +2595,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/locations",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2495,7 +2614,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/locations",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2513,7 +2633,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/locations",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2531,7 +2652,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/locations",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2549,7 +2671,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/locations",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2576,7 +2699,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/times",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2603,7 +2727,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/times",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2630,7 +2755,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/times",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -2657,7 +2783,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/stage/times",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -2688,7 +2815,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/backgrounds/halaman-rumah.png",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -2719,7 +2847,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/backgrounds/kebun.png",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -2750,7 +2879,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/backgrounds/ruang-kerja.png",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -2781,7 +2911,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/backgrounds/jalan-kampung.png",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -2812,7 +2943,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/backgrounds/warung.png",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -2843,7 +2975,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/backgrounds/kafe.png",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -2874,7 +3007,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/backgrounds/pantai.png",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -2905,7 +3039,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/backgrounds/pegunungan-desa.png",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -2940,7 +3075,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/backgrounds/binary/kebun-danau-landscape.png",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -2975,7 +3111,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/backgrounds/binary/kebun-danau-v2-landscape.png",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -3010,7 +3147,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/backgrounds/binary/warung-landscape.png",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -3045,7 +3183,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/backgrounds/binary/jalan-kampung-landscape.png",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -3080,7 +3219,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/backgrounds/binary/ruang-kerja-landscape.png",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -3115,7 +3255,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/backgrounds/binary/pantai-landscape.png",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -3150,7 +3291,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/backgrounds/binary/ruang-kerja-v3-landscape.png",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3170,7 +3312,7 @@
         ]
       },
       "extra": {
-        "bubble": "chat-bubble component; standard v2 consistent spacing: exact tailGap 72 landscape/64 portrait, tailLength 56/48, compact text-width body, detached, never touches/connects; clamped to safeZone",
+        "bubble": "chat-bubble component; standard v2 consistent spacing: exact tailGap 72 landscape/64 portrait, tailLength 56/48, compact text-width body, detached, never touches/connects; safeZoneRole focus (locked): clamped inside safeZone",
         "bubbleStandard": {
           "align": "mouth",
           "detachedFromMouth": true,
@@ -3205,7 +3347,8 @@
             "tailSpread": 22
           },
           "reference": "James examples 2026-12-29 + correction: consistent spacing, flexible position. Proportions only.",
-          "rule": "Flexible position, consistent spacing: exact tailGap from mouth and exact tailLength in every preset/variant (side beside head or low strip diagonal); tail points toward mouth, stops before it, never connects; bubble body compact width follows text (max 2 lines, left aligned, no justify, no empty interior); important elements clamped inside safeZone.",
+          "rule": "Flexible position, consistent spacing: exact tailGap from mouth and exact tailLength in every preset/variant (side beside head or low strip diagonal); tail points toward mouth, stops before it, never connects; bubble body compact width follows text (max 2 lines, left aligned, no justify, no empty interior); bubble/caption are safeZoneRole focus (locked) and clamped inside safeZone; supporting elements may extend into the red zone.",
+          "safeZoneRole": "focus",
           "variants": [
             "side-mouth",
             "low-strip"
@@ -3224,13 +3367,16 @@
         "mode",
         "maxWords",
         "highlight",
-        "text"
+        "text",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/caption",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "focus",
+      "safeZoneRoleLocked": true
     },
     {
       "assets": [],
@@ -3250,7 +3396,7 @@
         ]
       },
       "extra": {
-        "bubble": "chat-bubble component; standard v2 consistent spacing: exact tailGap 72 landscape/64 portrait, tailLength 56/48, compact text-width body, detached, never touches/connects; clamped to safeZone",
+        "bubble": "chat-bubble component; standard v2 consistent spacing: exact tailGap 72 landscape/64 portrait, tailLength 56/48, compact text-width body, detached, never touches/connects; safeZoneRole focus (locked): clamped inside safeZone",
         "bubbleStandard": {
           "align": "mouth",
           "detachedFromMouth": true,
@@ -3285,7 +3431,8 @@
             "tailSpread": 22
           },
           "reference": "James examples 2026-12-29 + correction: consistent spacing, flexible position. Proportions only.",
-          "rule": "Flexible position, consistent spacing: exact tailGap from mouth and exact tailLength in every preset/variant (side beside head or low strip diagonal); tail points toward mouth, stops before it, never connects; bubble body compact width follows text (max 2 lines, left aligned, no justify, no empty interior); important elements clamped inside safeZone.",
+          "rule": "Flexible position, consistent spacing: exact tailGap from mouth and exact tailLength in every preset/variant (side beside head or low strip diagonal); tail points toward mouth, stops before it, never connects; bubble body compact width follows text (max 2 lines, left aligned, no justify, no empty interior); bubble/caption are safeZoneRole focus (locked) and clamped inside safeZone; supporting elements may extend into the red zone.",
+          "safeZoneRole": "focus",
           "variants": [
             "side-mouth",
             "low-strip"
@@ -3304,13 +3451,16 @@
         "mode",
         "maxWords",
         "highlight",
-        "text"
+        "text",
+        "safeZoneRole"
       ],
       "parityPriority": "pareto",
       "remotion": {
         "implementation": "stage-library/src/components/ChatBubble.tsx",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "focus",
+      "safeZoneRoleLocked": true
     },
     {
       "assets": [],
@@ -3333,13 +3483,15 @@
       "params": [
         "preset",
         "side",
-        "format"
+        "format",
+        "safeZoneRole"
       ],
       "parityPriority": "pareto",
       "remotion": {
         "implementation": "stage-library/src/components/ChatBubble.tsx",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3362,13 +3514,15 @@
       "params": [
         "preset",
         "side",
-        "format"
+        "format",
+        "safeZoneRole"
       ],
       "parityPriority": "pareto",
       "remotion": {
         "implementation": "stage-library/src/components/ChatBubble.tsx",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3391,13 +3545,15 @@
       "params": [
         "preset",
         "side",
-        "format"
+        "format",
+        "safeZoneRole"
       ],
       "parityPriority": "pareto",
       "remotion": {
         "implementation": "stage-library/src/components/ChatBubble.tsx",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3420,13 +3576,15 @@
       "params": [
         "preset",
         "side",
-        "format"
+        "format",
+        "safeZoneRole"
       ],
       "parityPriority": "pareto",
       "remotion": {
         "implementation": "stage-library/src/components/ChatBubble.tsx",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3444,7 +3602,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/transitions",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3462,7 +3621,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/transitions",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3480,7 +3640,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/transitions",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3498,7 +3659,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/transitions",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3516,7 +3678,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/transitions",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3533,7 +3696,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/transitions",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3550,7 +3714,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/transitions",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3568,7 +3733,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/transitions",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -3588,7 +3754,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/audio/sfx/pop.wav",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -3608,7 +3775,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/audio/sfx/thread.wav",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -3628,7 +3796,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/audio/sfx/packet.wav",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -3648,7 +3817,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/audio/sfx/click.wav",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -3668,7 +3838,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/audio/sfx/done.wav",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -3688,7 +3859,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/audio/sfx/whoosh.wav",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [
@@ -3708,7 +3880,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/audio/sfx/error.wav",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3726,7 +3899,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/motion",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3744,7 +3918,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/motion",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3762,7 +3937,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/motion",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3779,7 +3955,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/motion",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3796,7 +3973,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/motion",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3813,7 +3991,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/motion",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3830,7 +4009,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/motion",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3847,7 +4027,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/motion",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3864,7 +4045,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/motion",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3881,7 +4063,8 @@
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/motion",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     },
     {
       "assets": [],
@@ -3902,13 +4085,15 @@
       "name": "pip",
       "params": [
         "kind",
-        "src"
+        "src",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/rawLayer",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "focus"
     },
     {
       "assets": [],
@@ -3929,13 +4114,15 @@
       "name": "full",
       "params": [
         "kind",
-        "src"
+        "src",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/rawLayer",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "focus"
     },
     {
       "assets": [],
@@ -3956,13 +4143,15 @@
       "name": "screen",
       "params": [
         "kind",
-        "src"
+        "src",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/rawLayer",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "focus"
     },
     {
       "assets": [],
@@ -3983,13 +4172,15 @@
       "name": "blurZones",
       "params": [
         "kind",
-        "src"
+        "src",
+        "safeZoneRole"
       ],
       "parityPriority": "later",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/rawLayer",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "focus"
     },
     {
       "assets": [],
@@ -4002,6 +4193,7 @@
       "extra": {
         "alwaysFilled": true,
         "progress": true,
+        "safeZoneRole": "supporting",
         "text": "SDQ · SELF DEV QUEST"
       },
       "id": "bottom-bar:bottom-bar",
@@ -4009,13 +4201,15 @@
       "params": [
         "alwaysFilled",
         "text",
-        "progress"
+        "progress",
+        "safeZoneRole"
       ],
       "parityPriority": "pareto",
       "remotion": {
         "implementation": "content-engine/primitives/registry.json#/bottomBar",
         "status": "available"
-      }
+      },
+      "safeZoneRole": "supporting"
     }
   ],
   "renderers": [
@@ -4100,7 +4294,66 @@
         "manualTemplate": "James supplied workspace/user/media_library/image/image-83f26cae.png on 2026-12-29; labels read exactly: 70px left, 250px top, 55px upper right, 860px upper safe height, 193px lower right, 420px bottom. Template marked Reels / fullstackcreative."
       }
     },
-    "rule": "Portrait default is exactly James's manual Reels safe-zone template (fullstackcreative image supplied 2026-12-29): L-shaped zone, left 70px, top 250px, upper right 55px for first 860px of safe height, lower right 193px, bottom 420px at 1080x1920. Backgrounds/stage may bleed full frame; text, bubble, faces, logos, component content stay inside the L-shape. No alternate/invented portrait margins. Decorative bottom bar is not important content but must not carry text that matters.",
+    "roles": {
+      "actorFace": "Actor defaults to supporting (body/feet may enter the red zone) unless safeZoneRole focus; the face is always focus and must stay inside even for a supporting actor.",
+      "aliasField": "role",
+      "defaults": {
+        "actor": "supporting",
+        "arrow": "supporting",
+        "background": "supporting",
+        "bottom-bar": "supporting",
+        "caption": "focus",
+        "chat-bubble": "focus",
+        "component": "focus",
+        "label-card": "focus",
+        "layoutIllustration": "supporting",
+        "layoutObjectSlots": "supporting",
+        "rawLayer": "focus",
+        "stage": "supporting",
+        "thing": "supporting",
+        "transition": "supporting"
+      },
+      "field": "safeZoneRole",
+      "focus": {
+        "clamped": true,
+        "mustInside": [
+          "caption",
+          "chat-bubble",
+          "main illustration",
+          "key text",
+          "data",
+          "logo",
+          "face"
+        ],
+        "rule": "Must stay fully inside the safe zone (portrait L-shape / landscape title-safe). Adapters clamp focus rects; validator rejects a focus rect known from x/y/width/height (or w/h) that leaves the zone."
+      },
+      "lockedFocus": [
+        "caption",
+        "chat-bubble"
+      ],
+      "noDoublePadding": "The safe zone already includes the gap/red zone: focus elements may sit exactly at the safe-zone edge (edge-touching passes validation); adapters must not add extra inset/padding inside the safe zone.",
+      "override": "Any non-locked element may set safeZoneRole (alias: role) to focus or supporting in the cue; e.g. label-card focus unless role supporting, things supporting unless role focus.",
+      "supporting": {
+        "clamped": false,
+        "mayExtendIntoRed": [
+          "supporting",
+          "decorative",
+          "background",
+          "stage",
+          "props",
+          "things",
+          "transition",
+          "bottom-bar",
+          "actor body"
+        ],
+        "rule": "May extend into the red zone outside the safe zone. Adapters must not rigidly clamp supporting rects; validator allows supporting rects outside."
+      },
+      "values": [
+        "focus",
+        "supporting"
+      ]
+    },
+    "rule": "Portrait default is exactly James's manual Reels safe-zone template (fullstackcreative image supplied 2026-12-29): L-shaped zone, left 70px, top 250px, upper right 55px for first 860px of safe height, lower right 193px, bottom 420px at 1080x1920 (upper x70..1025 y250..1110, lower x70..887 y1110..1500); landscape is the 5% title-safe rect x96..1824 y54..1026. Geometry unchanged; what changed is role semantics: focus elements (caption/chat-bubble, main illustration, key text, data, logo, face) must stay inside and are clamped/validated; supporting elements (decorative, background/stage, props/things, transitions, bottom bar, actor body) may extend into the red zone and are NOT rigidly clamped. No alternate/invented portrait margins. Decorative bottom bar is supporting and must not carry text that matters. No double padding: focus may sit exactly at the safe-zone edge.",
     "version": 3
   },
   "specVersion": 1,
