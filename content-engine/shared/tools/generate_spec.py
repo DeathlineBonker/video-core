@@ -286,6 +286,7 @@ def build_spec(reg: dict, blood: dict, reg_sha: str, blood_sha: str | None) -> d
             "facing": ["left", "right", "front"],
         },
         "componentContract": reg.get("componentContract"),
+        "safeZone": reg.get("safeZone"),
         "backgroundPolicy": {
             "style": bg.get("style"),
             "binaryPolicy": bg.get("binaryPolicy"),

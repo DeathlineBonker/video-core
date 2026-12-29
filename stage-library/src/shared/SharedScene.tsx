@@ -4,7 +4,7 @@ import {Stage} from '../paper/Stage';
 import {Thing, type Shape} from '../paper/Thing';
 import {IlhamActor} from '../characters/IlhamActor';
 import type {CharacterExpression, CharacterPose, Viseme} from '../characters/types';
-import {ChatBubble, chatBubbleStandard} from '../components/ChatBubble';
+import {ChatBubble, chatBubbleStandard, clampRectToSafeZone, estimateBubbleSize, safeZoneRect} from '../components/ChatBubble';
 import {LabelCard} from '../components/LabelCard';
 import {BottomBar, Continuous} from '../motion';
 import type {Format, Surface, TimeOfDay} from '../tokens';
@@ -91,31 +91,35 @@ const Beat: React.FC<{beat: SharedBeat; format: Format; durationInFrames: number
   // vertically aligned to the mouth, short tail stopping before the mouth.
   const bStd = chatBubbleStandard(format);
   const mouthX = charX + charH * 0.3, mouthY = charY + charH * 0.175;
-  const stdBubbleX = Math.max(charX + charH * 0.6 + bStd.minCharacterGap,
-    mouthX + bStd.tailLength + bStd.tailGap);
+  // exact consistent spacing: body edge = mouth + tailGap + tailLength
+  const stdBubbleX = mouthX + bStd.tailLength + bStd.tailGap;
   const stdBubbleH = bStd.minHeight;
-  const stdBubbleY = Math.max(36, mouthY - stdBubbleH / 2);
+  const safe = safeZoneRect(format, W, H);
+  const stdBubbleY = Math.max(safe.y, Math.min(mouthY - stdBubbleH / 2, safe.y + safe.height - stdBubbleH));
 
   return (
     <AbsoluteFill>
       {(beat.components ?? []).map((c, i) => {
         const x = c.x ?? (P ? 64 : 480), y = c.y ?? (P ? 180 + i * 280 : 140 + i * 280);
-        if (c.type === 'label-card') return (
+        if (c.type === 'label-card') {
+          const r = clampRectToSafeZone({x, y, width: c.width ?? 720, height: c.height ?? 240}, format, W, H);
+          return (
           <Continuous key={i} progress={enter(c.motion ?? beat.motion)} enter={motionOf(c.motion ?? beat.motion)}
-            style={{left: x, top: y}}>
+            style={{left: r.x, top: r.y}}>
             <LabelCard title={c.title ?? c.label ?? 'Label'} body={c.body} badge={c.badge}
-              width={c.width ?? 720} height={c.height ?? 240} state="active" />
-          </Continuous>);
+              width={r.width} height={r.height} state="active" />
+          </Continuous>); }
         if (c.type === 'chat-bubble') {
           const words = c.words ?? (c.text ?? captionText).split(/\s+/).filter(Boolean);
+          const est = estimateBubbleSize(words, format);
+          const r = clampRectToSafeZone({x: c.x ?? stdBubbleX, y: c.y ?? stdBubbleY,
+            width: c.width ?? est.width, height: c.height ?? est.height}, format, W, H);
           return (
             <Continuous key={i} progress={enter(c.motion ?? beat.motion)} enter={motionOf(c.motion ?? beat.motion)}
               style={{left: 0, top: 0, width: W, height: H}}>
               <ChatBubble words={words} activeIndex={Math.min(words.length - 1, Math.floor(progress * words.length))}
                 mode={c.mode === 'top' ? 'top' : 'bubble'} format={format}
-                x={c.x ?? stdBubbleX} y={c.y ?? stdBubbleY}
-                width={c.width ?? Math.max(320, W - (c.x ?? stdBubbleX) - 64)}
-                height={c.height ?? stdBubbleH}
+                x={r.x} y={r.y} width={r.width} height={r.height}
                 tailGap={c.tailGap} tailLength={c.tailLength} tailSpread={c.tailSpread}
                 minCharacterGap={c.minCharacterGap} detachedFromMouth
                 character={actor ? {x: charX, y: charY, height: charH} : undefined} />
@@ -125,7 +129,7 @@ const Beat: React.FC<{beat: SharedBeat; format: Format; durationInFrames: number
       })}
 
       {(beat.things ?? []).map((t, i) => {
-        const x = t.x ?? (P ? 700 : 1350), y = t.y ?? (P ? 520 + i * 300 : 300 + i * 300);
+        const tr = clampRectToSafeZone({x: t.x ?? (P ? 620 : 1350), y: t.y ?? (P ? 520 + i * 300 : 300 + i * 300), width: 160, height: 160}, format, W, H); const x = tr.x, y = tr.y;
         if (!SHAPES.includes(t.shape as Shape)) return <Stub key={i} text={`thing: ${t.shape}`} x={x} y={y} />;
         return (
           <Continuous key={i} progress={enter(t.motion ?? beat.motion)} enter={motionOf(t.motion ?? beat.motion)}
@@ -145,7 +149,7 @@ const Beat: React.FC<{beat: SharedBeat; format: Format; durationInFrames: number
         <ChatBubble words={captionWords} activeIndex={activeIndex}
           mode={beat.caption.mode === 'top' ? 'top' : 'bubble'} format={format}
           x={stdBubbleX} y={stdBubbleY}
-          width={Math.max(320, W - stdBubbleX - 64)} height={stdBubbleH}
+          width={estimateBubbleSize(captionWords, format).width} height={stdBubbleH}
           detachedFromMouth
           character={actor ? {x: charX, y: charY, height: charH} : undefined} />
       )}

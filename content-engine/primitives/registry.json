@@ -1345,39 +1345,47 @@
     "lines": "2-3",
     "font": "readable-sans",
     "size": "3x",
-    "bubble": "chat-bubble component; detached standard v1: short tail points toward mouth, tailGap 96 landscape/80 portrait, never touches/connects",
+    "bubble": "chat-bubble component; standard v2 consistent spacing: exact tailGap 72 landscape/64 portrait, tailLength 56/48, compact text-width body, detached, never touches/connects; clamped to safeZone",
     "bubbleStandard": {
-      "version": 1,
-      "name": "detached-mouth-gap",
+      "version": 2,
+      "name": "consistent-detached-spacing",
       "detachedFromMouth": true,
       "align": "mouth",
       "maxWords": 5,
-      "rule": "Bubble body is detached from the character; a short integrated tail points toward the mouth and stops before it. Never connect the tail to the mouth or overlap the character.",
+      "rule": "Flexible position, consistent spacing: exact tailGap from mouth and exact tailLength in every preset/variant (side beside head or low strip diagonal); tail points toward mouth, stops before it, never connects; bubble body compact width follows text (max 2 lines, left aligned, no justify, no empty interior); important elements clamped inside safeZone.",
+      "variants": [
+        "side-mouth",
+        "low-strip"
+      ],
       "landscape": {
-        "minCharacterGap": 64,
-        "tailGap": 96,
-        "tailLength": 72,
-        "tailSpread": 26,
-        "radius": 18,
-        "borderWidth": 3,
-        "paddingX": 34,
-        "paddingY": 18,
-        "fontSize": 56,
-        "minHeight": 150
-      },
-      "portrait": {
-        "minCharacterGap": 56,
-        "tailGap": 80,
-        "tailLength": 64,
+        "characterGap": 48,
+        "minCharacterGap": 48,
+        "tailGap": 72,
+        "tailLength": 56,
         "tailSpread": 24,
         "radius": 18,
         "borderWidth": 3,
         "paddingX": 30,
-        "paddingY": 18,
-        "fontSize": 56,
-        "minHeight": 190
+        "paddingY": 16,
+        "fontSize": 54,
+        "minHeight": 132,
+        "maxWidth": 760
       },
-      "reference": "James-approved examples 2026-12-29: center character with bubble beside head; small edge character with low bubble strip. Proportions only."
+      "portrait": {
+        "characterGap": 40,
+        "minCharacterGap": 40,
+        "tailGap": 64,
+        "tailLength": 48,
+        "tailSpread": 22,
+        "radius": 18,
+        "borderWidth": 3,
+        "paddingX": 28,
+        "paddingY": 16,
+        "fontSize": 54,
+        "minHeight": 150,
+        "maxWidth": 640
+      },
+      "reference": "James examples 2026-12-29 + correction: consistent spacing, flexible position. Proportions only."
     }
   },
   "thingParameters": [
@@ -2029,7 +2037,7 @@
       ],
       "maxWords": 5,
       "highlight": "active-word",
-      "note": "STANDARD v1 (James-approved 2026-12-29): ONE integrated compact shape, detached from character and mouth; aligned to mouth; short tail (72 landscape/64 portrait) points toward mouth and stops tailGap short (96/80), body at least minCharacterGap from character bbox (64/56). Never connect tail to mouth. ONE integrated SVG path (body+tail single shape), compact minimalist; bound to character, tail points toward mouth stopping tailGap short with natural breathing room (bubbleGap 52 landscape/44 portrait). LAYOUT RULE (JVC-reference composition studied 2026-12-27, proportions only): dark stage fills frame, illustration dominant panel upper ~72% landscape edge-to-edge, character small (~300px landscape/400 portrait) bottom-left overlapping illustration lower corner, bubble = LOW WIDE STRIP below illustration (120px landscape/216 portrait) starting beside char, feet aligned with strip, stretching to far edge; bubble never overlays illustration, no blank space reserved for caption, only bottom safe zone set aside and filled by BottomBar; overlay-top mirrors strip above illustration; top = caption fallback FLEXIBLE PRESETS 2026-12-27: illustration-corner / center-minimal / side / split; character center when objects minimal.",
+      "note": "STANDARD v2: flexible position (side-mouth/low-strip/presets), consistent exact spacing tailGap 72/64 + tailLength 56/48, compact text-width bubble max2 lines left-aligned, detached never connects; all important elements clamped to safeZone standard. LAYOUT RULE (JVC-reference composition studied 2026-12-27, proportions only): dark stage fills frame, illustration dominant panel upper ~72% landscape edge-to-edge, character small (~300px landscape/400 portrait) bottom-left overlapping illustration lower corner, bubble = LOW WIDE STRIP below illustration (120px landscape/216 portrait) starting beside char, feet aligned with strip, stretching to far edge; bubble never overlays illustration, no blank space reserved for caption, only bottom safe zone set aside and filled by BottomBar; overlay-top mirrors strip above illustration; top = caption fallback FLEXIBLE PRESETS 2026-12-27: illustration-corner / center-minimal / side / split; character center when objects minimal.",
       "proof": "LayoutPresetsSheet + ChatBubbleLandscape/Portrait (corner) + LayoutCenterLandscape/Portrait (center-minimal)",
       "placements": [
         "below",
@@ -2055,37 +2063,45 @@
       },
       "layoutRule": "Flexible JVC-like tidy space use. ChatBubble standard v1 is mandatory: detached body, mouth alignment, short tail stopping before mouth with proper spacing. Flexible JVC-like tidy space use: character is NOT locked to a corner. Choose preset by focal need. No empty space except bottom safe zone, which is filled by BottomBar. Bubble one integrated shape, bound to and aligned with character, natural gap, tail points toward mouth without touching.",
       "standard": {
-        "version": 1,
-        "name": "detached-mouth-gap",
+        "version": 2,
+        "name": "consistent-detached-spacing",
         "detachedFromMouth": true,
         "align": "mouth",
         "maxWords": 5,
-        "rule": "Bubble body is detached from the character; a short integrated tail points toward the mouth and stops before it. Never connect the tail to the mouth or overlap the character.",
+        "rule": "Flexible position, consistent spacing: exact tailGap from mouth and exact tailLength in every preset/variant (side beside head or low strip diagonal); tail points toward mouth, stops before it, never connects; bubble body compact width follows text (max 2 lines, left aligned, no justify, no empty interior); important elements clamped inside safeZone.",
+        "variants": [
+          "side-mouth",
+          "low-strip"
+        ],
         "landscape": {
-          "minCharacterGap": 64,
-          "tailGap": 96,
-          "tailLength": 72,
-          "tailSpread": 26,
-          "radius": 18,
-          "borderWidth": 3,
-          "paddingX": 34,
-          "paddingY": 18,
-          "fontSize": 56,
-          "minHeight": 150
-        },
-        "portrait": {
-          "minCharacterGap": 56,
-          "tailGap": 80,
-          "tailLength": 64,
+          "characterGap": 48,
+          "minCharacterGap": 48,
+          "tailGap": 72,
+          "tailLength": 56,
           "tailSpread": 24,
           "radius": 18,
           "borderWidth": 3,
           "paddingX": 30,
-          "paddingY": 18,
-          "fontSize": 56,
-          "minHeight": 190
+          "paddingY": 16,
+          "fontSize": 54,
+          "minHeight": 132,
+          "maxWidth": 760
         },
-        "reference": "James-approved examples 2026-12-29: center character with bubble beside head; small edge character with low bubble strip. Proportions only."
+        "portrait": {
+          "characterGap": 40,
+          "minCharacterGap": 40,
+          "tailGap": 64,
+          "tailLength": 48,
+          "tailSpread": 22,
+          "radius": 18,
+          "borderWidth": 3,
+          "paddingX": 28,
+          "paddingY": 16,
+          "fontSize": 54,
+          "minHeight": 150,
+          "maxWidth": 640
+        },
+        "reference": "James examples 2026-12-29 + correction: consistent spacing, flexible position. Proportions only."
       }
     }
   },
@@ -2104,5 +2120,76 @@
     "artDirection": "Pixel art only for code assets; clean vector/paper-cut for text-heavy UI; binary backgrounds minimalist flat gouache brand bible style contract v3, not detailed watercolor scenery, not pixel art.",
     "person": "Ilham",
     "brand": "SDQ"
+  },
+  "safeZone": {
+    "version": 1,
+    "name": "universal-important-elements",
+    "rule": "Backgrounds/stage may bleed full frame; text, bubble, faces, logos, component content and other important elements must stay inside the safe rect (portrait L-shape: lower right button column excluded). Decorative bottom bar/progress is not important content.",
+    "portrait": {
+      "canvas": [
+        1080,
+        1920
+      ],
+      "profile": "universal-reels-tiktok-shorts",
+      "margins": {
+        "top": 288,
+        "bottom": 672,
+        "left": 120,
+        "rightUpper": 192,
+        "rightLower": 300,
+        "rightLowerFromY": 840
+      },
+      "safeRect": {
+        "x": 120,
+        "y": 288,
+        "width": 660,
+        "height": 960
+      },
+      "upperExtension": {
+        "x": 780,
+        "y": 288,
+        "width": 108,
+        "height": 552
+      },
+      "sources": {
+        "metaReelsFacebook": "14% top / 35% bottom / 6% sides = 269/672/65px",
+        "tiktokInFeed": "240 top / 660 bottom / 120 sides / right button column to 300px from y840",
+        "youtubeShortsVerticalAds": "288 top / 672 bottom / 48 left / 192 right"
+      }
+    },
+    "landscape": {
+      "canvas": [
+        1920,
+        1080
+      ],
+      "profile": "youtube-organic-title-safe",
+      "margins": {
+        "top": 54,
+        "bottom": 54,
+        "left": 96,
+        "right": 96
+      },
+      "safeRect": {
+        "x": 96,
+        "y": 54,
+        "width": 1728,
+        "height": 972
+      },
+      "adProfile": {
+        "margins": {
+          "top": 38,
+          "bottom": 387,
+          "left": 38,
+          "right": 162
+        },
+        "note": "Google horizontal ad template, stepped top corners; use only for ad-bound cuts"
+      },
+      "sources": {
+        "youtubeOrganic": "5% title-safe operational margin; no official organic pixel zone",
+        "youtubeHorizontalAds": "38 top center (183/133 stepped corners) / 387 bottom / 38 left / 162 right"
+      }
+    },
+    "checked": "2026-12-29",
+    "sourceType": "official platform ad templates/guidance; organic zones not officially published, universal intersection is operational standard"
   }
 }

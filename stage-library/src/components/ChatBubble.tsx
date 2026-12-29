@@ -22,18 +22,69 @@ export type BubblePlacement = 'below' | 'above' | 'free';
  * longer tails passed as props are clamped back to the standard.
  */
 export const CHAT_BUBBLE_STANDARD = {
-  version: 1,
-  name: 'detached-mouth-gap',
+  version: 2,
+  name: 'consistent-detached-spacing',
   detachedFromMouth: true,
   align: 'mouth',
   maxWords: 5,
-  landscape: {minCharacterGap: 64, tailGap: 96, tailLength: 72, tailSpread: 26,
-    radius: 18, borderWidth: 3, paddingX: 34, paddingY: 18, fontSize: 56, minHeight: 150},
-  portrait: {minCharacterGap: 56, tailGap: 80, tailLength: 64, tailSpread: 24,
-    radius: 18, borderWidth: 3, paddingX: 30, paddingY: 18, fontSize: 56, minHeight: 190},
+  variants: ['side-mouth', 'low-strip'],
+  landscape: {characterGap: 48, minCharacterGap: 48, tailGap: 72, tailLength: 56, tailSpread: 24,
+    radius: 18, borderWidth: 3, paddingX: 30, paddingY: 16, fontSize: 54, minHeight: 132, maxWidth: 760},
+  portrait: {characterGap: 40, minCharacterGap: 40, tailGap: 64, tailLength: 48, tailSpread: 22,
+    radius: 18, borderWidth: 3, paddingX: 28, paddingY: 16, fontSize: 54, minHeight: 150, maxWidth: 640},
 } as const;
 export const chatBubbleStandard = (format: 'landscape' | 'portrait') =>
   CHAT_BUBBLE_STANDARD[format];
+/** SAFE ZONE v1 — universal important-elements zone (checked 2026-12-29).
+ * Portrait = intersection of Meta Reels (269/672/65), TikTok In-Feed
+ * (240/660/120 + right button column to 300px from y840) and YouTube
+ * vertical ads (288/672/48/192) at 1080x1920: safe x120..780 y288..1248,
+ * upper extension x780..888 above y840. Landscape = 5% title-safe.
+ * Backgrounds may bleed; text/bubble/faces/components stay inside. */
+export const SAFE_ZONE_STANDARD = {
+  version: 1,
+  portrait: {canvas: [1080, 1920], margins: {top: 288, bottom: 672, left: 120, rightUpper: 192, rightLower: 300, rightLowerFromY: 840},
+    safeRect: {x: 120, y: 288, width: 660, height: 960},
+    upperExtension: {x: 780, y: 288, width: 108, height: 552}},
+  landscape: {canvas: [1920, 1080], margins: {top: 54, bottom: 54, left: 96, right: 96},
+    safeRect: {x: 96, y: 54, width: 1728, height: 972}},
+} as const;
+export interface SafeRect {x: number; y: number; width: number; height: number}
+export const safeZoneRect = (format: 'landscape'|'portrait', W: number, H: number): SafeRect => {
+  const z = SAFE_ZONE_STANDARD[format]; const sx = W / z.canvas[0], sy = H / z.canvas[1];
+  const r = z.safeRect;
+  return {x: r.x * sx, y: r.y * sy, width: r.width * sx, height: r.height * sy};
+};
+/** Right safe edge at a given y (portrait L-shape button column). */
+export const safeRightEdge = (format: 'landscape'|'portrait', W: number, H: number, y: number) => {
+  const r = safeZoneRect(format, W, H);
+  if (format === 'portrait' && y < 840 * H / 1920) return 888 * W / 1080;
+  return r.x + r.width;
+};
+export const clampRectToSafeZone = (rect: SafeRect, format: 'landscape'|'portrait', W: number, H: number): SafeRect => {
+  const z = safeZoneRect(format, W, H);
+  const width = Math.min(rect.width, z.width), height = Math.min(rect.height, z.height);
+  const right = safeRightEdge(format, W, H, rect.y);
+  return {width, height,
+    x: Math.max(z.x, Math.min(rect.x, right - width)),
+    y: Math.max(z.y, Math.min(rect.y, z.y + z.height - height))};
+};
+/** Compact bubble size: width follows text, max 2 lines, left aligned. */
+export const estimateBubbleSize = (words: string[], format: 'landscape'|'portrait', maxWidth?: number) => {
+  const std = chatBubbleStandard(format);
+  const cap = Math.min(maxWidth ?? std.maxWidth, std.maxWidth);
+  const charW = std.fontSize * 0.54, spaceW = std.fontSize * 0.32;
+  const lines: number[] = [0];
+  for (const w of words.slice(0, 5)) {
+    const ww = w.length * charW + 16;
+    const cur = lines[lines.length - 1];
+    if (cur > 0 && cur + spaceW + ww > cap - std.paddingX * 2 && lines.length < 2) lines.push(ww);
+    else lines[lines.length - 1] = cur + (cur ? spaceW : 0) + ww;
+  }
+  const width = Math.ceil(Math.max(...lines) + std.paddingX * 2);
+  const height = Math.max(std.minHeight, Math.ceil(lines.length * std.fontSize * 1.12 + std.paddingY * 2));
+  return {width, height, lines: lines.length};
+};
 export interface ChatBubbleProps extends VideoComponentProps {
   words: string[];
   activeIndex: number;
@@ -109,16 +160,20 @@ export function bubbleSceneLayout(opts: BubbleSceneLayoutOptions): BubbleSceneLa
   const P = format === 'portrait';
   const preset = opts.preset ?? 'illustration-corner';
   const side = opts.side ?? 'left';
-  const margin = opts.margin ?? (P ? 28 : 36);
-  const safeZoneH = P ? 92 : 72;
+  const safe = safeZoneRect(format, W, H);
+  const margin = opts.margin ?? safe.x;
+  const safeZoneH = H - (safe.y + safe.height);
   const floorGap = P ? 40 : 34;
   const illGap = P ? 26 : 24;
   const std = chatBubbleStandard(format);
-  const bubbleGap = Math.max(opts.bubbleGap ?? std.minCharacterGap, std.minCharacterGap);
+  const bubbleGap = std.minCharacterGap; // exact consistent spacing
   const usableH = H - safeZoneH;
-  const safeZone: BubbleSceneRect = {x: 0, y: H - safeZoneH, width: W, height: safeZoneH};
-  const finish = (illustration: BubbleSceneRect, objectSlots: BubbleSceneRect[],
-    character: {x: number; y: number; height: number}, bubble: BubbleSceneRect): BubbleSceneLayout => ({
+  const safeZone: BubbleSceneRect = safe;
+  const finish = (illustration: BubbleSceneRect, objectSlotsIn: BubbleSceneRect[],
+    character: {x: number; y: number; height: number}, bubbleIn: BubbleSceneRect): BubbleSceneLayout => {
+    const bubble = clampRectToSafeZone(bubbleIn, format, W, H);
+    const objectSlots = objectSlotsIn.map((r) => clampRectToSafeZone(r, format, W, H));
+    return {
     preset, side, illustration, objectSlots, character,
     mouth: [character.x + character.height * 0.3, character.y + character.height * 0.175],
     bubble,
@@ -130,7 +185,8 @@ export function bubbleSceneLayout(opts: BubbleSceneLayoutOptions): BubbleSceneLa
       return Math.max(0, Math.min(std.tailLength, Math.hypot(mx - cx, my - cy) - std.tailGap));
     })(),
     safeZone, margin, safeZoneH,
-  });
+    };
+  };
 
   if (preset === 'center-minimal') {
     // Character is the focus; backdrop panel fills the usable frame so
@@ -288,10 +344,10 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
 }) => {
   const std = chatBubbleStandard(format);
   const effFontSize = fontSize ?? std.fontSize;
-  const effTailGap = Math.max(tailGap ?? std.tailGap, std.tailGap);
-  const effTailLength = Math.min(tailLength ?? std.tailLength, std.tailLength);
+  const effTailGap = std.tailGap; // exact, consistent in every position
+  const effTailLength = std.tailLength;
   const effTailSpread = Math.min(tailSpread ?? std.tailSpread, std.tailSpread);
-  const effMinCharacterGap = Math.max(minCharacterGap ?? std.minCharacterGap, std.minCharacterGap);
+  const effMinCharacterGap = std.minCharacterGap;
   const t = THEMES[theme];
   const {start, visible} = visibleWords(words, activeIndex, Math.min(5, maxWords));
   const wordSpans = visible.map((w, j) => {
@@ -301,7 +357,7 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
       <span key={i} style={{
         background: active ? t.accent : 'transparent',
         color: active ? '#FBF9F5' : t.ink,
-        padding: '0 8px', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone',
+        padding: '0 6px', boxDecorationBreak: 'clone', WebkitBoxDecorationBreak: 'clone',
       }}>{w} </span>
     );
   });
@@ -309,8 +365,8 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
   if (mode === 'top') {
     return (
       <div style={{
-        position: 'absolute', left: format === 'portrait' ? 48 : 72, right: format === 'portrait' ? 48 : 72,
-        top: format === 'portrait' ? 64 : 36, textAlign: 'center',
+        position: 'absolute', left: format === 'portrait' ? 120 : 96, right: format === 'portrait' ? 300 : 96,
+        top: format === 'portrait' ? 288 : 54, textAlign: 'center',
         fontFamily: 'Arial,Helvetica,sans-serif', fontSize: format === 'portrait' ? 104 : 92,
         lineHeight: 1.1, fontWeight: 900, letterSpacing: -1, ...style,
       }}>{wordSpans}</div>
@@ -319,7 +375,7 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
 
   // compact height: ~2 lines max, tight padding
   const bubbleH = height ?? Math.max(std.minHeight, Math.round(effFontSize * 2.9));
-  let bx = x, by = y, bw = width ?? 640;
+  let bx = x, by = y, bw = width ?? estimateBubbleSize(visible, format).width;
   const charW = character ? character.height * 0.6 : 0;
   const charMouth: [number, number] | undefined = character
     ? [character.x + character.height * 0.3, character.y + character.height * 0.175] : undefined;
@@ -390,7 +446,7 @@ export const ChatBubble: React.FC<ChatBubbleProps> = ({
       <div style={{
         position: 'relative', color: t.ink, height: '100%', boxSizing: 'border-box',
         display: 'flex', flexDirection: 'column', justifyContent: 'center',
-        padding: `${std.paddingY}px ${std.paddingX}px`, fontSize: effFontSize,
+        padding: `${std.paddingY}px ${std.paddingX}px`, fontSize: effFontSize, textAlign: 'left',
         lineHeight: 1.12, fontWeight: 800, letterSpacing: -0.5,
       }}>
         {label && <div style={{fontSize: 18, letterSpacing: 3, color: t.muted, marginBottom: 4, fontWeight: 800}}>{label}</div>}

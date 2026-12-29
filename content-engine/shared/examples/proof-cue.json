@@ -3,11 +3,11 @@
     {
       "actor": {
         "expression": "confident",
-        "height": 560,
+        "height": 400,
         "id": "ilham",
         "pose": "talk",
-        "x": 36,
-        "y": 1180
+        "x": 120,
+        "y": 848
       },
       "caption": {
         "mode": "bubble",
@@ -21,19 +21,19 @@
           "motion": "pop",
           "title": "Shared cue",
           "type": "label-card",
-          "width": 720,
-          "x": 64,
-          "y": 180
+          "width": 660,
+          "x": 120,
+          "y": 288
         },
         {
-          "height": 190,
+          "height": 150,
           "mode": "bubble",
           "motion": "pop",
           "text": "satu cue dua renderer",
           "type": "chat-bubble",
-          "width": 588,
-          "x": 428,
-          "y": 1183
+          "width": 428,
+          "x": 352,
+          "y": 843
         }
       ],
       "durationInFrames": 90,
@@ -47,8 +47,8 @@
           "label": "OK",
           "motion": "pop",
           "shape": "check",
-          "x": 800,
-          "y": 500
+          "x": 500,
+          "y": 560
         }
       ]
     }

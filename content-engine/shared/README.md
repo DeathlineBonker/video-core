@@ -132,15 +132,21 @@ it does not check quote↔transcript matching, beat timing, layout geometry
 Those stay with `cue.schema.json`, `tools/cues.py`, and person check.
 Existing Remotion source is untouched by this folder.
 
-## ChatBubble standard v1 (2026-12-29)
+## ChatBubble standard v2 + Safe Zone v1 (2026-12-29)
 
-James-approved examples are the standard: the bubble body is **detached**
-from the character, aligned to the mouth, with a short integrated tail
-pointing toward the mouth and stopping before it — never touching or
-connecting. Reference-px props (1920×1080 / 1080×1920): landscape
-`minCharacterGap 64, tailGap 96, tailLength 72, tailSpread 26`; portrait
-`minCharacterGap 56, tailGap 80, tailLength 64, tailSpread 24`; radius 18,
-border 3, max 5 words, active word sage-highlighted. Stored in the registry
-(`caption.bubbleStandard`, `components.chat-bubble.standard`), generated into
-`primitives.spec.json`, enforced by clamping in Remotion `ChatBubble` and by
-`CHAT_BUBBLE_STANDARD` in the Bloodshot adapter.
+Flexible position, **consistent spacing**: exact `tailGap 72 / tailLength 56`
+landscape, `tailGap 64 / tailLength 48` portrait in every preset/variant
+(side-mouth, low-strip); detached, tail stops before the mouth, never
+connects; compact text-width body, max 2 lines, left aligned.
+
+**Safe Zone v1** (official platform ad templates, checked 2026-12-29;
+organic zones are not officially published): portrait universal
+intersection of Meta Reels (269/672/65px), TikTok In-Feed (240/660/120px +
+right button column to 300px from y840) and YouTube vertical ads
+(288/672/48/192px) at 1080x1920 = safe **x120..780, y288..1248**, upper
+extension to x888 above y840. Landscape = 5% title-safe **x96..1824,
+y54..1026** (Google horizontal ad profile 38/387/38/162 recorded in spec
+for ad-bound cuts). Backgrounds may bleed; text, bubble, faces, logos and
+component content clamp inside (`clampRectToSafeZone` Remotion,
+`clamp_safe` Bloodshot). Stored in registry (`safeZone`,
+`caption.bubbleStandard`), generated into `primitives.spec.json`.
