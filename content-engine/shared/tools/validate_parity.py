@@ -118,6 +118,7 @@ class Validator:
         self.by_cat_name = {(p["category"], p["name"]): p for p in spec["primitives"]}
         self.format = "portrait"
         self.canvas = CANVAS["portrait"]
+        self.current_beat = {}
 
     # -- core ---------------------------------------------------------------
     def use(self, category: str, name, where: str) -> dict | None:
@@ -222,23 +223,38 @@ class Validator:
                     return False
         return True
 
-    def check_safe_zone(self, obj: dict, kind: str, where: str,
-                        params: dict | None = None, rect=None):
-        """Focus rects must stay inside; supporting may enter the red zone."""
+    def check_safe_zone(self, obj, kind, where, params=None, rect=None, offset=(0.0,0.0), offset_known=True):
         role = self.role_of(obj, kind, where, params)
+        src = {**(params or {}), **obj}
+        # Invalid geometry is never silently accepted, focus or supporting.
+        for k in ("width","w","height","h"):
+            v=src.get(k)
+            if isinstance(v,(int,float)) and not isinstance(v,bool) and v<=0:
+                self.report.safe_zone.append(f"{where}: {kind} {k}={v:g} invalid; width/height must be > 0")
+        scale=src.get("scale",1)
+        if not isinstance(scale,(int,float)) or isinstance(scale,bool) or scale<=0:
+            self.report.safe_zone.append(f"{where}: {kind} scale={scale!r} invalid; scale must be a number > 0"); scale=1
+        rotation=src.get("rotation",0)
+        if role=="focus" and rotation not in (0,0.0,None):
+            self.report.safe_zone.append(f"{where}: {kind} safeZoneRole focus rotation={rotation!r} rejected; rotated focus bounding-box check not implemented, set rotation 0")
         if role != "focus":
             return role
-        rect = rect if rect is not None else self._rect_of(obj, params)
-        if rect is not None and not self._inside_safe_zone(rect):
-            x, y, w, h = rect
-            zone = " / ".join(
-                f"x{r[0]:g}..{r[2]:g} y{r[1]:g}..{r[3]:g}"
-                for r in self.safe_rects())
-            self.report.safe_zone.append(
-                f"{where}: {kind} safeZoneRole focus rect "
-                f"x{x:g}..{x + w:g} y{y:g}..{y + h:g} leaves the "
-                f"{self.format} safe zone ({zone}); move it inside or set "
-                "safeZoneRole supporting if it is not key content")
+        if rect is None:
+            rect = self._rect_of(obj, params)
+            if rect is not None:
+                x,y,w,h=rect; rect=(x*1,y*1,w*scale,h*scale)
+        if rect is None:
+            self.report.safe_zone.append(f"{where}: {kind} safeZoneRole focus rect unknown; provide x/y/width/height (or w/h) so geometry can be verified inside the {self.format} safe zone")
+            return role
+        if not offset_known:
+            self.report.safe_zone.append(f"{where}: {kind} safeZoneRole focus nested rect cannot be verified; parent rect unknown, provide parent x/y")
+            return role
+        x,y,w,h=rect; x+=offset[0]; y+=offset[1]
+        if w<=0 or h<=0:
+            return role
+        if not self._inside_safe_zone((x,y,w,h)):
+            zone = " / ".join(f"x{r[0]:g}..{r[2]:g} y{r[1]:g}..{r[3]:g}" for r in self.safe_rects())
+            self.report.safe_zone.append(f"{where}: {kind} safeZoneRole focus rect x{x:g}..{x+w:g} y{y:g}..{y+h:g} leaves the {self.format} safe zone ({zone}); move it inside or set safeZoneRole supporting if it is not key content")
         return role
 
     # -- cue pieces -----------------------------------------------------------
@@ -255,8 +271,15 @@ class Validator:
         # face is always focus. Focus actor: whole body must stay inside.
         role = self.role_of(actor, "actor", where)
         x, y, h = actor.get("x"), actor.get("y"), actor.get("height", actor.get("h"))
-        if all(isinstance(v, (int, float)) and not isinstance(v, bool)
-               for v in (x, y, h)):
+        scale=actor.get("scale",1)
+        if not isinstance(scale,(int,float)) or isinstance(scale,bool) or scale<=0:
+            self.report.safe_zone.append(f"{where}: actor scale={scale!r} invalid; scale must be a number > 0"); scale=1
+        if actor.get("rotation",0) not in (0,0.0,None):
+            self.report.safe_zone.append(f"{where}: actor face safeZoneRole focus rotation={actor.get('rotation')!r} rejected; set rotation 0")
+        if not all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in (x, y, h)) or h<=0:
+            self.report.safe_zone.append(f"{where}: actor x/y/height missing or invalid (x={x!r} y={y!r} height={h!r}); face geometry cannot be verified")
+        elif True:
+            h=h*scale
             if role == "focus":
                 self.check_safe_zone(actor, "actor", where,
                                      rect=(float(x), float(y), 0.6 * h, float(h)))
@@ -270,18 +293,18 @@ class Validator:
                         f"{self.format} safe zone; body may extend into the "
                         "red zone, face may not")
 
-    def thing(self, thing: dict, where: str):
+    def thing(self, thing: dict, where: str, offset=(0.0,0.0), offset_known=True):
         name = thing.get("name") or thing.get("id") or thing.get("shape") or thing.get("type")
         prim = self.use("thing", name, where)
         if prim:
             # 'shape' is both the dialect-B name key and a thing param.
             self.check_params(prim, thing, where,
                               extra_allowed={"name", "id", "type", "motion"})
-        self.check_safe_zone(thing, "thing", where)
+        self.check_safe_zone(thing, "thing", where, offset=offset, offset_known=offset_known)
         if thing.get("motion"):
             self.motion(thing["motion"], where)
 
-    def component(self, comp: dict, where: str):
+    def component(self, comp: dict, where: str, offset=(0.0,0.0), offset_known=True):
         name = comp.get("name") or comp.get("type") or comp.get("id")
         prim = self.use("component", name, where)
         if prim:
@@ -303,9 +326,11 @@ class Validator:
                 if val:
                     self.use("layout-preset", val, where)
         kind = name if name in ROLE_DEFAULTS else "component"
-        self.check_safe_zone(comp, kind, where,
-                             params=comp.get("params")
-                             if isinstance(comp.get("params"), dict) else None)
+        cparams=comp.get("params") if isinstance(comp.get("params"), dict) else None
+        self.check_safe_zone(comp, kind, where, params=cparams, offset=offset, offset_known=offset_known)
+        crect=self._rect_of(comp,cparams)
+        child_offset=(offset[0]+crect[0],offset[1]+crect[1]) if crect and offset_known else (0.0,0.0)
+        child_known=bool(crect and offset_known)
         if comp.get("motion"):
             self.motion(comp["motion"], where)
         for i, child in enumerate(comp.get("children") or []):
@@ -319,11 +344,11 @@ class Validator:
                 if ("component", cname) in self.by_cat_name and (
                         "params" in child or "children" in child or "theme" in child
                         or ("thing", cname) not in self.by_cat_name):
-                    self.component(child, f"{where}.children[{i}]")
+                    self.component(child, f"{where}.children[{i}]", child_offset, child_known)
                 else:
-                    self.thing(child, f"{where}.children[{i}]")
+                    self.thing(child, f"{where}.children[{i}]", child_offset, child_known)
             else:
-                self.thing(child, f"{where}.children[{i}]")
+                self.thing(child, f"{where}.children[{i}]", child_offset, child_known)
 
     def motion(self, motion, where: str):
         for name in [motion] if isinstance(motion, str) else (motion or []):
@@ -357,14 +382,40 @@ class Validator:
             if isinstance(max_words, int) and max_words > 5:
                 self.report.unknown.append(
                     f"{where}: caption maxWords={max_words} exceeds spec maximum 5")
-            self.check_safe_zone(caption, "caption", where)
+            rect=self._rect_of(caption)
+            if rect is None:
+                rect=self._derived_caption_rect(caption, mode)
+            self.check_safe_zone(caption, "caption", where, rect=rect)
             text = caption.get("text")
             if isinstance(text, str) and len(text.split()) > 5:
                 self.report.warnings.append(
                     f"{where}: caption text has {len(text.split())} words; "
                     "at most 5 may be visible at once (chunking is renderer's job)")
 
+    def _derived_caption_rect(self, caption, mode):
+        # Renderer-derived caption: chat-bubble component in same beat wins;
+        # top caption is a strip at safe-zone top edge; bubble derives from
+        # actor mouth + ChatBubble standard spacing. Never skip geometry.
+        for comp in self.current_beat.get("components") or []:
+            if (comp.get("name") or comp.get("type"))=="chat-bubble":
+                r=self._rect_of(comp, comp.get("params") if isinstance(comp.get("params"),dict) else None)
+                if r: return r
+        rects=self.safe_rects()
+        if not rects: return None
+        if mode=="top":
+            x,y,right,bottom=rects[0]; return (x,y,right-x,150)
+        actor=self.current_beat.get("actor") or {}
+        ax,ay,ah=actor.get("x"),actor.get("y"),actor.get("height",actor.get("h"))
+        if all(isinstance(v,(int,float)) and not isinstance(v,bool) for v in (ax,ay,ah)) and ah>0:
+            std={"portrait":(64,48,640,150),"landscape":(72,56,760,132)}[self.format]
+            tail_gap,tail_len,max_w,min_h=std
+            mouth_x=ax+0.48*ah; mouth_y=ay+0.18*ah
+            x=mouth_x+tail_gap+tail_len; y=max(rects[0][1],mouth_y-min_h/2)
+            text=str(caption.get('text') or ''); est=min(max_w,max(240,len(text)*24+56)); right=rects[-1][2] if y>=rects[-1][1] else rects[0][2]; return (x,y,min(est,right-x),min_h)
+        return None
+
     def beat(self, beat: dict, idx: int):
+        self.current_beat=beat
         where = f"beat {beat.get('id') or idx}"
         if isinstance(beat.get("actor"), dict):
             self.actor(beat["actor"], where)
@@ -390,6 +441,7 @@ class Validator:
         raw = beat.get("rawLayer")
         if isinstance(raw, dict) and raw.get("kind"):
             self.use("raw-layer", raw["kind"], where)
+            self.check_safe_zone(raw, "rawLayer", where)
         elif isinstance(raw, str):
             self.use("raw-layer", raw, where)
         if beat.get("background"):

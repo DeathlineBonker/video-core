@@ -5,8 +5,10 @@
   "scripts": {
     "check": "tsc --noEmit",
     "studio": "remotion studio src/index.ts",
-    "render:landscape": "remotion render src/index.ts ProofLandscape films/proof/render/proof-landscape.mp4",
-    "render:portrait": "remotion render src/index.ts ProofPortrait films/proof/render/proof-portrait.mp4"
+    "render:landscape": "npm run gate:landscape && remotion render src/index.ts ProofLandscape films/proof/render/proof-landscape.mp4",
+    "render:portrait": "npm run gate:portrait && remotion render src/index.ts ProofPortrait films/proof/render/proof-portrait.mp4",
+    "gate:portrait": "python3 ../content-engine/shared/tools/render_gate.py --format portrait --renderer remotion",
+    "gate:landscape": "python3 ../content-engine/shared/tools/render_gate.py --format landscape --renderer remotion"
   },
   "dependencies": {
     "react": "19.3.1",
