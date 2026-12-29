@@ -2122,39 +2122,51 @@
     "brand": "SDQ"
   },
   "safeZone": {
-    "version": 1,
-    "name": "universal-important-elements",
-    "rule": "Backgrounds/stage may bleed full frame; text, bubble, faces, logos, component content and other important elements must stay inside the safe rect (portrait L-shape: lower right button column excluded). Decorative bottom bar/progress is not important content.",
+    "version": 3,
+    "name": "reels-manual-template-james",
+    "rule": "Portrait default is exactly James's manual Reels safe-zone template (fullstackcreative image supplied 2026-12-29): L-shaped zone, left 70px, top 250px, upper right 55px for first 860px of safe height, lower right 193px, bottom 420px at 1080x1920. Backgrounds/stage may bleed full frame; text, bubble, faces, logos, component content stay inside the L-shape. No alternate/invented portrait margins. Decorative bottom bar is not important content but must not carry text that matters.",
     "portrait": {
       "canvas": [
         1080,
         1920
       ],
-      "profile": "universal-reels-tiktok-shorts",
+      "profile": "reels-manual-template-james",
       "margins": {
-        "top": 288,
-        "bottom": 672,
-        "left": 120,
-        "rightUpper": 192,
-        "rightLower": 300,
-        "rightLowerFromY": 840
+        "left": 70,
+        "top": 250,
+        "rightUpper": 55,
+        "upperHeight": 860,
+        "rightLower": 193,
+        "bottom": 420
       },
       "safeRect": {
-        "x": 120,
-        "y": 288,
-        "width": 660,
-        "height": 960
+        "x": 70,
+        "y": 250,
+        "width": 955,
+        "height": 1250
       },
-      "upperExtension": {
-        "x": 780,
-        "y": 288,
-        "width": 108,
-        "height": 552
-      },
+      "safeRects": [
+        {
+          "name": "upper",
+          "x": 70,
+          "y": 250,
+          "width": 955,
+          "height": 860,
+          "right": 1025,
+          "bottom": 1110
+        },
+        {
+          "name": "lower",
+          "x": 70,
+          "y": 1110,
+          "width": 817,
+          "height": 390,
+          "right": 887,
+          "bottom": 1500
+        }
+      ],
       "sources": {
-        "metaReelsFacebook": "14% top / 35% bottom / 6% sides = 269/672/65px",
-        "tiktokInFeed": "240 top / 660 bottom / 120 sides / right button column to 300px from y840",
-        "youtubeShortsVerticalAds": "288 top / 672 bottom / 48 left / 192 right"
+        "manualTemplate": "James supplied workspace/user/media_library/image/image-83f26cae.png on 2026-12-29; labels read exactly: 70px left, 250px top, 55px upper right, 860px upper safe height, 193px lower right, 420px bottom. Template marked Reels / fullstackcreative."
       }
     },
     "landscape": {
@@ -2188,8 +2200,6 @@
         "youtubeOrganic": "5% title-safe operational margin; no official organic pixel zone",
         "youtubeHorizontalAds": "38 top center (183/133 stepped corners) / 387 bottom / 38 left / 162 right"
       }
-    },
-    "checked": "2026-12-29",
-    "sourceType": "official platform ad templates/guidance; organic zones not officially published, universal intersection is operational standard"
+    }
   }
 }

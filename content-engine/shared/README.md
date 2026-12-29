@@ -132,21 +132,11 @@ it does not check quote↔transcript matching, beat timing, layout geometry
 Those stay with `cue.schema.json`, `tools/cues.py`, and person check.
 Existing Remotion source is untouched by this folder.
 
-## ChatBubble standard v2 + Safe Zone v1 (2026-12-29)
+## ChatBubble standard v2 + Safe Zone v3 (James manual Reels template) (2026-12-29)
 
 Flexible position, **consistent spacing**: exact `tailGap 72 / tailLength 56`
 landscape, `tailGap 64 / tailLength 48` portrait in every preset/variant
 (side-mouth, low-strip); detached, tail stops before the mouth, never
 connects; compact text-width body, max 2 lines, left aligned.
 
-**Safe Zone v1** (official platform ad templates, checked 2026-12-29;
-organic zones are not officially published): portrait universal
-intersection of Meta Reels (269/672/65px), TikTok In-Feed (240/660/120px +
-right button column to 300px from y840) and YouTube vertical ads
-(288/672/48/192px) at 1080x1920 = safe **x120..780, y288..1248**, upper
-extension to x888 above y840. Landscape = 5% title-safe **x96..1824,
-y54..1026** (Google horizontal ad profile 38/387/38/162 recorded in spec
-for ad-bound cuts). Backgrounds may bleed; text, bubble, faces, logos and
-component content clamp inside (`clampRectToSafeZone` Remotion,
-`clamp_safe` Bloodshot). Stored in registry (`safeZone`,
-`caption.bubbleStandard`), generated into `primitives.spec.json`.
+**Safe Zone v3 portrait (default):** exactly James's manual Reels template supplied 2026-12-29 (fullstackcreative image, labels read verbatim, no alternate margins): L-shaped zone at 1080x1920 — left 70, top 250, upper right 55 for the first 860px of safe height (upper rect x70..1025, y250..1110), lower right 193 (lower rect x70..887, y1110..1500), bottom 420. Landscape unchanged 5% title-safe **x96..1824, y54..1026**. Backgrounds may bleed; important elements clamp inside the L-shape (`clampRectToSafeZone` Remotion, `clamp_safe` Bloodshot). Stored in registry (`safeZone`), generated into `primitives.spec.json`.

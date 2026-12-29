@@ -35,17 +35,23 @@ export const CHAT_BUBBLE_STANDARD = {
 } as const;
 export const chatBubbleStandard = (format: 'landscape' | 'portrait') =>
   CHAT_BUBBLE_STANDARD[format];
-/** SAFE ZONE v1 — universal important-elements zone (checked 2026-12-29).
- * Portrait = intersection of Meta Reels (269/672/65), TikTok In-Feed
- * (240/660/120 + right button column to 300px from y840) and YouTube
- * vertical ads (288/672/48/192) at 1080x1920: safe x120..780 y288..1248,
- * upper extension x780..888 above y840. Landscape = 5% title-safe.
- * Backgrounds may bleed; text/bubble/faces/components stay inside. */
+/**
+ * SAFE ZONE v3 — James's manual Reels template, supplied 2026-12-29
+ * (fullstackcreative template image; labels read exactly, no alternate
+ * margins): L-shaped portrait zone at 1080x1920 — left 70, top 250,
+ * upper right 55 for the first 860px of safe height (y250..1110,
+ * x70..1025), lower right 193 (y1110..1500, x70..887), bottom 420.
+ * Landscape unchanged: 5% title-safe. Backgrounds may bleed;
+ * text/bubble/faces/components stay inside the L-shape. */
 export const SAFE_ZONE_STANDARD = {
-  version: 1,
-  portrait: {canvas: [1080, 1920], margins: {top: 288, bottom: 672, left: 120, rightUpper: 192, rightLower: 300, rightLowerFromY: 840},
-    safeRect: {x: 120, y: 288, width: 660, height: 960},
-    upperExtension: {x: 780, y: 288, width: 108, height: 552}},
+  version: 3,
+  portrait: {canvas: [1080, 1920], profile: 'reels-manual-template-james',
+    margins: {left: 70, top: 250, rightUpper: 55, upperHeight: 860, rightLower: 193, bottom: 420},
+    safeRect: {x: 70, y: 250, width: 955, height: 1250},
+    safeRects: [
+      {name: 'upper', x: 70, y: 250, width: 955, height: 860},
+      {name: 'lower', x: 70, y: 1110, width: 817, height: 390},
+    ]},
   landscape: {canvas: [1920, 1080], margins: {top: 54, bottom: 54, left: 96, right: 96},
     safeRect: {x: 96, y: 54, width: 1728, height: 972}},
 } as const;
@@ -55,19 +61,28 @@ export const safeZoneRect = (format: 'landscape'|'portrait', W: number, H: numbe
   const r = z.safeRect;
   return {x: r.x * sx, y: r.y * sy, width: r.width * sx, height: r.height * sy};
 };
-/** Right safe edge at a given y (portrait L-shape button column). */
+/** Both rects of the portrait L-shape (upper wider, lower narrower). */
+export const safeZoneRects = (format: 'landscape'|'portrait', W: number, H: number): SafeRect[] => {
+  const z = SAFE_ZONE_STANDARD[format]; const sx = W / z.canvas[0], sy = H / z.canvas[1];
+  const rects = format === 'portrait' ? SAFE_ZONE_STANDARD.portrait.safeRects : [z.safeRect];
+  return rects.map((r) => ({x: r.x * sx, y: r.y * sy, width: r.width * sx, height: r.height * sy}));
+};
+/** Right safe edge at a given y (portrait L-shape step at y1110/1920). */
 export const safeRightEdge = (format: 'landscape'|'portrait', W: number, H: number, y: number) => {
-  const r = safeZoneRect(format, W, H);
-  if (format === 'portrait' && y < 840 * H / 1920) return 888 * W / 1080;
+  const rects = safeZoneRects(format, W, H);
+  const r = rects.find((q) => y >= q.y && y < q.y + q.height) ?? rects[rects.length - 1];
   return r.x + r.width;
 };
 export const clampRectToSafeZone = (rect: SafeRect, format: 'landscape'|'portrait', W: number, H: number): SafeRect => {
   const z = safeZoneRect(format, W, H);
-  const width = Math.min(rect.width, z.width), height = Math.min(rect.height, z.height);
-  const right = safeRightEdge(format, W, H, rect.y);
+  let width = Math.min(rect.width, z.width);
+  const height = Math.min(rect.height, z.height);
+  const y = Math.max(z.y, Math.min(rect.y, z.y + z.height - height));
+  // Any part below the L-step must respect the narrower lower right edge.
+  const right = safeRightEdge(format, W, H, y + height - 0.001);
+  width = Math.min(width, right - z.x);
   return {width, height,
-    x: Math.max(z.x, Math.min(rect.x, right - width)),
-    y: Math.max(z.y, Math.min(rect.y, z.y + z.height - height))};
+    x: Math.max(z.x, Math.min(rect.x, right - width)), y};
 };
 /** Compact bubble size: width follows text, max 2 lines, left aligned. */
 export const estimateBubbleSize = (words: string[], format: 'landscape'|'portrait', maxWidth?: number) => {

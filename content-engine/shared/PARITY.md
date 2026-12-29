@@ -31,8 +31,9 @@ Satu cue JSON. Validasi: `validate_parity.py cue.json --target remotion|bloodsho
 
 ChatBubble standard v2 (flexible position, consistent exact spacing
 tailGap 72/64 + tailLength 56/48, compact text-width, detached, never
-connecting) + Safe Zone v1 (portrait universal x120..780 y288..1248,
-upper ext x888; landscape title-safe x96..1824 y54..1026) implemented in
+connecting) + Safe Zone v3 James manual Reels template (portrait L-shape upper
+x70..1025 y250..1110, lower x70..887 y1110..1500; landscape title-safe
+x96..1824 y54..1026) implemented in
 both adapters with clamping; Remotion stills + safe-zone overlay audit
 rendered 2026-12-29. Bloodshot scenes generate from the same cues at
 1080x1920/1920x1080; render proof pending isolated-env build approval.

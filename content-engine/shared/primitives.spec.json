@@ -120,7 +120,7 @@
     "generator": "content-engine/shared/tools/generate_spec.py",
     "note": "Deterministic: no timestamps. Do not hand-edit; change the registries and re-run the generator.",
     "remotionRegistry": "content-engine/primitives/registry.json",
-    "remotionRegistrySha256": "d030b638cc9b4e61d4b7225b53ef030919b8bfd1d8c6b59b9bbf73ddac38f5dd",
+    "remotionRegistrySha256": "7bf91421b7330da7a4cb548b9052cb2a85253ad7a3b24d08ea67ef6dc3af382d",
     "remotionRegistryVersion": 2
   },
   "parityRule": "A cue may render on a renderer only if every primitive it uses has status available|parity for that renderer.",
@@ -4023,7 +4023,6 @@
     "bloodshot"
   ],
   "safeZone": {
-    "checked": "2026-12-29",
     "landscape": {
       "adProfile": {
         "margins": {
@@ -4056,42 +4055,53 @@
         "youtubeOrganic": "5% title-safe operational margin; no official organic pixel zone"
       }
     },
-    "name": "universal-important-elements",
+    "name": "reels-manual-template-james",
     "portrait": {
       "canvas": [
         1080,
         1920
       ],
       "margins": {
-        "bottom": 672,
-        "left": 120,
-        "rightLower": 300,
-        "rightLowerFromY": 840,
-        "rightUpper": 192,
-        "top": 288
+        "bottom": 420,
+        "left": 70,
+        "rightLower": 193,
+        "rightUpper": 55,
+        "top": 250,
+        "upperHeight": 860
       },
-      "profile": "universal-reels-tiktok-shorts",
+      "profile": "reels-manual-template-james",
       "safeRect": {
-        "height": 960,
-        "width": 660,
-        "x": 120,
-        "y": 288
+        "height": 1250,
+        "width": 955,
+        "x": 70,
+        "y": 250
       },
+      "safeRects": [
+        {
+          "bottom": 1110,
+          "height": 860,
+          "name": "upper",
+          "right": 1025,
+          "width": 955,
+          "x": 70,
+          "y": 250
+        },
+        {
+          "bottom": 1500,
+          "height": 390,
+          "name": "lower",
+          "right": 887,
+          "width": 817,
+          "x": 70,
+          "y": 1110
+        }
+      ],
       "sources": {
-        "metaReelsFacebook": "14% top / 35% bottom / 6% sides = 269/672/65px",
-        "tiktokInFeed": "240 top / 660 bottom / 120 sides / right button column to 300px from y840",
-        "youtubeShortsVerticalAds": "288 top / 672 bottom / 48 left / 192 right"
-      },
-      "upperExtension": {
-        "height": 552,
-        "width": 108,
-        "x": 780,
-        "y": 288
+        "manualTemplate": "James supplied workspace/user/media_library/image/image-83f26cae.png on 2026-12-29; labels read exactly: 70px left, 250px top, 55px upper right, 860px upper safe height, 193px lower right, 420px bottom. Template marked Reels / fullstackcreative."
       }
     },
-    "rule": "Backgrounds/stage may bleed full frame; text, bubble, faces, logos, component content and other important elements must stay inside the safe rect (portrait L-shape: lower right button column excluded). Decorative bottom bar/progress is not important content.",
-    "sourceType": "official platform ad templates/guidance; organic zones not officially published, universal intersection is operational standard",
-    "version": 1
+    "rule": "Portrait default is exactly James's manual Reels safe-zone template (fullstackcreative image supplied 2026-12-29): L-shaped zone, left 70px, top 250px, upper right 55px for first 860px of safe height, lower right 193px, bottom 420px at 1080x1920. Backgrounds/stage may bleed full frame; text, bubble, faces, logos, component content stay inside the L-shape. No alternate/invented portrait margins. Decorative bottom bar is not important content but must not carry text that matters.",
+    "version": 3
   },
   "specVersion": 1,
   "statusVocabulary": {

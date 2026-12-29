@@ -3,11 +3,11 @@
     {
       "actor": {
         "expression": "confident",
-        "height": 400,
+        "height": 480,
         "id": "ilham",
         "pose": "talk",
-        "x": 120,
-        "y": 848
+        "x": 80,
+        "y": 1000
       },
       "caption": {
         "mode": "bubble",
@@ -17,13 +17,13 @@
         {
           "badge": "PROOF",
           "body": "Satu JSON, renderer bisa dipilih.",
-          "height": 240,
+          "height": 320,
           "motion": "pop",
           "title": "Shared cue",
           "type": "label-card",
-          "width": 660,
-          "x": 120,
-          "y": 288
+          "width": 955,
+          "x": 70,
+          "y": 250
         },
         {
           "height": 150,
@@ -32,8 +32,8 @@
           "text": "satu cue dua renderer",
           "type": "chat-bubble",
           "width": 428,
-          "x": 352,
-          "y": 843
+          "x": 380,
+          "y": 1080
         }
       ],
       "durationInFrames": 90,
@@ -47,8 +47,8 @@
           "label": "OK",
           "motion": "pop",
           "shape": "check",
-          "x": 500,
-          "y": 560
+          "x": 700,
+          "y": 650
         }
       ]
     }
